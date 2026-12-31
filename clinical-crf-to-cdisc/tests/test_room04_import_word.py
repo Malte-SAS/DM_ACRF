@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 import os
+import struct
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from docx import Document
@@ -54,8 +56,77 @@ def _synthetic_docx() -> bytes:
     return buf.getvalue()
 
 
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def _ole_document(streams: dict[str, bytes]) -> bytes:
+    """构造结构合法的极简 OLE2/CFB 文件（单 FAT + 单目录扇区，流均 >= 4096 字节走常规 FAT）。"""
+    sector = 512
+
+    def pad(payload: bytes) -> bytes:
+        size = max(4096, ((len(payload) + sector - 1) // sector) * sector)
+        return payload + b"\x00" * (size - len(payload))
+
+    padded = [(name, pad(payload)) for name, payload in streams.items()]
+    fat = [0xFFFFFFFD, 0xFFFFFFFE]  # sector 0 = FAT, sector 1 = directory
+    starts: list[int] = []
+    cursor = 2
+    for _name, blob in padded:
+        count = len(blob) // sector
+        if cursor + count > 128:
+            raise ValueError("sample too large for a single FAT sector")
+        starts.append(cursor)
+        for i in range(count):
+            fat.append(0xFFFFFFFE if i == count - 1 else cursor + i + 1)
+        cursor += count
+    fat.extend([0xFFFFFFFF] * (128 - len(fat)))
+    fat_bytes = struct.pack("<128I", *fat)
+
+    def entry(name: str, obj_type: int, start: int, size: int, right: int = 0xFFFFFFFF) -> bytes:
+        raw = bytearray(128)
+        encoded = name.encode("utf-16-le") + b"\x00\x00"
+        raw[: len(encoded)] = encoded
+        struct.pack_into("<H", raw, 64, len(encoded))
+        raw[66] = obj_type
+        raw[67] = 1
+        struct.pack_into("<III", raw, 68, 0xFFFFFFFF, right, 0xFFFFFFFF)
+        struct.pack_into("<II", raw, 116, start, size)
+        return bytes(raw)
+
+    entries = [entry("Root Entry", 5, 0xFFFFFFFE, 0, right=0xFFFFFFFF)]
+    entries[0] = bytearray(entries[0])
+    struct.pack_into("<I", entries[0], 76, 1 if padded else 0xFFFFFFFF)
+    entries[0] = bytes(entries[0])
+    for idx, ((name, blob), start) in enumerate(zip(padded, starts)):
+        right = idx + 2 if idx + 1 < len(padded) else 0xFFFFFFFF
+        entries.append(entry(name, 2, start, len(blob), right=right))
+    dir_bytes = b"".join(entries) + b"\x00" * (sector - 128 * len(entries))
+
+    header = bytearray(512)
+    header[:8] = _OLE_MAGIC
+    struct.pack_into("<HHHHH", header, 24, 0x003E, 3, 0xFFFE, 9, 6)
+    struct.pack_into("<I", header, 40, 0)
+    struct.pack_into("<I", header, 44, 1)
+    struct.pack_into("<I", header, 48, 1)
+    struct.pack_into("<I", header, 56, 4096)
+    struct.pack_into("<I", header, 60, 0xFFFFFFFE)
+    struct.pack_into("<I", header, 68, 0xFFFFFFFE)
+    struct.pack_into("<I", header, 72, 0)
+    struct.pack_into("<109I", header, 76, 0, *([0xFFFFFFFF] * 108))
+    return bytes(header) + fat_bytes + dir_bytes + b"".join(blob for _n, blob in padded)
+
+
+def _fib(n_fib: int = 0x00C1, flags: int = 0x0200, w_ident: int = 0xA5EC) -> bytes:
+    """Word 二进制 FIB 起始 32 字节（FibBase：wIdent, nFib, unused, lid, pnNext, flags）。"""
+    return struct.pack("<6H", w_ident, n_fib, 0, 0x0409, 0, flags) + b"\x00" * 20
+
+
 def _synthetic_doc() -> bytes:
-    return b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(range(256)) * 4 + b"SYNTHETIC_OLE2_DOC"
+    return _ole_document({"WordDocument": _fib() + b"\x00" * 64, "1Table": b"\x00" * 64})
+
+
+def _nonword_ole() -> bytes:
+    return _ole_document({"Workbook": b"\x00" * 64})
 
 
 @pytest.fixture
@@ -242,3 +313,86 @@ def test_real_word_com_conversion_with_synthetic_pair():
     assert diff["field_set_diff"] == {"left_only": [], "right_only": []}
     assert diff["content_diff"] == []
     assert diff["merge_range_diff"] == []
+
+
+# ---------- R04-01：OLE2 容器与 Word 结构校验（调用转换器之前） ----------
+
+def test_r04_01_ole_header_only_and_nonword_ole_are_corrupt():
+    for data in (_OLE_MAGIC, _OLE_MAGIC + b"\x00" * 120, _nonword_ole()):
+        info = detect_format(data, "sample.doc")
+        assert info.detected == FORMAT_CORRUPT
+        assert info.sha256 == sha256_bytes(data)
+    truncated = detect_format(_OLE_MAGIC, "sample.doc")
+    assert "truncated OLE2 header" in truncated.reason
+    nonword = detect_format(_nonword_ole(), "sample.doc")
+    assert "no WordDocument stream" in nonword.reason
+
+
+@pytest.mark.parametrize(
+    "truncated",
+    [
+        _OLE_MAGIC,
+        _OLE_MAGIC + b"\x00" * 120,
+        _synthetic_doc()[:512],
+        _synthetic_doc()[:1024],
+        _synthetic_doc()[:2048],
+        _nonword_ole(),
+    ],
+)
+def test_r04_01_corrupt_ole_never_calls_converter_or_reports_missing(truncated):
+    trap = ScriptedConverter("ok", payload_bytes=_synthetic_docx())
+    with_trap = import_word(truncated, "sample.doc", STUDY, converter=trap)
+    assert with_trap.status == STATUS_FAILED
+    assert with_trap.error_category == ERROR_CORRUPT_FILE
+    assert with_trap.registry is None
+    assert with_trap.manifest()["points"] == 0
+    assert with_trap.manifest()["occurrences"] == 0
+    assert with_trap.converter_unavailable is False
+    assert trap.calls == []
+
+    with patch("crf.import_word.importer.discover_converter", return_value=None):
+        without_converter = import_word(truncated, "sample.doc", STUDY)
+    assert without_converter.status == STATUS_FAILED
+    assert without_converter.error_category == ERROR_CORRUPT_FILE
+    assert without_converter.registry is None
+    assert without_converter.converter_unavailable is False
+
+
+@pytest.mark.parametrize(
+    "streams",
+    [
+        {"WordDocument": b"NOT_A_FIB" + b"\x00" * 100, "1Table": b"\x00" * 64},
+        {"WordDocument": _fib(w_ident=0x1234) + b"\x00" * 64, "1Table": b"\x00" * 64},
+        {"WordDocument": _fib(n_fib=0x0040) + b"\x00" * 64, "1Table": b"\x00" * 64},
+        {"WordDocument": _fib() + b"\x00" * 64},
+        {"WordDocument": _fib() + b"\x00" * 64, "0Table": b"\x00" * 64},
+        {"Workbook": b"\x00" * 64, "1Table": b"\x00" * 64},
+    ],
+)
+def test_r04_01_invalid_word_structure_is_corrupt(streams):
+    data = _ole_document(streams)
+    info = detect_format(data, "sample.doc")
+    assert info.detected == FORMAT_CORRUPT
+    report = import_word(data, "sample.doc", STUDY, converter=ScriptedConverter("ok", payload_bytes=_synthetic_docx()))
+    assert report.status == STATUS_FAILED
+    assert report.error_category == ERROR_CORRUPT_FILE
+    assert report.registry is None
+
+
+def test_r04_01_valid_doc_structures_with_zero_or_one_table():
+    one_table = _ole_document({"WordDocument": _fib(flags=0x0200) + b"\x00" * 64, "1Table": b"\x00" * 64})
+    zero_table = _ole_document({"WordDocument": _fib(flags=0x0000) + b"\x00" * 64, "0Table": b"\x00" * 64})
+    assert detect_format(one_table, "one.doc").detected == FORMAT_DOC
+    assert detect_format(zero_table, "zero.doc").detected == FORMAT_DOC
+    assert detect_format(one_table, "one.docx").extension_matches is False
+
+
+def test_r04_01_valid_doc_still_missing_converter_without_backend(monkeypatch):
+    data = _synthetic_doc()
+    assert detect_format(data, "valid.doc").detected == FORMAT_DOC
+    monkeypatch.setattr("crf.import_word.importer.discover_converter", lambda: None)
+    report = import_word(data, "valid.doc", STUDY)
+    assert report.status == STATUS_FAILED
+    assert report.error_category == ERROR_MISSING_CONVERTER
+    assert report.converter_unavailable is True
+    assert report.registry is None

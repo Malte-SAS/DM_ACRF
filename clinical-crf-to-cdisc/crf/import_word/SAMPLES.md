@@ -11,7 +11,10 @@
 |`sample_crf_swapped.doc`|`.doc`|`sample_crf.docx` 原字节仅改扩展名|`DOCX`（按内容识别）|`OK`，`extension_matches=false`|
 |`sample_crf_swapped.docx`|`.docx`|`sample_crf.doc` 原字节仅改扩展名|`DOC`（按内容识别）|`OK`，`extension_matches=false`|
 |`corrupt.docx`|`.docx`|随机字节 + ZIP 魔数但缺 OOXML 部件|`CORRUPT`|`FAILED` / `CORRUPT_FILE`|
-|`corrupt.doc`|`.doc`|OLE2 魔数 + 截断内容|`DOC`|`FAILED` / `CORRUPT_FILE`（转换/解析失败）|
+|`corrupt.doc`|`.doc`|OLE2 魔数 + 截断内容（容器校验失败）|`CORRUPT`|`FAILED` / `CORRUPT_FILE`，不调用转换器|
+|`truncated_magic.doc`|`.doc`|仅 8 字节 OLE2 魔数|`CORRUPT`|`FAILED` / `CORRUPT_FILE`，不调用转换器|
+|`truncated_partial.doc`|`.doc`|合法 DOC 截断至 2048 字节|`CORRUPT`|`FAILED` / `CORRUPT_FILE`，不调用转换器|
+|`nonword_ole.doc`|`.doc`|合法 OLE2 容器但仅含 `Workbook` 流（非 Word 文档）|`CORRUPT`|`FAILED` / `CORRUPT_FILE`，不调用转换器|
 
 ## 输出样例（导入清单 `dm-acrf/import-word/manifest/1.0`）
 
@@ -60,6 +63,7 @@ assert report.status == "OK" or report.error_category in {
 ## 边界与约束
 
 - 原件只读：`import_word` 接受 `bytes`，不写回输入路径；`Registry.sha256` 锚定原件 SHA-256，转换摘要另存于 `conversion.converted_sha256` 和 `source_trace[].parsed_sha256`。
+- DOC 识别在调用转换器之前完成结构校验：OLE2/CFB 头与扇区对齐、FAT/DIFAT/目录/miniFAT 链、流长度与声明大小一致、`WordDocument` 流存在、FIB `wIdent=0xA5EC` 与 `nFib` 合法、FIB 指示的 `0Table`/`1Table` 表流存在；任一不满足即 `CORRUPT_FILE`，不依赖环境是否安装转换器。
 - DOC 转换只在 `tempfile.mkdtemp(prefix="dm_acrf_word_", dir=temp_root)` 创建的独占目录执行，结束后强制清理并记录 `temp_cleanup`。
 - 失败报告 `registry=None`、字段集合为空；调用方不得用空 Registry 替代失败结果。
 - 转换器发现顺序：`DM_ACRF_DOC_CONVERTER` → LibreOffice (`soffice`/`libreoffice`/`lowriter`) → Windows Word COM；不可用时明确报 `MISSING_CONVERTER`，不静默降级。
