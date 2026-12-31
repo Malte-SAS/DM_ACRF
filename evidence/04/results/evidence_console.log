@@ -1,0 +1,67 @@
+{
+  "study": "ROOM04-SYN-001",
+  "converter": {
+    "name": "word-com",
+    "kind": "word_com",
+    "version": "16.0",
+    "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+  },
+  "04-A": {
+    "all_original_hashes_unchanged": true,
+    "before": {
+      "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+      "sample_crf.doc": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "sample_crf.docx": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sample_crf_swapped.doc": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sample_crf_swapped.docx": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "samples.json": "12e5fc12b3623602e6c98d3952995cae27cae6658290ed0b2a3bde9dd73111ee"
+    },
+    "after": {
+      "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+      "sample_crf.doc": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "sample_crf.docx": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sample_crf_swapped.doc": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sample_crf_swapped.docx": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "samples.json": "12e5fc12b3623602e6c98d3952995cae27cae6658290ed0b2a3bde9dd73111ee"
+    },
+    "count": 6
+  },
+  "04-B": {
+    "real_status": [
+      "OK",
+      "OK"
+    ],
+    "field_set_diff": {
+      "left_only": [],
+      "right_only": []
+    },
+    "content_diff": [],
+    "merge_range_diff": [],
+    "source_columns_changed": [
+      "SOURCE_FILE",
+      "original_sha256"
+    ],
+    "simulated_status": "OK",
+    "simulated_field_set_diff": {
+      "left_only": [],
+      "right_only": []
+    }
+  },
+  "04-C": {
+    "error_categories": [
+      "CONVERTER_TIMEOUT",
+      "CORRUPT_FILE",
+      "MISSING_CONVERTER"
+    ],
+    "all_failures_have_no_success_record": true,
+    "retry_status": "OK",
+    "temp_root_remaining": []
+  },
+  "commands": [
+    "python -B evidence/04/make_samples.py",
+    "python -B evidence/04/make_evidence.py",
+    "python -B -m pytest -q --basetemp=.tmp/pytest"
+  ]
+}

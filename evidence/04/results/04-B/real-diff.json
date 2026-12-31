@@ -1,0 +1,162 @@
+{
+  "left": {
+    "filename": "sample_crf.docx",
+    "original_sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+    "detected_format": "DOCX"
+  },
+  "right": {
+    "filename": "sample_crf.doc",
+    "original_sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+    "detected_format": "DOC"
+  },
+  "field_set_diff": {
+    "left_only": [],
+    "right_only": []
+  },
+  "dp_id_diff": {
+    "left_only": [],
+    "right_only": []
+  },
+  "occurrence_count": {
+    "left": 8,
+    "right": 8
+  },
+  "content_diff": [],
+  "merge_range_diff": [],
+  "merge_range_count": {
+    "left": 1,
+    "right": 1
+  },
+  "source_column_diff": [
+    {
+      "index": 0,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 0,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 1,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 1,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 2,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 2,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 3,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 3,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 4,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 4,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 5,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 5,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 6,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 6,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    },
+    {
+      "index": 7,
+      "column": "SOURCE_FILE",
+      "left": "sample_crf.docx",
+      "right": "sample_crf.doc"
+    },
+    {
+      "index": 7,
+      "column": "original_sha256",
+      "left": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "right": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789"
+    }
+  ],
+  "source_columns_changed": [
+    "SOURCE_FILE",
+    "original_sha256"
+  ],
+  "headers": {
+    "left": [],
+    "right": []
+  },
+  "visits": {
+    "left": [
+      "筛选期"
+    ],
+    "right": [
+      "筛选期"
+    ]
+  },
+  "units": {
+    "left": [
+      "kg"
+    ],
+    "right": [
+      "kg"
+    ]
+  },
+  "options": {
+    "left": [
+      "否",
+      "是"
+    ],
+    "right": [
+      "否",
+      "是"
+    ]
+  }
+}

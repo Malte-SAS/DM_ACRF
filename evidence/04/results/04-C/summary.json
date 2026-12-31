@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "case": "corrupt-docx",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "error_message": "unrecognized or damaged file: invalid OOXML package: BadZipFile: File is not a zip file",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "case": "corrupt-doc",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "error_message": "ConversionFailedError: Word COM conversion failed (exit 1): Word 在试图打开文件时遇到错误。\r\n请尝试下列方法:\r\n* 检查文档或驱动器的文件权限。\r\n* 确保有足够的内存和磁盘空间。\r\n* 用文本恢复转换器打开文件。 (E:\\AI_workbuddy\\spaces\\...\\source.doc)\r\nAt E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_okuatoq1\\word_com.ps1:13 char:3\r\n+   $doc = $word.Documents.Open($InPath, $false, $true)\r\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (:) [], COMException\r\n    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_okuatoq1",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "case": "missing-converter",
+      "status": "FAILED",
+      "error_category": "MISSING_CONVERTER",
+      "error_message": "simulated missing converter",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_3i_x7mm0",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "case": "converter-timeout",
+      "status": "FAILED",
+      "error_category": "CONVERTER_TIMEOUT",
+      "error_message": "simulated timeout after 60.0s",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_l4jqmty7",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "case": "conversion-corrupt-output",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "error_message": "ValueError: converter output is not a valid DOCX package",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_1w7k9rai",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "case": "env-disabled-converter",
+      "status": "FAILED",
+      "error_category": "MISSING_CONVERTER",
+      "error_message": "no local DOC-to-DOCX converter available",
+      "registry_is_none": true,
+      "manifest_points": 0,
+      "manifest_occurrences": 0,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    }
+  ],
+  "retry": {
+    "status": "OK",
+    "error_category": "",
+    "points": 8,
+    "occurrences": 8,
+    "temp_cleanup": {
+      "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_alyozfke",
+      "created": true,
+      "cleaned": true,
+      "remaining": []
+    }
+  },
+  "temp_root_remaining": []
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "dm-acrf/import-word/samples/1.0",
+  "generation_steps": [
+    "python-docx 合成 sample_crf.docx（合并表头 gridSpan=3、访视筛选期、体重（kg）、是否用药 ○是 ○否）",
+    "本机 Word COM 只读打开临时副本并 SaveAs2 Format=0 生成 sample_crf.doc（Word 97-2003 二进制 DOC）",
+    "互换扩展名生成 sample_crf_swapped.doc / sample_crf_swapped.docx（字节不变）",
+    "构造 corrupt.docx（ZIP 魔数但无 OOXML 部件）与 corrupt.doc（OLE2 魔数但截断）",
+    "逐一记录 SHA-256；生成前后核对源字节哈希不变"
+  ],
+  "dependencies": {
+    "python": "3.13.14",
+    "python-docx": "1.2.0",
+    "word_com": {
+      "converter": "word-com",
+      "version": "16.0",
+      "format": 0,
+      "input_sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af"
+    }
+  },
+  "files": {
+    "corrupt.doc": {
+      "sha256": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "size": 1057,
+      "source": "synthetic"
+    },
+    "corrupt.docx": {
+      "sha256": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+      "size": 57,
+      "source": "synthetic"
+    },
+    "sample_crf.doc": {
+      "sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "size": 85504,
+      "source": "synthetic"
+    },
+    "sample_crf.docx": {
+      "sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "size": 36950,
+      "source": "synthetic"
+    },
+    "sample_crf_swapped.doc": {
+      "sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "size": 36950,
+      "source": "synthetic"
+    },
+    "sample_crf_swapped.docx": {
+      "sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "size": 85504,
+      "source": "synthetic"
+    },
+    "samples.json": {
+      "sha256": "3134470c87ac9e59edd180237a4d28209a638519f898b3801b6bf976e4e02ba2",
+      "size": 2094,
+      "source": "unknown"
+    }
+  }
+}

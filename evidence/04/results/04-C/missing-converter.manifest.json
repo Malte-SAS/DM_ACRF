@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "MISSING_CONVERTER",
+  "error_message": "simulated missing converter",
+  "filename": "sample_crf.doc",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "DOC",
+  "extension": "doc",
+  "extension_matches": true,
+  "original_sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+  "original_size": 85504,
+  "parsed_sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+  "conversion": null,
+  "converter_unavailable": true,
+  "temp_cleanup": {
+    "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_3i_x7mm0",
+    "created": true,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}

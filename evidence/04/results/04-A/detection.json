@@ -1,0 +1,122 @@
+{
+  "converter": {
+    "name": "word-com",
+    "kind": "word_com",
+    "version": "16.0",
+    "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+  },
+  "cases": [
+    {
+      "filename": "sample_crf.docx",
+      "detected": "DOCX",
+      "extension": "docx",
+      "extension_matches": true,
+      "original_sha256_before": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "original_sha256_after": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "status": "OK",
+      "error_category": "",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "sample_crf.doc",
+      "detected": "DOC",
+      "extension": "doc",
+      "extension_matches": true,
+      "original_sha256_before": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "original_sha256_after": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "status": "OK",
+      "error_category": "",
+      "converter": {
+        "name": "word-com",
+        "kind": "word_com",
+        "version": "16.0",
+        "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+      },
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_fyvn7amc",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "sample_crf_swapped.doc",
+      "detected": "DOCX",
+      "extension": "doc",
+      "extension_matches": false,
+      "original_sha256_before": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "original_sha256_after": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "status": "OK",
+      "error_category": "",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "sample_crf_swapped.docx",
+      "detected": "DOC",
+      "extension": "docx",
+      "extension_matches": false,
+      "original_sha256_before": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "original_sha256_after": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "status": "OK",
+      "error_category": "",
+      "converter": {
+        "name": "word-com",
+        "kind": "word_com",
+        "version": "16.0",
+        "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+      },
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_ycmau5r7",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "corrupt.docx",
+      "detected": "CORRUPT",
+      "extension": "docx",
+      "extension_matches": false,
+      "original_sha256_before": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+      "original_sha256_after": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "corrupt.doc",
+      "detected": "DOC",
+      "extension": "doc",
+      "extension_matches": true,
+      "original_sha256_before": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "original_sha256_after": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_mcxy_c_u",
+        "created": true,
+        "cleaned": true,
+        "remaining": []
+      }
+    }
+  ]
+}

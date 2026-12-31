@@ -1,0 +1,3 @@
+python -B evidence/04/make_samples.py
+python -B evidence/04/make_evidence.py
+python -B -m pytest -q --basetemp=.tmp/pytest

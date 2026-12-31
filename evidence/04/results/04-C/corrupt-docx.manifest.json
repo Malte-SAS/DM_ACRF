@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "CORRUPT_FILE",
+  "error_message": "unrecognized or damaged file: invalid OOXML package: BadZipFile: File is not a zip file",
+  "filename": "corrupt.docx",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "CORRUPT",
+  "extension": "docx",
+  "extension_matches": false,
+  "original_sha256": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+  "original_size": 57,
+  "parsed_sha256": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
+  "conversion": null,
+  "converter_unavailable": false,
+  "temp_cleanup": {
+    "workdir": null,
+    "created": false,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}
