@@ -47,8 +47,9 @@ NULL_SEMANTICS: dict[str, str] = {
     "SOURCE_PAGE": "null 表示页码估计不可用（PAGE_ESTIMATE_UNAVAILABLE），不能以 0 代替；"
                    "主键为 (SOURCE_DOCUMENT, SOURCE_XPATH) / LOCATION，页码仅作定位参考。",
     "frozen_ref": "null 表示活动工作快照；非 null 指向经 sha256 校验的冻结版本。",
-    "frozen_events": "来自 append-only registry_event 的 FREEZE 事件证据；为空表示无事件资料，"
-                     "frozen_ref 标记 UNVERIFIED，不得宣称版本已核验。",
+    "frozen_events": "内嵌 FREEZE 事件快照，仅用于内部一致性检查；不能作为独立核验依据。"
+                     "只有可信登记库或单独提供的外部事件确认 version+sha256 后才标记 VERIFIED，"
+                     "缺少独立依据时保持 UNVERIFIED。",
     "source_ids": "provisional_dp_id -> canonical_dp_id 的归并映射，不删除任何来源。",
 }
 
@@ -98,8 +99,8 @@ RULE_BASIS: list[dict[str, Any]] = [
         "version": "1",
         "module": "crf/freeze.py, crf/contracts/events.py, crf/contracts/validate.py",
         "basis": ["crf/freeze.py:read/events", "tasks/03/REVIEW.md:R03-02"],
-        "scope": "frozen_ref.version 与 sha256 必须与 append-only registry_event FREEZE 行一致；"
-                 "无事件资料时标 UNVERIFIED，错误版本或摘要拒绝并定位",
+        "scope": "内嵌 frozen_events 仅检内部一致性；只有可信登记库或单独提供的外部 FREEZE 行"
+                 "确认 version+sha256 后才标 VERIFIED，否则 UNVERIFIED；矛盾与冲突拒绝并定位",
         "evidence": "frozen_events[] 与 frozen_ref",
     },
 ]
@@ -210,10 +211,11 @@ class FrozenRef(Record):
 
 
 class FrozenEvent(Record):
-    """Trusted FREEZE row exported from append-only ``crf.freeze.events``."""
+    """FREEZE row exported from append-only ``crf.freeze.events``."""
     version: PositiveInt
     sha256: str
     action: Literal["FREEZE"] = "FREEZE"
+    study: str | None = None
     actor: str = ""
     reason: str = ""
     created: str | None = None

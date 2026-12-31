@@ -40,7 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     p_validate = sub.add_parser("validate", help="校验契约或 v1 快照")
     p_validate.add_argument("source", type=Path)
     p_validate.add_argument("--frozen-events", type=Path, default=None,
-                            help="可信 registry_event FREEZE 行 JSON，未提供时使用契约内嵌 frozen_events")
+                            help="单独提供的可信 registry_event FREEZE 行 JSON（独立核验依据；"
+                                 "契约内嵌 frozen_events 仅作内部一致性检查）")
+    p_validate.add_argument("--require-verified", action="store_true",
+                            help="要求冻结版本已由外部事件核验，否则 UNVERIFIED 时返回非 0")
 
     p_diff = sub.add_parser("diff", help="比较两份 JSON 的来源集合")
     p_diff.add_argument("before", type=Path)
@@ -73,6 +76,9 @@ def main(argv: list[str] | None = None) -> int:
             events = load_frozen_events(args.frozen_events) if args.frozen_events else None
             report = validate(data, frozen_events=events)
             print(json.dumps(report, ensure_ascii=False, indent=2))
+            if args.require_verified and report["status"] == "UNVERIFIED":
+                print("UNVERIFIED: 缺少独立可信冻结事件，未核验版本与摘要", file=sys.stderr)
+                return 1
         elif args.cmd == "diff":
             print(json.dumps(diff_sources(_read(args.before), _read(args.after)),
                              ensure_ascii=False, indent=2))

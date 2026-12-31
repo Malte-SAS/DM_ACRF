@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from .migrate import primary_sources, source_identities
-from .model import CONTRACT_VERSION, ContractDocument, FrozenEvent
+from .model import CONTRACT_VERSION, ContractDocument, FrozenEvent, FrozenRef
 
 
 class ContractError(ValueError):
@@ -39,14 +39,19 @@ def validate(doc: ContractDocument | dict[str, Any],
              frozen_events: list[dict[str, Any] | FrozenEvent] | None = None) -> dict[str, Any]:
     """Validate references, source-set equality, link uniqueness and null/submission semantics.
 
-    ``frozen_events`` is the trusted FREEZE event source (e.g. from
-    ``crf.contracts.events.frozen_events_from_db`` or a JSON export). When omitted,
-    ``frozen_events[]`` embedded in the contract is used; if neither exists, a
-    ``frozen_ref`` is reported as ``UNVERIFIED`` rather than verified.
+    Frozen-event checks are split into two layers (R03-02):
+    * Internal consistency: ``frozen_events[]`` embedded in the document can only
+      prove that ``frozen_ref`` agrees with the copy inside the same file; a
+      contradiction raises ``FROZEN_EVENT_MISMATCH``.
+    * Independent verification: ``VERIFIED`` is granted only when ``frozen_events``
+      is supplied separately (from ``crf.contracts.events.frozen_events_from_db``,
+      ``--frozen-events`` or an explicit API argument) and its FREEZE row matches
+      both ``version`` and ``sha256``. Without independent evidence the report stays
+      ``UNVERIFIED`` (``status="UNVERIFIED"``), never ``VERIFIED``/``PASS``.
 
     Returns a machine-readable verification report; raises ``ContractError`` on any
     dangling reference, source-set loss/fabrication, inferred submission decision,
-    duplicate link or mismatched frozen version/digest.
+    duplicate link or frozen-event contradiction/conflict.
     """
     c = ContractDocument.model_validate(doc) if isinstance(doc, dict) else doc
     dangling: list[str] = []
@@ -147,28 +152,51 @@ def validate(doc: ContractDocument | dict[str, Any],
         if primary_by_point.get(dp, 0) < 1:
             dangling.append(f"point.{dp} 无 PRIMARY 采集来源")
 
-    trusted_events = [FrozenEvent.model_validate(e) if isinstance(e, dict) else e
-                      for e in (frozen_events if frozen_events is not None else c.frozen_events)]
+    def _matches(event: FrozenEvent, ref: FrozenRef) -> bool:
+        return (event.action == "FREEZE"
+                and (event.study is None or event.study == c.study)
+                and event.version == ref.version
+                and event.sha256 == ref.sha256)
+
+    internal_events = c.frozen_events
+    external_events = ([FrozenEvent.model_validate(e) if isinstance(e, dict) else e
+                        for e in frozen_events] if frozen_events is not None else None)
     frozen_verification = "NOT_APPLICABLE"
+    frozen_source = "NOT_APPLICABLE"
+    internal_consistency = "NOT_APPLICABLE"
     if c.frozen_ref:
         if c.frozen_ref.study != c.study or c.frozen_ref.batch != c.batch:
             dangling.append("frozen_ref 与 study/batch 不一致")
         if len(c.frozen_ref.sha256) != 64:
             dangling.append("frozen_ref.sha256 不是 SHA-256")
-        if not trusted_events:
-            frozen_verification = "UNVERIFIED"
+        # 1) 内部一致性：内嵌事件只证明同一文件内部是否自洽，不构成独立核验依据。
+        if internal_events:
+            if any(_matches(e, c.frozen_ref) for e in internal_events):
+                internal_consistency = "MATCH"
+            else:
+                internal_consistency = "MISMATCH"
+                known = sorted(e.version for e in internal_events)
+                frozen_errors.append(
+                    f"frozen_ref.version={c.frozen_ref.version} / sha256={c.frozen_ref.sha256} "
+                    f"与内嵌 frozen_events 内部矛盾（内嵌事件版本={known}；"
+                    f"同版本摘要={'不匹配' if c.frozen_ref.version in known else '不存在'}）")
         else:
-            matched = [e for e in trusted_events
-                       if e.action == "FREEZE" and e.version == c.frozen_ref.version
-                       and e.sha256 == c.frozen_ref.sha256]
-            if matched:
+            internal_consistency = "ABSENT"
+        # 2) 独立核验：仅外部可信事件源可给出 VERIFIED，缺资料则保留 UNVERIFIED。
+        if not external_events:
+            frozen_verification = "UNVERIFIED"
+            frozen_source = "NONE"
+        else:
+            frozen_source = "INDEPENDENT"
+            if any(_matches(e, c.frozen_ref) for e in external_events):
                 frozen_verification = "VERIFIED"
             else:
-                known = sorted(e.version for e in trusted_events)
+                known = sorted(e.version for e in external_events
+                               if e.study is None or e.study == c.study)
                 frozen_errors.append(
                     f"frozen_ref.version={c.frozen_ref.version} / "
-                    f"sha256={c.frozen_ref.sha256} 与可信 registry_event FREEZE 行不符"
-                    f"（事件已知版本={known}；同版本摘要="
+                    f"sha256={c.frozen_ref.sha256} 与独立提供的 registry_event FREEZE 行不符"
+                    f"（外部事件版本={known}；同版本摘要="
                     f"{'不匹配' if c.frozen_ref.version in known else '不存在'}）")
 
     if dangling:
@@ -191,7 +219,10 @@ def validate(doc: ContractDocument | dict[str, Any],
         "batch": c.batch,
         "frozen_version": c.frozen_ref.version if c.frozen_ref else None,
         "frozen_event_verification": frozen_verification,
-        "frozen_event_count": len(trusted_events),
+        "frozen_event_source": frozen_source,
+        "frozen_event_internal_consistency": internal_consistency,
+        "frozen_event_embedded_count": len(internal_events),
+        "frozen_event_external_count": len(external_events or []),
         "counts": {
             "points": len(c.points),
             "provisional_points": len(c.provisional_points),

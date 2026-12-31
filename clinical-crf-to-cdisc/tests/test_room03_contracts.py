@@ -366,33 +366,74 @@ def test_r03_01_not_submitted_decision_roundtrip():
     assert exc.value.code == "EMPTY_MAPPING_NOT_SUBMITTED"
 
 
-def test_r03_02_frozen_version_and_digest_event_verification():
-    """R03-02: 冻结版本与摘要须匹配可信事件；无事件资料标 UNVERIFIED，错误版本拒绝并定位。"""
+def test_r03_02_frozen_version_and_digest_event_verification(tmp_path, capsys):
+    """R03-02 复审：内嵌记录只检内部矛盾；只有独立可信事件才能 VERIFIED（API + CLI）。"""
+    from crf.contracts import cli
     _, after = _base_contract()
     doc, event = _with_frozen_event(after)
-    report = contracts.validate(doc)
-    assert report["frozen_event_verification"] == "VERIFIED"
-    assert report["status"] == "PASS"
+    original_events = [dict(event)]
 
-    no_events = copy.deepcopy(doc)
-    no_events.pop("frozen_events")
-    unverified = contracts.validate(no_events)
-    assert unverified["frozen_event_verification"] == "UNVERIFIED"
+    # 无外部资料：内嵌一致也不得自证 VERIFIED
+    unverified = contracts.validate(doc)
     assert unverified["status"] == "UNVERIFIED"
-    assert contracts.validate(no_events, frozen_events=[event])["frozen_event_verification"] == "VERIFIED"
+    assert unverified["frozen_event_verification"] == "UNVERIFIED"
+    assert unverified["frozen_event_internal_consistency"] == "MATCH"
+    assert unverified["frozen_event_source"] == "NONE"
+    assert contracts.validate(doc, frozen_events=[])["status"] == "UNVERIFIED"
 
+    # 独立匹配：显式提供可信事件才 VERIFIED / PASS
+    ok = contracts.validate(doc, frozen_events=original_events)
+    assert ok["status"] == "PASS"
+    assert ok["frozen_event_verification"] == "VERIFIED"
+    assert ok["frozen_event_source"] == "INDEPENDENT"
+
+    # 内部矛盾：仅改引用版本
     bad_version = copy.deepcopy(doc)
     bad_version["frozen_ref"]["version"] = 999999
     with pytest.raises(contracts.ContractError) as exc:
         contracts.validate(bad_version)
     assert exc.value.code == "FROZEN_EVENT_MISMATCH"
-    assert any("frozen_ref.version=999999" in d for d in exc.value.details)
+    assert any("内部矛盾" in d and "frozen_ref.version=999999" in d for d in exc.value.details)
+
+    # API 与内嵌同步改写：默认仍 UNVERIFIED，且外部原始事件判冲突
+    paired = copy.deepcopy(doc)
+    paired["frozen_ref"]["version"] = paired["frozen_events"][0]["version"] = 999999
+    paired_report = contracts.validate(paired)
+    assert paired_report["status"] == "UNVERIFIED"
+    assert paired_report["frozen_event_verification"] == "UNVERIFIED"
+    assert paired_report["frozen_event_internal_consistency"] == "MATCH"
+    with pytest.raises(contracts.ContractError) as exc2:
+        contracts.validate(paired, frozen_events=original_events)
+    assert exc2.value.code == "FROZEN_EVENT_MISMATCH"
+    assert any("外部" in d and "999999" in d for d in exc2.value.details)
 
     bad_digest = copy.deepcopy(doc)
     bad_digest["frozen_ref"]["sha256"] = "0" * 64
-    with pytest.raises(contracts.ContractError) as exc2:
+    with pytest.raises(contracts.ContractError) as exc3:
         contracts.validate(bad_digest)
-    assert exc2.value.code == "FROZEN_EVENT_MISMATCH"
+    assert exc3.value.code == "FROZEN_EVENT_MISMATCH"
+    with pytest.raises(contracts.ContractError) as exc4:
+        contracts.validate(doc, frozen_events=[dict(event, study="OTHER")])
+    assert exc4.value.code == "FROZEN_EVENT_MISMATCH"
+
+    # CLI 与 API 同步：无外部资料 UNVERIFIED，--require-verified 返回 1
+    src = tmp_path / "contract.json"
+    events_file = tmp_path / "events.json"
+    paired_file = tmp_path / "paired.json"
+    src.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    events_file.write_text(json.dumps(original_events, ensure_ascii=False), encoding="utf-8")
+    paired_file.write_text(json.dumps(paired, ensure_ascii=False), encoding="utf-8")
+    capsys.readouterr()
+    assert cli.main(["validate", str(src)]) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "UNVERIFIED"
+    assert cli.main(["validate", str(src), "--require-verified"]) == 1
+    capsys.readouterr()
+    assert cli.main(["validate", str(src), "--frozen-events", str(events_file),
+                     "--require-verified"]) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "PASS"
+    assert cli.main(["validate", str(paired_file)]) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "UNVERIFIED"
+    assert cli.main(["validate", str(paired_file), "--frozen-events", str(events_file)]) == 1
 
 
 def test_r03_03_duplicate_link_rejected_while_many_to_many_preserved():
