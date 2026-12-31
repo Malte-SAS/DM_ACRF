@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from .migrate import primary_sources, source_identities
-from .model import CONTRACT_VERSION, ContractDocument
+from .model import CONTRACT_VERSION, ContractDocument, FrozenEvent
 
 
 class ContractError(ValueError):
@@ -35,15 +35,24 @@ def diff_sources(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any
 
 
 def validate(doc: ContractDocument | dict[str, Any],
-             expect_sources: set[str] | None = None) -> dict[str, Any]:
-    """Validate references, source-set equality and null/submission semantics.
+             expect_sources: set[str] | None = None,
+             frozen_events: list[dict[str, Any] | FrozenEvent] | None = None) -> dict[str, Any]:
+    """Validate references, source-set equality, link uniqueness and null/submission semantics.
+
+    ``frozen_events`` is the trusted FREEZE event source (e.g. from
+    ``crf.contracts.events.frozen_events_from_db`` or a JSON export). When omitted,
+    ``frozen_events[]`` embedded in the contract is used; if neither exists, a
+    ``frozen_ref`` is reported as ``UNVERIFIED`` rather than verified.
 
     Returns a machine-readable verification report; raises ``ContractError`` on any
-    dangling reference, source-set loss/fabrication or inferred submission decision.
+    dangling reference, source-set loss/fabrication, inferred submission decision,
+    duplicate link or mismatched frozen version/digest.
     """
     c = ContractDocument.model_validate(doc) if isinstance(doc, dict) else doc
     dangling: list[str] = []
     semantics: list[str] = []
+    duplicates: list[str] = []
+    frozen_errors: list[str] = []
 
     points = c.points
     scenes = c.scenes
@@ -111,7 +120,19 @@ def validate(doc: ContractDocument | dict[str, Any],
                 dangling.append(f"block.{b['location']}.context.{key} -> {value}")
 
     primary_by_point: dict[str, int] = {}
+    seen_link_ids: set[str] = set()
+    seen_business_keys: set[tuple[str, str, str, str]] = set()
     for link in c.links:
+        # R03-03: link_id 与业务关联组合均唯一；不同 role/source/scene 的合法多对多不受影响。
+        business_key = (link.dp_id, link.scene_id, link.source_id, link.role)
+        if link.link_id in seen_link_ids:
+            duplicates.append(f"link.{link.link_id}: link_id 重复")
+        if business_key in seen_business_keys:
+            duplicates.append(
+                f"link.{link.link_id}: 业务关联 ({link.dp_id}, {link.scene_id}, "
+                f"{link.source_id}, {link.role}) 重复")
+        seen_link_ids.add(link.link_id)
+        seen_business_keys.add(business_key)
         if link.dp_id not in points:
             dangling.append(f"link.{link.link_id}.dp_id -> {link.dp_id}")
         if link.scene_id not in scenes:
@@ -126,16 +147,38 @@ def validate(doc: ContractDocument | dict[str, Any],
         if primary_by_point.get(dp, 0) < 1:
             dangling.append(f"point.{dp} 无 PRIMARY 采集来源")
 
+    trusted_events = [FrozenEvent.model_validate(e) if isinstance(e, dict) else e
+                      for e in (frozen_events if frozen_events is not None else c.frozen_events)]
+    frozen_verification = "NOT_APPLICABLE"
     if c.frozen_ref:
         if c.frozen_ref.study != c.study or c.frozen_ref.batch != c.batch:
             dangling.append("frozen_ref 与 study/batch 不一致")
         if len(c.frozen_ref.sha256) != 64:
             dangling.append("frozen_ref.sha256 不是 SHA-256")
+        if not trusted_events:
+            frozen_verification = "UNVERIFIED"
+        else:
+            matched = [e for e in trusted_events
+                       if e.action == "FREEZE" and e.version == c.frozen_ref.version
+                       and e.sha256 == c.frozen_ref.sha256]
+            if matched:
+                frozen_verification = "VERIFIED"
+            else:
+                known = sorted(e.version for e in trusted_events)
+                frozen_errors.append(
+                    f"frozen_ref.version={c.frozen_ref.version} / "
+                    f"sha256={c.frozen_ref.sha256} 与可信 registry_event FREEZE 行不符"
+                    f"（事件已知版本={known}；同版本摘要="
+                    f"{'不匹配' if c.frozen_ref.version in known else '不存在'}）")
 
     if dangling:
         raise ContractError("DANGLING_REFERENCE", sorted(set(dangling)))
     if semantics:
         raise ContractError("EMPTY_MAPPING_NOT_SUBMITTED", sorted(set(semantics)))
+    if frozen_errors:
+        raise ContractError("FROZEN_EVENT_MISMATCH", sorted(set(frozen_errors)))
+    if duplicates:
+        raise ContractError("DUPLICATE_LINK", sorted(set(duplicates)))
     if expect_sources is not None:
         found = source_identities(c.model_dump())
         added, removed = sorted(found - expect_sources), sorted(expect_sources - found)
@@ -147,6 +190,8 @@ def validate(doc: ContractDocument | dict[str, Any],
         "study": c.study,
         "batch": c.batch,
         "frozen_version": c.frozen_ref.version if c.frozen_ref else None,
+        "frozen_event_verification": frozen_verification,
+        "frozen_event_count": len(trusted_events),
         "counts": {
             "points": len(c.points),
             "provisional_points": len(c.provisional_points),
@@ -162,6 +207,6 @@ def validate(doc: ContractDocument | dict[str, Any],
         "submitted_points": sorted(dp for dp, p in c.points.items()
                                    if p.submission_status in ("SUBMITTED", "NOT_SUBMITTED")),
         "rules": sorted(rule_ids),
-        "status": "PASS",
+        "status": "UNVERIFIED" if frozen_verification == "UNVERIFIED" else "PASS",
     }
     return report

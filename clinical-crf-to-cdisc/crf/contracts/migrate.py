@@ -7,7 +7,7 @@ from typing import Any
 from ..models import Mapping, Versions
 from .model import (
     CONTEXT_KEYS, CONTRACT_VERSION, DEFAULT_SCOPE, RULE_VERSION,
-    AcquisitionScene, ContractDocument, FrozenRef, LinkRole, LogicalPoint,
+    AcquisitionScene, ContractDocument, FrozenEvent, FrozenRef, LinkRole, LogicalPoint,
     RULE_BASIS, SourceAtom, SourceLink, link_id_for, scene_id_for, source_id_for,
 )
 
@@ -61,10 +61,16 @@ def primary_sources(data: dict[str, Any]) -> set[str]:
     return {row["LOCATION"] for row in data.get("rows", [])}
 
 
-def from_snapshot(data: dict[str, Any], frozen_ref: dict[str, Any] | None = None) -> ContractDocument:
+def from_snapshot(data: dict[str, Any], frozen_ref: dict[str, Any] | None = None,
+                  frozen_events: list[dict[str, Any] | FrozenEvent] | None = None) -> ContractDocument:
     """Normalize a Phase 1 ``workflow.snapshot`` / ``freeze.read`` payload into v2."""
+    events = [FrozenEvent.model_validate(e) if isinstance(e, dict) else e
+              for e in (frozen_events or [])]
     if data.get("contract_version") == CONTRACT_VERSION:
-        return ContractDocument.model_validate(data)
+        doc = ContractDocument.model_validate(data)
+        if frozen_events is not None:
+            doc.frozen_events = events
+        return doc
     study = data["study"]
     batch = data["batch"]
     docs = {b["location"]: b for b in data.get("sources", []) if b.get("type") == "source"}
@@ -176,6 +182,7 @@ def from_snapshot(data: dict[str, Any], frozen_ref: dict[str, Any] | None = None
         study=study,
         batch=batch,
         frozen_ref=ref,
+        frozen_events=events,
         versions=Versions.model_validate(data.get("versions", {})),
         scope=data.get("scope", DEFAULT_SCOPE),
         points=points,
@@ -223,17 +230,24 @@ def to_snapshot(contract: ContractDocument | dict[str, Any]) -> dict[str, Any]:
         row["SOURCE_DP_ID"] = link.source_dp_id
         rows.append(row)
 
-    points = {dp: {
-        "DP_ID": p.dp_id,
-        "FIELD": p.field,
-        "RESPONSE_TYPE": p.response_type,
-        "RESPONSE_OPTIONS": list(p.response_options),
-        "UNIT": p.unit,
-        "SUBMISSION_STATUS": p.submission_status,
-        "REVIEW_STATUS": p.review_status,
-        "REVISION": p.revision,
-        "mappings": [m.model_dump() for m in p.mappings],
-    } for dp, p in doc.points.items()}
+    points: dict[str, dict[str, Any]] = {}
+    for dp, p in doc.points.items():
+        payload: dict[str, Any] = {
+            "DP_ID": p.dp_id,
+            "FIELD": p.field,
+            "RESPONSE_TYPE": p.response_type,
+            "RESPONSE_OPTIONS": list(p.response_options),
+            "UNIT": p.unit,
+            "SUBMISSION_STATUS": p.submission_status,
+            "REVIEW_STATUS": p.review_status,
+            "REVISION": p.revision,
+            "mappings": [m.model_dump() for m in p.mappings],
+        }
+        # R03-01: 人工决策依据必须随快照往返，否则重新读入会因缺依据被拒。
+        # 旧快照无该字段时保持原样，from_snapshot 以 None 兼容。
+        if p.submission_decision is not None:
+            payload["submission_decision"] = p.submission_decision.model_dump()
+        points[dp] = payload
     provisional = copy.deepcopy(doc.provisional_points) if doc.provisional_points else copy.deepcopy(points)
     result: dict[str, Any] = {
         "provisional": provisional,

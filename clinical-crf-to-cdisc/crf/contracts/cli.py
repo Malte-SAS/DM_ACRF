@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from .events import load_frozen_events
 from .migrate import from_snapshot, source_identities, to_snapshot
 from .validate import ContractError, diff_sources, validate
 
@@ -29,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     p_migrate.add_argument("target", type=Path)
     p_migrate.add_argument("--frozen-event", type=Path, default=None,
                            help="registry_event 行 JSON，用于写入 frozen_ref")
+    p_migrate.add_argument("--frozen-events", type=Path, default=None,
+                           help="可信 registry_event FREEZE 行 JSON（数组或 {events:[...]}），用于版本与摘要核验")
 
     p_export = sub.add_parser("export", help="统一契约 JSON -> v1 快照 JSON")
     p_export.add_argument("source", type=Path)
@@ -36,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p_validate = sub.add_parser("validate", help="校验契约或 v1 快照")
     p_validate.add_argument("source", type=Path)
+    p_validate.add_argument("--frozen-events", type=Path, default=None,
+                            help="可信 registry_event FREEZE 行 JSON，未提供时使用契约内嵌 frozen_events")
 
     p_diff = sub.add_parser("diff", help="比较两份 JSON 的来源集合")
     p_diff.add_argument("before", type=Path)
@@ -46,8 +51,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "migrate":
             before = _read(args.source)
             ref = _read(args.frozen_event) if args.frozen_event else None
-            contract = from_snapshot(before, frozen_ref=ref)
-            report = validate(contract, expect_sources=source_identities(before))
+            events = load_frozen_events(args.frozen_events) if args.frozen_events else None
+            contract = from_snapshot(before, frozen_ref=ref, frozen_events=events)
+            report = validate(contract, expect_sources=source_identities(before),
+                              frozen_events=events)
             diff = diff_sources(before, contract.model_dump())
             if not diff["equal"] or not diff["primary_equal"]:
                 raise ContractError("SOURCE_SET_MISMATCH", [json.dumps(diff, ensure_ascii=False)])
@@ -63,7 +70,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"diff": diff}, ensure_ascii=False, indent=2))
         elif args.cmd == "validate":
             data = _read(args.source)
-            report = validate(data)
+            events = load_frozen_events(args.frozen_events) if args.frozen_events else None
+            report = validate(data, frozen_events=events)
             print(json.dumps(report, ensure_ascii=False, indent=2))
         elif args.cmd == "diff":
             print(json.dumps(diff_sources(_read(args.before), _read(args.after)),

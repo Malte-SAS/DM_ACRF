@@ -182,11 +182,14 @@ def test_legacy_frozen_snapshot_readable_after_unlock_and_edit(tmp_path):
                          "FROM registry_event WHERE study=? AND version=?", (sid, version)).fetchone()
         ref = dict(zip(("version", "action", "actor", "reason", "created", "sha256"), row))
         ref.update(study=data["study"], batch=data["batch"])
+        trusted_events = [e.model_dump() for e in contracts.frozen_events_from_db(db, sid)]
         legacy = freeze.read(db, sid, version)
 
-        contract = contracts.from_snapshot(legacy, frozen_ref=ref)
-        report = contracts.validate(contract, expect_sources=contracts.source_identities(legacy))
+        contract = contracts.from_snapshot(legacy, frozen_ref=ref, frozen_events=trusted_events)
+        report = contracts.validate(contract, expect_sources=contracts.source_identities(legacy),
+                                    frozen_events=trusted_events)
         assert report["frozen_version"] == 1
+        assert report["frozen_event_verification"] == "VERIFIED"
         assert len(contract.frozen_ref.sha256) == 64
         assert contract.frozen_ref.sha256 == ref["sha256"]
         canonical = [p for p in contract.points.values() if p.field == "体重"]
@@ -200,7 +203,8 @@ def test_legacy_frozen_snapshot_readable_after_unlock_and_edit(tmp_path):
         height = next(p for p in storage.load(db, sid).points.values() if p.FIELD == "身高")
         storage.edit(db, sid, height, "DM", "修订单位", UNIT="cm", REVIEW_STATUS="PENDING")
         assert freeze.read(db, sid, version) == legacy
-        assert contracts.from_snapshot(freeze.read(db, sid, version), frozen_ref=ref).model_dump() == contract.model_dump()
+        assert contracts.from_snapshot(freeze.read(db, sid, version), frozen_ref=ref,
+                                       frozen_events=trusted_events).model_dump() == contract.model_dump()
 
 
 # --- 03-C 反例、空映射语义与 CLI ---
@@ -320,3 +324,96 @@ def test_cli_migrate_export_validate_diff(tmp_path):
     payload["links"][0]["source_id"] = "SRC_missing"
     bad.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     assert cli.main(["validate", str(bad)]) == 1
+
+
+# --- R03-01 ~ R03-03 审核整改回归用例 ---
+
+def _with_frozen_event(doc: dict) -> tuple[dict, dict]:
+    event = {
+        "version": 1, "action": "FREEZE", "actor": "DM", "reason": "合成冻结",
+        "created": "2026-12-31 00:00:00", "sha256": "a" * 64,
+    }
+    payload = copy.deepcopy(doc)
+    payload["frozen_ref"] = {"study": payload["study"], "batch": payload["batch"], **event}
+    payload["frozen_events"] = [event]
+    return payload, event
+
+
+def test_r03_01_not_submitted_decision_roundtrip():
+    """R03-01: NOT_SUBMITTED 人工依据完整往返；旧数据缺失字段可读但不伪称已判定。"""
+    _, after = _base_contract()
+    dp = next(iter(after["points"]))
+    decision = {
+        "status": "NOT_SUBMITTED", "actor": "DM", "reason": "人工判定无对应 SDTM 变量",
+        "basis": ["STUDY_WORKFLOW.md §后续阶段约束"], "rule_ref": "RULE:SUBMISSION_DECISION_V1",
+    }
+    after["points"][dp]["submission_status"] = "NOT_SUBMITTED"
+    after["points"][dp]["submission_decision"] = decision
+    assert contracts.validate(after)["submitted_points"] == [dp]
+
+    exported = contracts.to_snapshot(after)
+    assert exported["points"][dp]["submission_decision"] == decision
+    reimported = contracts.from_snapshot(exported)
+    assert reimported.points[dp].submission_status == "NOT_SUBMITTED"
+    assert reimported.points[dp].submission_decision.model_dump() == decision
+    assert contracts.validate(reimported)["submitted_points"] == [dp]
+
+    legacy_missing = copy.deepcopy(exported)
+    legacy_missing["points"][dp].pop("submission_decision")
+    assert contracts.from_snapshot(legacy_missing).points[dp].submission_decision is None
+    with pytest.raises(contracts.ContractError) as exc:
+        contracts.validate(contracts.from_snapshot(legacy_missing))
+    assert exc.value.code == "EMPTY_MAPPING_NOT_SUBMITTED"
+
+
+def test_r03_02_frozen_version_and_digest_event_verification():
+    """R03-02: 冻结版本与摘要须匹配可信事件；无事件资料标 UNVERIFIED，错误版本拒绝并定位。"""
+    _, after = _base_contract()
+    doc, event = _with_frozen_event(after)
+    report = contracts.validate(doc)
+    assert report["frozen_event_verification"] == "VERIFIED"
+    assert report["status"] == "PASS"
+
+    no_events = copy.deepcopy(doc)
+    no_events.pop("frozen_events")
+    unverified = contracts.validate(no_events)
+    assert unverified["frozen_event_verification"] == "UNVERIFIED"
+    assert unverified["status"] == "UNVERIFIED"
+    assert contracts.validate(no_events, frozen_events=[event])["frozen_event_verification"] == "VERIFIED"
+
+    bad_version = copy.deepcopy(doc)
+    bad_version["frozen_ref"]["version"] = 999999
+    with pytest.raises(contracts.ContractError) as exc:
+        contracts.validate(bad_version)
+    assert exc.value.code == "FROZEN_EVENT_MISMATCH"
+    assert any("frozen_ref.version=999999" in d for d in exc.value.details)
+
+    bad_digest = copy.deepcopy(doc)
+    bad_digest["frozen_ref"]["sha256"] = "0" * 64
+    with pytest.raises(contracts.ContractError) as exc2:
+        contracts.validate(bad_digest)
+    assert exc2.value.code == "FROZEN_EVENT_MISMATCH"
+
+
+def test_r03_03_duplicate_link_rejected_while_many_to_many_preserved():
+    """R03-03: link_id 与业务组合重复拒绝，合法一对多/多对多关联保留。"""
+    with closing(storage.connect(":memory:")) as db:
+        sid = _build(db, _matrix_and_options())
+        doc = contracts.from_snapshot(snapshot(db, sid)).model_dump()
+    assert contracts.validate(doc)["status"] == "PASS"
+
+    dup_id = copy.deepcopy(doc)
+    dup_id["links"].append(copy.deepcopy(dup_id["links"][0]))
+    with pytest.raises(contracts.ContractError) as exc:
+        contracts.validate(dup_id)
+    assert exc.value.code == "DUPLICATE_LINK"
+    assert any("link_id 重复" in d for d in exc.value.details)
+
+    dup_business = copy.deepcopy(doc)
+    clone = copy.deepcopy(dup_business["links"][0])
+    clone["link_id"] = "LK_fabricated_unique_id"
+    dup_business["links"].append(clone)
+    with pytest.raises(contracts.ContractError) as exc2:
+        contracts.validate(dup_business)
+    assert exc2.value.code == "DUPLICATE_LINK"
+    assert any("业务关联" in d for d in exc2.value.details)
