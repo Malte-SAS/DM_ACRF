@@ -140,13 +140,18 @@ erDiagram
 - `frozen_ref{study, batch, version, sha256, action="FREEZE", actor, reason, created}` 对应
   `crf.freeze.read(db, sid, version)`；读取时校验 payload 的 SHA-256。冻结只表示采集版本留存，
   不表示批准申报或临床验证；标准资料版本由 `versions` 与 `standards` 单独登记。
-- **冻结事件核验（`RULE:FROZEN_EVENT_V1`）**：可信事件源为 append-only `registry_event`
-  的 `FREEZE` 行（受 `crf/freeze.py` 只读触发器保护），通过
-  `crf.contracts.events.frozen_events_from_db(db, sid)` 导出并写入 `frozen_events[]`，
-  或在 `validate(..., frozen_events=...)` / CLI `--frozen-events <events.json>` 显式提供。
-  `validate()` 要求 `frozen_ref.version` 与 `sha256` 同时匹配同一 `FREEZE` 事件：
-  不匹配抛 `FROZEN_EVENT_MISMATCH` 并列出事件已知版本；无事件资料则报告
-  `frozen_event_verification="UNVERIFIED"`、`status="UNVERIFIED"`，**不得视为版本已核验**。
+- **冻结事件核验（`RULE:FROZEN_EVENT_V1`）** 分为两层，严格区分“内部一致”与“独立核验”：
+  1. **内部一致性**：契约内嵌 `frozen_events[]` 只是同文件内的事件副本，只能检查
+     `frozen_ref` 与副本是否自洽；`version` 或 `sha256` 矛盾抛 `FROZEN_EVENT_MISMATCH`
+     （报告 `frozen_event_internal_consistency="MISMATCH"`）。**内嵌记录永不产生 `VERIFIED`**，
+     即使把 `frozen_ref.version` 与内嵌事件版本同步改写，默认 `validate(d)` 仍为
+     `frozen_event_verification="UNVERIFIED"`、`status="UNVERIFIED"`。
+  2. **独立核验**：只有来自 append-only `registry_event` 的 `FREEZE` 行、经可信登记库
+     `crf.contracts.events.frozen_events_from_db(db, sid)` 导出或单独提供的事件文件
+     （`validate(..., frozen_events=...)` / CLI `--frozen-events <events.json>`）同时匹配
+     `version + sha256` 时才标记 `VERIFIED`、`status="PASS"`（`frozen_event_source="INDEPENDENT"`）；
+     外部冲突抛 `FROZEN_EVENT_MISMATCH`，无外部资料保持 `UNVERIFIED`。CLI 另提供
+     `--require-verified`，使 `UNVERIFIED` 返回非 0，便于流水线强制独立核验。
   `to_snapshot` 回导 v1 快照不含事件清单，重新读入时用 `--frozen-events` 重新附加。
 
 ## 6. 输入输出样例与复现

@@ -440,3 +440,70 @@ DUPLICATE_LINK: link.LK_29068d73d8d0d639776c: link_id 重复; link.LK_29068d73d8
 === 对照反例: missing scene ===
 DANGLING_REFERENCE: link.LK_29068d73d8d0d639776c.scene_id -> missing
 (exit=1 预期拒绝)
+
+=== R03-02 复审：内部一致性 vs 独立事件核验（CLI 同步语义） ===
+--- 无外部事件：UNVERIFIED（内嵌事件不自证） ---
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "status": "UNVERIFIED"
+--- 无外部事件 + --require-verified：exit=1 预期 ---
+UNVERIFIED: 缺少独立可信冻结事件，未核验版本与摘要
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+  "frozen_version": 1,
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_06083ec4d468752e16d00863",
+    "DP_9e20be8c8cff64233b446245",
+    "DP_e469640af35f3918677d3f2c"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "UNVERIFIED"
+}
+(exit=1 预期)
+--- 独立事件匹配 + --require-verified：PASS ---
+  "frozen_event_verification": "VERIFIED",
+  "frozen_event_source": "INDEPENDENT",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 1,
+  "status": "PASS"
+--- 同步改写 frozen_ref.version 与内嵌 frozen_events[0].version ---
+--- 同步改写无外部事件：仍 UNVERIFIED ---
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "status": "UNVERIFIED"
+--- 同步改写的外部冲突：FROZEN_EVENT_MISMATCH ---
+FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与独立提供的 registry_event FREEZE 行不符（外部事件版本=[1]；同版本摘要=不存在）
+(exit=1 预期)

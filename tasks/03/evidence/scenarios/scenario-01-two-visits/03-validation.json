@@ -1,5 +1,5 @@
 {
-  "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
+  "batch": "3e19e58712f014f3bc026655a692cb0983cc92393a4149d9fbf0fe4d42e70cb1",
   "contract_version": "registry-contract/2.0",
   "counts": {
     "links": 2,
@@ -11,9 +11,12 @@
     "sources": 5
   },
   "empty_mapping_points": [
-    "DP_dac446b8dd52a6c25e0d87ff"
+    "DP_a4367a72033fca8e9d886a3b"
   ],
-  "frozen_event_count": 0,
+  "frozen_event_embedded_count": 0,
+  "frozen_event_external_count": 0,
+  "frozen_event_internal_consistency": "NOT_APPLICABLE",
+  "frozen_event_source": "NOT_APPLICABLE",
   "frozen_event_verification": "NOT_APPLICABLE",
   "frozen_version": null,
   "primary_source_identities": 2,

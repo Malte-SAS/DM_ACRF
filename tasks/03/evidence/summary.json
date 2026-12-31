@@ -4,13 +4,13 @@
     "dangling_link_source": {
       "code": "DANGLING_REFERENCE",
       "details": [
-        "link.LK_29068d73d8d0d639776c.source_id -> SRC_dangling_reference_for_test"
+        "link.LK_d99cba0ea8c1baa3d173.source_id -> SRC_dangling_reference_for_test"
       ]
     },
     "dangling_rule_ref": {
       "code": "DANGLING_REFERENCE",
       "details": [
-        "link.LK_29068d73d8d0d639776c.rule_ref -> RULE:UNREGISTERED_V9"
+        "link.LK_d99cba0ea8c1baa3d173.rule_ref -> RULE:UNREGISTERED_V9"
       ]
     },
     "dangling_source_ids": {
@@ -22,32 +22,38 @@
     "duplicate_link_id_new_business": {
       "code": "DUPLICATE_LINK",
       "details": [
-        "link.LK_29068d73d8d0d639776c: link_id 重复"
+        "link.LK_d99cba0ea8c1baa3d173: link_id 重复"
       ]
     },
     "duplicate_primary_link": {
       "code": "DUPLICATE_LINK",
       "details": [
-        "link.LK_29068d73d8d0d639776c: link_id 重复",
-        "link.LK_29068d73d8d0d639776c: 业务关联 (DP_209eae9e4cdc12b561e39009, SC_bae36d75170199d6833e, SRC_e923c7251e03f3648211, PRIMARY) 重复"
+        "link.LK_d99cba0ea8c1baa3d173: link_id 重复",
+        "link.LK_d99cba0ea8c1baa3d173: 业务关联 (DP_e469640af35f3918677d3f2c, SC_ede6a748d8d513bc9e69, SRC_9f3eb38787ebebb33494, PRIMARY) 重复"
       ]
     },
     "empty_mapping_not_submitted": {
       "code": "EMPTY_MAPPING_NOT_SUBMITTED",
       "details": [
-        "point.DP_209eae9e4cdc12b561e39009: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+        "point.DP_06083ec4d468752e16d00863: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
       ]
     },
     "frozen_digest_mismatch": {
       "code": "FROZEN_EVENT_MISMATCH",
       "details": [
-        "frozen_ref.version=1 / sha256=0000000000000000000000000000000000000000000000000000000000000000 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不匹配）"
+        "frozen_ref.version=1 / sha256=0000000000000000000000000000000000000000000000000000000000000000 与内嵌 frozen_events 内部矛盾（内嵌事件版本=[1]；同版本摘要=不匹配）"
       ]
     },
     "frozen_version_mismatch": {
       "code": "FROZEN_EVENT_MISMATCH",
       "details": [
-        "frozen_ref.version=999999 / sha256=77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不存在）"
+        "frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与内嵌 frozen_events 内部矛盾（内嵌事件版本=[1]；同版本摘要=不存在）"
+      ]
+    },
+    "paired_version_external_conflict": {
+      "code": "FROZEN_EVENT_MISMATCH",
+      "details": [
+        "frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与独立提供的 registry_event FREEZE 行不符（外部事件版本=[1]；同版本摘要=不存在）"
       ]
     },
     "source_set_mismatch": {
@@ -60,13 +66,13 @@
     "submitted_without_decision": {
       "code": "EMPTY_MAPPING_NOT_SUBMITTED",
       "details": [
-        "point.DP_209eae9e4cdc12b561e39009: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+        "point.DP_06083ec4d468752e16d00863: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
       ]
     }
   },
   "scenarios": [
     {
-      "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
+      "batch": "3e19e58712f014f3bc026655a692cb0983cc92393a4149d9fbf0fe4d42e70cb1",
       "diff_migrate": {
         "added": [],
         "after_count": 5,
@@ -98,8 +104,8 @@
           "UNASSESSED"
         ],
         "primary_source_locations": [
-          "D993d01829b9b7c224c31#/w:document/w:body/w:p[2]",
-          "D993d01829b9b7c224c31#/w:document/w:body/w:p[4]"
+          "D0131ed5943fa98b3aedd#/w:document/w:body/w:p[2]",
+          "D0131ed5943fa98b3aedd#/w:document/w:body/w:p[4]"
         ],
         "visits": [
           "访视1",
@@ -109,7 +115,7 @@
       "scenario": "scenario-01-two-visits",
       "study": "R03-SYN-01",
       "validation": {
-        "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
+        "batch": "3e19e58712f014f3bc026655a692cb0983cc92393a4149d9fbf0fe4d42e70cb1",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 2,
@@ -121,9 +127,12 @@
           "sources": 5
         },
         "empty_mapping_points": [
-          "DP_dac446b8dd52a6c25e0d87ff"
+          "DP_a4367a72033fca8e9d886a3b"
         ],
-        "frozen_event_count": 0,
+        "frozen_event_embedded_count": 0,
+        "frozen_event_external_count": 0,
+        "frozen_event_internal_consistency": "NOT_APPLICABLE",
+        "frozen_event_source": "NOT_APPLICABLE",
         "frozen_event_verification": "NOT_APPLICABLE",
         "frozen_version": null,
         "primary_source_identities": 2,
@@ -142,7 +151,7 @@
       }
     },
     {
-      "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
+      "batch": "ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453",
       "diff_migrate": {
         "added": [],
         "after_count": 11,
@@ -174,17 +183,17 @@
           "否"
         ],
         "scene_roles": {
-          "SC_259036616eb389e3e272": [
+          "SC_7515aa1d13a4d8210694": [
             "LINKED",
             "LINKED",
             "PRIMARY"
           ],
-          "SC_84e9f6f11e783ab42f37": [
+          "SC_93265727e80ee7d6dae4": [
             "HEADER",
             "LABEL",
             "PRIMARY"
           ],
-          "SC_fc829b0cdd2ce4c4e829": [
+          "SC_f14bad5e56e28caff4b2": [
             "HEADER",
             "LABEL",
             "PRIMARY"
@@ -200,7 +209,7 @@
       "scenario": "scenario-02-scene-multi-source",
       "study": "R03-SYN-02",
       "validation": {
-        "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
+        "batch": "ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 9,
@@ -212,10 +221,13 @@
           "sources": 11
         },
         "empty_mapping_points": [
-          "DP_b9b02cce5b2ef0b35e367ddc",
-          "DP_c3f016d86d84ec03bb394381"
+          "DP_0c09243da1b82e8ba0db3814",
+          "DP_69326773c193e7940690a70d"
         ],
-        "frozen_event_count": 0,
+        "frozen_event_embedded_count": 0,
+        "frozen_event_external_count": 0,
+        "frozen_event_internal_consistency": "NOT_APPLICABLE",
+        "frozen_event_source": "NOT_APPLICABLE",
         "frozen_event_verification": "NOT_APPLICABLE",
         "frozen_version": null,
         "primary_source_identities": 3,
@@ -234,7 +246,7 @@
       }
     },
     {
-      "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+      "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
       "diff_migrate": {
         "added": [],
         "after_count": 10,
@@ -261,31 +273,31 @@
       },
       "frozen_version": 1,
       "observations": {
-        "canonical_weight_dp": "DP_2b60f5af2523826a47f2e6df",
+        "canonical_weight_dp": "DP_06083ec4d468752e16d00863",
         "empty_mapping_status": [
           "UNASSESSED",
           "UNASSESSED",
           "UNASSESSED"
         ],
-        "frozen_sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
+        "frozen_sha256": "6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687",
         "frozen_version": 1,
         "old_snapshot_still_identical_after_unlock_edit": true,
         "source_ids": {
-          "DP_209eae9e4cdc12b561e39009": "DP_209eae9e4cdc12b561e39009",
-          "DP_2b60f5af2523826a47f2e6df": "DP_2b60f5af2523826a47f2e6df",
-          "DP_7bde89fbd85d614d704ed032": "DP_2b60f5af2523826a47f2e6df",
-          "DP_ef8eea4b41deba7490006ab9": "DP_ef8eea4b41deba7490006ab9"
+          "DP_06083ec4d468752e16d00863": "DP_06083ec4d468752e16d00863",
+          "DP_9e20be8c8cff64233b446245": "DP_9e20be8c8cff64233b446245",
+          "DP_e469640af35f3918677d3f2c": "DP_e469640af35f3918677d3f2c",
+          "DP_f69a9fbbbb1497a89aeefdeb": "DP_06083ec4d468752e16d00863"
         },
         "weight_primary_sources": 2,
         "weight_source_documents": [
-          "Dd30b17898785899d85f7",
-          "Df5e5b8d8087e0297abdf"
+          "D5f344509a29e0128b448",
+          "Dc40ad25674a00382364c"
         ]
       },
       "scenario": "scenario-03-legacy-frozen",
       "study": "R03-SYN-03",
       "validation": {
-        "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+        "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 4,
@@ -297,11 +309,14 @@
           "sources": 10
         },
         "empty_mapping_points": [
-          "DP_209eae9e4cdc12b561e39009",
-          "DP_2b60f5af2523826a47f2e6df",
-          "DP_ef8eea4b41deba7490006ab9"
+          "DP_06083ec4d468752e16d00863",
+          "DP_9e20be8c8cff64233b446245",
+          "DP_e469640af35f3918677d3f2c"
         ],
-        "frozen_event_count": 1,
+        "frozen_event_embedded_count": 1,
+        "frozen_event_external_count": 1,
+        "frozen_event_internal_consistency": "MATCH",
+        "frozen_event_source": "INDEPENDENT",
         "frozen_event_verification": "VERIFIED",
         "frozen_version": 1,
         "primary_source_identities": 4,
@@ -323,19 +338,19 @@
   "synthetic_inputs": {
     "合成-01-两访视体重.docx": {
       "bytes": 36655,
-      "sha256": "2d94b9103245eeed34e1b5ca7f0374f892efd503e322414bb4188ed6795888c4"
+      "sha256": "3e9c0f9c72a0dc18ac5c77d2bece7cef833a6b263b873fa8218efac341310e98"
     },
     "合成-02-矩阵多来源与链接选项.docx": {
       "bytes": 36825,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29"
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342"
     },
     "合成-03A-生命体征.docx": {
       "bytes": 36725,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8"
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202"
     },
     "合成-03B-随访体重.docx": {
       "bytes": 36680,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e"
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40"
     }
   }
 }

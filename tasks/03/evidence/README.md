@@ -22,7 +22,8 @@
 |`scenarios/<场景>/05-roundtrip-v1.json`|契约再导出为 Phase 1 快照 JSON|
 |`scenarios/<场景>/06-diff-before-roundtrip.json`|旧快照读入再导出前后来源集合差异明细|
 |`scenarios/<场景>/07-observations.json`|场景专属实测值（访视、角色、来源地址、冻结指纹等）|
-|`rejections.json`|10 个反例的实际错误码与明细（含 R03-02 版本/摘要不匹配、R03-03 重复关联）|
+|`rejections.json`|11 个反例的实际错误码与明细（含 R03-02 内部矛盾与外部冲突、R03-03 重复关联）|
+|`r03_02_independent_check.json`|R03-02 复审对照：无外部资料 `UNVERIFIED`、独立匹配 `PASS/VERIFIED`、同步改写仍 `UNVERIFIED`、外部冲突 `FROZEN_EVENT_MISMATCH`|
 |`positive_decision.json`|有人工依据的 `NOT_SUBMITTED` 正例校验报告及导出→回读决策往返证据（R03-01）|
 |`summary.json`|汇总：合成输入指纹、三场景校验与差异、反例结果|
 
@@ -45,7 +46,8 @@ PYTHONPATH=clinical-crf-to-cdisc ./.venv/Scripts/python.exe -B -m crf.contracts 
   tasks/03/evidence/scenarios/scenario-01-two-visits/cli-after.json
 PYTHONPATH=clinical-crf-to-cdisc ./.venv/Scripts/python.exe -B -m crf.contracts validate \
   tasks/03/evidence/scenarios/scenario-03-legacy-frozen/02-after-contract.json \
-  --frozen-events tasks/03/evidence/scenarios/scenario-03-legacy-frozen/00-frozen-events.json
+  --frozen-events tasks/03/evidence/scenarios/scenario-03-legacy-frozen/00-frozen-events.json \
+  --require-verified
 TMPDIR=TEMP=TMP="$PWD/.tmp" ./.venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp="$PWD/.tmp/fresh"
 ```
 
@@ -59,5 +61,7 @@ TMPDIR=TEMP=TMP="$PWD/.tmp" ./.venv/Scripts/python.exe -B -m pytest -q -p no:cac
 
 反例拦截：`DANGLING_REFERENCE`（悬空 link.source_id / source_ids / rule_ref）、
 `EMPTY_MAPPING_NOT_SUBMITTED`（空映射推断 NOT_SUBMITTED、无人工依据的 SUBMITTED）、
-`SOURCE_SET_MISMATCH`（注入来源）、`FROZEN_EVENT_MISMATCH`（冻结版本/摘要与可信事件不符）、
-`DUPLICATE_LINK`（link_id 或业务关联组合重复）。详见 `rejections.json` 与 `logs/cli.log`。
+`SOURCE_SET_MISMATCH`（注入来源）、`FROZEN_EVENT_MISMATCH`（冻结版本/摘要内部矛盾或与独立事件冲突）、
+`DUPLICATE_LINK`（link_id 或业务关联组合重复）。内嵌 `frozen_events` 仅作内部一致性检查，
+无独立事件时 `status=UNVERIFIED`、`--require-verified` 返回非 0。详见 `rejections.json`、
+`r03_02_independent_check.json` 与 `logs/cli.log`。

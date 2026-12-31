@@ -1,10 +1,10 @@
 {
   "action": "FREEZE",
   "actor": "DM",
-  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
-  "created": "2026-12-31 06:42:26",
+  "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+  "created": "2026-12-31 06:55:36",
   "reason": "核查完毕冻结 V1",
-  "sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
+  "sha256": "6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687",
   "study": "R03-SYN-03",
   "version": 1
 }

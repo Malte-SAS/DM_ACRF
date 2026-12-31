@@ -1,15 +1,15 @@
 {
-  "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
+  "batch": "ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453",
   "blocks": [
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl",
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "type": "table",
@@ -17,15 +17,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "项目",
@@ -34,15 +34,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "基线",
@@ -51,15 +51,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "访视2",
@@ -68,19 +68,19 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
+      "document": "D7d229f392c6fc171952f",
       "linked": [
-        "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
-        "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
       ],
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "体重(kg)",
@@ -89,23 +89,23 @@
     },
     {
       "context": {
-        "HEADER_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
-        "LABEL_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+        "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+        "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
         "LAYOUT_TYPE": "MATRIX",
         "PARSE_CONFIDENCE": "MEDIUM",
         "RECORD_INDEX": "",
         "REPEAT_GROUP_ID": "",
         "SOURCE_COLUMN": 2,
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
         "SOURCE_ROW": 2,
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "___",
@@ -114,23 +114,23 @@
     },
     {
       "context": {
-        "HEADER_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
-        "LABEL_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+        "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+        "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
         "LAYOUT_TYPE": "MATRIX",
         "PARSE_CONFIDENCE": "MEDIUM",
         "RECORD_INDEX": "",
         "REPEAT_GROUP_ID": "",
         "SOURCE_COLUMN": 3,
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
         "SOURCE_ROW": 2,
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "T1",
       "text": "___",
@@ -141,19 +141,19 @@
       "context": {
         "LAYOUT_TYPE": "PARAGRAPH",
         "PARSE_CONFIDENCE": "MEDIUM",
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:p[1]"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
+      "document": "D7d229f392c6fc171952f",
       "linked": [
-        "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[2]",
-        "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[3]"
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]"
       ],
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[1]",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[1]",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "",
       "text": "是否合并用药？",
@@ -162,15 +162,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:p[2]"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[2]",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "",
       "text": "□是",
@@ -179,15 +179,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-        "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
         "SOURCE_XPATH": "/w:document/w:body/w:p[3]"
       },
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[3]",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]",
       "merge": {},
       "page": 1,
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "",
       "text": "□否",
@@ -195,9 +195,9 @@
       "xpath": "/w:document/w:body/w:p[3]"
     },
     {
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#",
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "",
       "type": "source"
@@ -208,8 +208,19 @@
   "history": [],
   "pending": 2,
   "points": {
-    "DP_b9b02cce5b2ef0b35e367ddc": {
-      "DP_ID": "DP_b9b02cce5b2ef0b35e367ddc",
+    "DP_0c09243da1b82e8ba0db3814": {
+      "DP_ID": "DP_0c09243da1b82e8ba0db3814",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
+    },
+    "DP_69326773c193e7940690a70d": {
+      "DP_ID": "DP_69326773c193e7940690a70d",
       "FIELD": "是否合并用药",
       "RESPONSE_OPTIONS": [
         "是",
@@ -220,23 +231,23 @@
       "REVISION": 1,
       "SUBMISSION_STATUS": "UNASSESSED",
       "UNIT": "",
-      "mappings": []
-    },
-    "DP_c3f016d86d84ec03bb394381": {
-      "DP_ID": "DP_c3f016d86d84ec03bb394381",
-      "FIELD": "体重",
-      "RESPONSE_OPTIONS": [],
-      "RESPONSE_TYPE": "NUMBER",
-      "REVIEW_STATUS": "PENDING",
-      "REVISION": 1,
-      "SUBMISSION_STATUS": "UNASSESSED",
-      "UNIT": "kg",
       "mappings": []
     }
   },
   "provisional": {
-    "DP_b9b02cce5b2ef0b35e367ddc": {
-      "DP_ID": "DP_b9b02cce5b2ef0b35e367ddc",
+    "DP_0c09243da1b82e8ba0db3814": {
+      "DP_ID": "DP_0c09243da1b82e8ba0db3814",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
+    },
+    "DP_69326773c193e7940690a70d": {
+      "DP_ID": "DP_69326773c193e7940690a70d",
       "FIELD": "是否合并用药",
       "RESPONSE_OPTIONS": [
         "是",
@@ -247,105 +258,94 @@
       "REVISION": 1,
       "SUBMISSION_STATUS": "UNASSESSED",
       "UNIT": "",
-      "mappings": []
-    },
-    "DP_c3f016d86d84ec03bb394381": {
-      "DP_ID": "DP_c3f016d86d84ec03bb394381",
-      "FIELD": "体重",
-      "RESPONSE_OPTIONS": [],
-      "RESPONSE_TYPE": "NUMBER",
-      "REVIEW_STATUS": "PENDING",
-      "REVISION": 1,
-      "SUBMISSION_STATUS": "UNASSESSED",
-      "UNIT": "kg",
       "mappings": []
     }
   },
   "qc": [
     {
       "code": "ESTIMATED_PAGES",
-      "location": "batch-18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b"
+      "location": "batch-ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453"
     },
     {
       "code": "DUPLICATE",
-      "dp": "DP_c3f016d86d84ec03bb394381",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
+      "dp": "DP_0c09243da1b82e8ba0db3814",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
     },
     {
       "code": "DUPLICATE",
-      "dp": "DP_c3f016d86d84ec03bb394381",
-      "location": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+      "dp": "DP_0c09243da1b82e8ba0db3814",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
     }
   ],
   "rows": [
     {
-      "DP_ID": "DP_c3f016d86d84ec03bb394381",
+      "DP_ID": "DP_0c09243da1b82e8ba0db3814",
       "FORM": "默认表单",
-      "FORM_ID": "D7e85291e1c53b1aa7b9b#F1_T1_2",
-      "HEADER_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
-      "LABEL_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "FORM_ID": "D7d229f392c6fc171952f#F1_T1_2",
+      "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
       "LAYOUT_TYPE": "MATRIX",
-      "LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
       "PARSE_CONFIDENCE": "MEDIUM",
       "RECORD_INDEX": "",
       "REPEAT_GROUP_ID": "",
       "SECTION": "默认章节",
-      "SECTION_ID": "D7e85291e1c53b1aa7b9b#F1_T1_2_F1S1",
+      "SECTION_ID": "D7d229f392c6fc171952f#F1_T1_2_F1S1",
       "SOURCE_COLUMN": 2,
-      "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-      "SOURCE_DP_ID": "DP_c3f016d86d84ec03bb394381",
+      "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+      "SOURCE_DP_ID": "DP_0c09243da1b82e8ba0db3814",
       "SOURCE_FIELD": "体重",
       "SOURCE_FILE": "合成-02-矩阵多来源与链接选项.docx",
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "___",
       "SOURCE_ROW": 2,
-      "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "SOURCE_TABLE": "T1",
       "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
       "VISIT": "基线"
     },
     {
-      "DP_ID": "DP_c3f016d86d84ec03bb394381",
+      "DP_ID": "DP_0c09243da1b82e8ba0db3814",
       "FORM": "默认表单",
-      "FORM_ID": "D7e85291e1c53b1aa7b9b#F1_T1_3",
-      "HEADER_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
-      "LABEL_LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "FORM_ID": "D7d229f392c6fc171952f#F1_T1_3",
+      "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
       "LAYOUT_TYPE": "MATRIX",
-      "LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
       "PARSE_CONFIDENCE": "MEDIUM",
       "RECORD_INDEX": "",
       "REPEAT_GROUP_ID": "",
       "SECTION": "默认章节",
-      "SECTION_ID": "D7e85291e1c53b1aa7b9b#F1_T1_3_F1S1",
+      "SECTION_ID": "D7d229f392c6fc171952f#F1_T1_3_F1S1",
       "SOURCE_COLUMN": 3,
-      "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-      "SOURCE_DP_ID": "DP_c3f016d86d84ec03bb394381",
+      "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+      "SOURCE_DP_ID": "DP_0c09243da1b82e8ba0db3814",
       "SOURCE_FIELD": "体重",
       "SOURCE_FILE": "合成-02-矩阵多来源与链接选项.docx",
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "___",
       "SOURCE_ROW": 2,
-      "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "SOURCE_TABLE": "T1",
       "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
       "VISIT": "访视2"
     },
     {
-      "DP_ID": "DP_b9b02cce5b2ef0b35e367ddc",
+      "DP_ID": "DP_69326773c193e7940690a70d",
       "FORM": "默认表单",
-      "FORM_ID": "D7e85291e1c53b1aa7b9b#F1",
+      "FORM_ID": "D7d229f392c6fc171952f#F1",
       "LAYOUT_TYPE": "PARAGRAPH",
-      "LOCATION": "D7e85291e1c53b1aa7b9b#/w:document/w:body/w:p[1]",
+      "LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:p[1]",
       "PARSE_CONFIDENCE": "MEDIUM",
       "SECTION": "默认章节",
-      "SECTION_ID": "D7e85291e1c53b1aa7b9b#F1S1",
-      "SOURCE_DOCUMENT": "D7e85291e1c53b1aa7b9b",
-      "SOURCE_DP_ID": "DP_b9b02cce5b2ef0b35e367ddc",
+      "SECTION_ID": "D7d229f392c6fc171952f#F1S1",
+      "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+      "SOURCE_DP_ID": "DP_69326773c193e7940690a70d",
       "SOURCE_FIELD": "是否合并用药",
       "SOURCE_FILE": "合成-02-矩阵多来源与链接选项.docx",
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "是否合并用药？",
-      "SOURCE_SHA256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "SOURCE_TABLE": "",
       "SOURCE_XPATH": "/w:document/w:body/w:p[1]",
       "VISIT": ""
@@ -353,14 +353,14 @@
   ],
   "scope": "PHASE1_REVIEW_ONLY",
   "source_ids": {
-    "DP_b9b02cce5b2ef0b35e367ddc": "DP_b9b02cce5b2ef0b35e367ddc",
-    "DP_c3f016d86d84ec03bb394381": "DP_c3f016d86d84ec03bb394381"
+    "DP_0c09243da1b82e8ba0db3814": "DP_0c09243da1b82e8ba0db3814",
+    "DP_69326773c193e7940690a70d": "DP_69326773c193e7940690a70d"
   },
   "sources": [
     {
-      "document": "D7e85291e1c53b1aa7b9b",
-      "location": "D7e85291e1c53b1aa7b9b#",
-      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29",
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
       "source_file": "合成-02-矩阵多来源与链接选项.docx",
       "table": "",
       "type": "source"

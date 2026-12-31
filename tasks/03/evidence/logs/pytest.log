@@ -78,4 +78,4 @@ clinical-crf-to-cdisc/tests/test_workflow.py::test_review PASSED         [ 97%]
 clinical-crf-to-cdisc/tests/test_workflow.py::test_reject PASSED         [ 98%]
 clinical-crf-to-cdisc/tests/test_workflow.py::test_study_ui PASSED       [100%]
 
-============================= 71 passed in 12.25s =============================
+============================= 71 passed in 12.37s =============================

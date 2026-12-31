@@ -191,9 +191,12 @@ def run_case(name: str, files: list[tuple[str, bytes]], study: str,
 
             frozen_contract = contracts.from_snapshot(legacy, frozen_ref=frozen_ref,
                                                       frozen_events=trusted_events)
+            # 独立事件源：从单独落盘的 registry_event FREEZE 导出文件重新读取。
+            independent_events = json.loads(
+                (folder / "00-frozen-events.json").read_text(encoding="utf-8"))
             frozen_report = contracts.validate(frozen_contract,
                                                expect_sources=contracts.source_identities(legacy),
-                                               frozen_events=trusted_events)
+                                               frozen_events=independent_events)
             frozen_after = frozen_contract.model_dump()
             write_json(folder / "02-after-contract.json", frozen_after)
             write_json(folder / "03-validation.json", frozen_report)
@@ -321,7 +324,28 @@ def run_rejections(source_folder: Path) -> dict:
     assert cases["frozen_digest_mismatch"]["code"] == "FROZEN_EVENT_MISMATCH"
     assert cases["duplicate_primary_link"]["code"] == "DUPLICATE_LINK"
     assert cases["duplicate_link_id_new_business"]["code"] == "DUPLICATE_LINK"
+
+    # R03-02 复审：内嵌事件与引用同步改写不得自证 VERIFIED；外部事件冲突必须拒绝。
+    independent_events = json.loads(
+        (source_folder / "00-frozen-events.json").read_text(encoding="utf-8"))
+    paired = copy.deepcopy(base)
+    paired["frozen_ref"]["version"] = paired["frozen_events"][0]["version"] = 999999
+    paired_no_external = contracts.validate(paired)
+    assert paired_no_external["status"] == "UNVERIFIED"
+    assert paired_no_external["frozen_event_verification"] == "UNVERIFIED"
+    assert paired_no_external["frozen_event_internal_consistency"] == "MATCH"
+    cases["paired_version_external_conflict"] = _capture(
+        lambda: contracts.validate(paired, frozen_events=independent_events))
+    assert cases["paired_version_external_conflict"]["code"] == "FROZEN_EVENT_MISMATCH"
     write_json(EVIDENCE / "rejections.json", cases)
+    write_json(EVIDENCE / "r03_02_independent_check.json", {
+        "external_events_source": "scenarios/scenario-03-legacy-frozen/00-frozen-events.json",
+        "original_without_external": contracts.validate(base),
+        "original_with_empty_external": contracts.validate(base, frozen_events=[]),
+        "original_with_external": contracts.validate(base, frozen_events=independent_events),
+        "paired_version_without_external": paired_no_external,
+        "paired_version_external_conflict": cases["paired_version_external_conflict"],
+    })
 
     # Positive human decision: NOT_SUBMITTED with empty mapping is allowed only with explicit rationale,
     # and R03-01 requires the full decision to survive export -> re-import.
@@ -335,12 +359,12 @@ def run_rejections(source_folder: Path) -> dict:
         "rule_ref": "RULE:SUBMISSION_DECISION_V1",
     }
     human["points"][dp]["submission_decision"] = decision
-    positive = contracts.validate(human)
+    positive = contracts.validate(human, frozen_events=independent_events)
     exported = contracts.to_snapshot(contracts.from_snapshot(human))
     reimported = contracts.from_snapshot(exported)
     roundtrip_ok = reimported.points[dp].submission_decision == contracts.SubmissionDecision.model_validate(decision)
     assert roundtrip_ok, "R03-01: NOT_SUBMITTED 人工依据往返丢失"
-    roundtrip_validation = contracts.validate(reimported)
+    roundtrip_validation = contracts.validate(reimported, frozen_events=independent_events)
     write_json(EVIDENCE / "positive_decision.json", {
         "point": dp, "submission_status": "NOT_SUBMITTED",
         "mappings": human["points"][dp]["mappings"], "validation": positive,

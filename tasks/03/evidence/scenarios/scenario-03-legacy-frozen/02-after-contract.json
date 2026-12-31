@@ -1,17 +1,17 @@
 {
-  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+  "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
   "blocks": [
     {
       "context": {
-        "SOURCE_DOCUMENT": "Dd30b17898785899d85f7",
-        "SOURCE_SHA256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+        "SOURCE_DOCUMENT": "D5f344509a29e0128b448",
+        "SOURCE_SHA256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
         "SOURCE_XPATH": "/w:document/w:body/w:p[1]"
       },
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[1]",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[1]",
       "merge": {},
       "page": 1,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "text": "表单：生命体征",
@@ -20,15 +20,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "Dd30b17898785899d85f7",
-        "SOURCE_SHA256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+        "SOURCE_DOCUMENT": "D5f344509a29e0128b448",
+        "SOURCE_SHA256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
         "SOURCE_XPATH": "/w:document/w:body/w:p[2]"
       },
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[2]",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[2]",
       "merge": {},
       "page": 1,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "text": "访视1",
@@ -39,15 +39,15 @@
       "context": {
         "LAYOUT_TYPE": "PARAGRAPH",
         "PARSE_CONFIDENCE": "MEDIUM",
-        "SOURCE_DOCUMENT": "Dd30b17898785899d85f7",
-        "SOURCE_SHA256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+        "SOURCE_DOCUMENT": "D5f344509a29e0128b448",
+        "SOURCE_SHA256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
         "SOURCE_XPATH": "/w:document/w:body/w:p[3]"
       },
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[3]",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[3]",
       "merge": {},
       "page": 1,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "text": "身高：___ cm",
@@ -58,15 +58,15 @@
       "context": {
         "LAYOUT_TYPE": "PARAGRAPH",
         "PARSE_CONFIDENCE": "MEDIUM",
-        "SOURCE_DOCUMENT": "Dd30b17898785899d85f7",
-        "SOURCE_SHA256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+        "SOURCE_DOCUMENT": "D5f344509a29e0128b448",
+        "SOURCE_SHA256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
         "SOURCE_XPATH": "/w:document/w:body/w:p[4]"
       },
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[4]",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[4]",
       "merge": {},
       "page": 1,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "text": "体重：___ kg",
@@ -77,15 +77,15 @@
       "context": {
         "LAYOUT_TYPE": "PARAGRAPH",
         "PARSE_CONFIDENCE": "MEDIUM",
-        "SOURCE_DOCUMENT": "Dd30b17898785899d85f7",
-        "SOURCE_SHA256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+        "SOURCE_DOCUMENT": "D5f344509a29e0128b448",
+        "SOURCE_SHA256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
         "SOURCE_XPATH": "/w:document/w:body/w:p[5]"
       },
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[5]",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[5]",
       "merge": {},
       "page": 1,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "text": "测量日期：YYYY-MM-DD",
@@ -93,24 +93,24 @@
       "xpath": "/w:document/w:body/w:p[5]"
     },
     {
-      "document": "Dd30b17898785899d85f7",
-      "location": "Dd30b17898785899d85f7#",
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "document": "D5f344509a29e0128b448",
+      "location": "D5f344509a29e0128b448#",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
       "table": "",
       "type": "source"
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "Df5e5b8d8087e0297abdf",
-        "SOURCE_SHA256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+        "SOURCE_DOCUMENT": "Dc40ad25674a00382364c",
+        "SOURCE_SHA256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
         "SOURCE_XPATH": "/w:document/w:body/w:p[1]"
       },
-      "document": "Df5e5b8d8087e0297abdf",
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[1]",
+      "document": "Dc40ad25674a00382364c",
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[1]",
       "merge": {},
       "page": 1,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
       "source_file": "合成-03B-随访体重.docx",
       "table": "",
       "text": "表单：随访记录",
@@ -119,15 +119,15 @@
     },
     {
       "context": {
-        "SOURCE_DOCUMENT": "Df5e5b8d8087e0297abdf",
-        "SOURCE_SHA256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+        "SOURCE_DOCUMENT": "Dc40ad25674a00382364c",
+        "SOURCE_SHA256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
         "SOURCE_XPATH": "/w:document/w:body/w:p[2]"
       },
-      "document": "Df5e5b8d8087e0297abdf",
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[2]",
+      "document": "Dc40ad25674a00382364c",
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[2]",
       "merge": {},
       "page": 1,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
       "source_file": "合成-03B-随访体重.docx",
       "table": "",
       "text": "访视2",
@@ -138,15 +138,15 @@
       "context": {
         "LAYOUT_TYPE": "PARAGRAPH",
         "PARSE_CONFIDENCE": "MEDIUM",
-        "SOURCE_DOCUMENT": "Df5e5b8d8087e0297abdf",
-        "SOURCE_SHA256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+        "SOURCE_DOCUMENT": "Dc40ad25674a00382364c",
+        "SOURCE_SHA256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
         "SOURCE_XPATH": "/w:document/w:body/w:p[3]"
       },
-      "document": "Df5e5b8d8087e0297abdf",
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[3]",
+      "document": "Dc40ad25674a00382364c",
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[3]",
       "merge": {},
       "page": 1,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
       "source_file": "合成-03B-随访体重.docx",
       "table": "",
       "text": "体重：___ kg",
@@ -154,9 +154,9 @@
       "xpath": "/w:document/w:body/w:p[3]"
     },
     {
-      "document": "Df5e5b8d8087e0297abdf",
-      "location": "Df5e5b8d8087e0297abdf#",
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+      "document": "Dc40ad25674a00382364c",
+      "location": "Dc40ad25674a00382364c#",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
       "source_file": "合成-03B-随访体重.docx",
       "table": "",
       "type": "source"
@@ -169,69 +169,70 @@
     {
       "action": "FREEZE",
       "actor": "DM",
-      "created": "2026-12-31 06:42:26",
+      "created": "2026-12-31 06:55:36",
       "reason": "核查完毕冻结 V1",
-      "sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
+      "sha256": "6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687",
+      "study": null,
       "version": 1
     }
   ],
   "frozen_ref": {
     "action": "FREEZE",
     "actor": "DM",
-    "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
-    "created": "2026-12-31 06:42:26",
+    "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+    "created": "2026-12-31 06:55:36",
     "reason": "核查完毕冻结 V1",
-    "sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
+    "sha256": "6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687",
     "study": "R03-SYN-03",
     "version": 1
   },
   "history": [
     {
       "actor": "SYSTEM:CRF_RULES_V1",
-      "created": "2026-12-31 06:42:26",
-      "current": "{\"DP_ID\":\"DP_209eae9e4cdc12b561e39009\",\"FIELD\":\"身高\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"cm\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":2,\"mappings\":[]}",
-      "dp": "DP_209eae9e4cdc12b561e39009",
-      "prior": "{\"DP_ID\":\"DP_209eae9e4cdc12b561e39009\",\"FIELD\":\"身高\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"cm\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
-      "reason": "采集规则 v1 自动通过，类型 NUMBER，来源及结构检查通过，无待判冲突",
-      "revision": 2,
-      "study": 1
-    },
-    {
-      "actor": "SYSTEM:CRF_RULES_V1",
-      "created": "2026-12-31 06:42:26",
-      "current": "{\"DP_ID\":\"DP_ef8eea4b41deba7490006ab9\",\"FIELD\":\"测量日期\",\"RESPONSE_TYPE\":\"DATE\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":2,\"mappings\":[]}",
-      "dp": "DP_ef8eea4b41deba7490006ab9",
-      "prior": "{\"DP_ID\":\"DP_ef8eea4b41deba7490006ab9\",\"FIELD\":\"测量日期\",\"RESPONSE_TYPE\":\"DATE\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
+      "created": "2026-12-31 06:55:36",
+      "current": "{\"DP_ID\":\"DP_9e20be8c8cff64233b446245\",\"FIELD\":\"测量日期\",\"RESPONSE_TYPE\":\"DATE\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":2,\"mappings\":[]}",
+      "dp": "DP_9e20be8c8cff64233b446245",
+      "prior": "{\"DP_ID\":\"DP_9e20be8c8cff64233b446245\",\"FIELD\":\"测量日期\",\"RESPONSE_TYPE\":\"DATE\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
       "reason": "采集规则 v1 自动通过，类型 DATE，来源及结构检查通过，无待判冲突",
       "revision": 2,
       "study": 1
     },
     {
+      "actor": "SYSTEM:CRF_RULES_V1",
+      "created": "2026-12-31 06:55:36",
+      "current": "{\"DP_ID\":\"DP_e469640af35f3918677d3f2c\",\"FIELD\":\"身高\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"cm\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":2,\"mappings\":[]}",
+      "dp": "DP_e469640af35f3918677d3f2c",
+      "prior": "{\"DP_ID\":\"DP_e469640af35f3918677d3f2c\",\"FIELD\":\"身高\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"cm\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
+      "reason": "采集规则 v1 自动通过，类型 NUMBER，来源及结构检查通过，无待判冲突",
+      "revision": 2,
+      "study": 1
+    },
+    {
       "actor": "DM",
-      "created": "2026-12-31 06:42:26",
-      "current": "{\"DP_ID\":\"DP_7bde89fbd85d614d704ed032\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"LINK:DP_2b60f5af2523826a47f2e6df\",\"REVISION\":2,\"mappings\":[]}",
-      "dp": "DP_7bde89fbd85d614d704ed032",
-      "prior": "{\"DP_ID\":\"DP_7bde89fbd85d614d704ed032\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
+      "created": "2026-12-31 06:55:36",
+      "current": "{\"DP_ID\":\"DP_f69a9fbbbb1497a89aeefdeb\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"LINK:DP_06083ec4d468752e16d00863\",\"REVISION\":2,\"mappings\":[]}",
+      "dp": "DP_f69a9fbbbb1497a89aeefdeb",
+      "prior": "{\"DP_ID\":\"DP_f69a9fbbbb1497a89aeefdeb\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
       "reason": "跨访视同一体重概念，单位均为 kg",
       "revision": 2,
       "study": 1
     },
     {
       "actor": "DM",
-      "created": "2026-12-31 06:42:26",
-      "current": "{\"DP_ID\":\"DP_2b60f5af2523826a47f2e6df\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":2,\"mappings\":[]}",
-      "dp": "DP_2b60f5af2523826a47f2e6df",
-      "prior": "{\"DP_ID\":\"DP_2b60f5af2523826a47f2e6df\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
+      "created": "2026-12-31 06:55:36",
+      "current": "{\"DP_ID\":\"DP_06083ec4d468752e16d00863\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":2,\"mappings\":[]}",
+      "dp": "DP_06083ec4d468752e16d00863",
+      "prior": "{\"DP_ID\":\"DP_06083ec4d468752e16d00863\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":1,\"mappings\":[]}",
       "reason": "跨访视同一体重概念，单位均为 kg",
       "revision": 2,
       "study": 1
     },
     {
       "actor": "DM",
-      "created": "2026-12-31 06:42:26",
-      "current": "{\"DP_ID\":\"DP_2b60f5af2523826a47f2e6df\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":3,\"mappings\":[]}",
-      "dp": "DP_2b60f5af2523826a47f2e6df",
-      "prior": "{\"DP_ID\":\"DP_2b60f5af2523826a47f2e6df\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":2,\"mappings\":[]}",
+      "created": "2026-12-31 06:55:36",
+      "current": "{\"DP_ID\":\"DP_06083ec4d468752e16d00863\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"REVIEWED\",\"REVISION\":3,\"mappings\":[]}",
+      "dp": "DP_06083ec4d468752e16d00863",
+      "prior": "{\"DP_ID\":\"DP_06083ec4d468752e16d00863\",\"FIELD\":\"体重\",\"RESPONSE_TYPE\":\"NUMBER\",\"RESPONSE_OPTIONS\":[],\"UNIT\":\"kg\",\"SUBMISSION_STATUS\":\"UNASSESSED\",\"REVIEW_STATUS\":\"PENDING\",\"REVISION\":2,\"mappings\":[]}",
       "reason": "确认保留规范体重数据点及两条跨访视来源",
       "revision": 3,
       "study": 1
@@ -239,40 +240,40 @@
   ],
   "links": [
     {
-      "dp_id": "DP_209eae9e4cdc12b561e39009",
-      "link_id": "LK_29068d73d8d0d639776c",
+      "dp_id": "DP_e469640af35f3918677d3f2c",
+      "link_id": "LK_d99cba0ea8c1baa3d173",
       "role": "PRIMARY",
       "rule_ref": "RULE:SOURCE_IDENTITY_V1",
-      "scene_id": "SC_bae36d75170199d6833e",
-      "source_dp_id": "DP_209eae9e4cdc12b561e39009",
-      "source_id": "SRC_e923c7251e03f3648211"
+      "scene_id": "SC_ede6a748d8d513bc9e69",
+      "source_dp_id": "DP_e469640af35f3918677d3f2c",
+      "source_id": "SRC_9f3eb38787ebebb33494"
     },
     {
-      "dp_id": "DP_2b60f5af2523826a47f2e6df",
-      "link_id": "LK_6fbaf18b44d590e888d0",
+      "dp_id": "DP_06083ec4d468752e16d00863",
+      "link_id": "LK_223f4e877a0937678577",
       "role": "PRIMARY",
       "rule_ref": "RULE:SOURCE_IDENTITY_V1",
-      "scene_id": "SC_bae36d75170199d6833e",
-      "source_dp_id": "DP_7bde89fbd85d614d704ed032",
-      "source_id": "SRC_7e89f53c5095da58fa54"
+      "scene_id": "SC_ede6a748d8d513bc9e69",
+      "source_dp_id": "DP_06083ec4d468752e16d00863",
+      "source_id": "SRC_88bddb86ba0577f46ebe"
     },
     {
-      "dp_id": "DP_ef8eea4b41deba7490006ab9",
-      "link_id": "LK_69c5edd14083fea0e05a",
+      "dp_id": "DP_9e20be8c8cff64233b446245",
+      "link_id": "LK_ea9bcde10e139e330d59",
       "role": "PRIMARY",
       "rule_ref": "RULE:SOURCE_IDENTITY_V1",
-      "scene_id": "SC_bae36d75170199d6833e",
-      "source_dp_id": "DP_ef8eea4b41deba7490006ab9",
-      "source_id": "SRC_9dee7235fc2d6a8a5a2a"
+      "scene_id": "SC_ede6a748d8d513bc9e69",
+      "source_dp_id": "DP_9e20be8c8cff64233b446245",
+      "source_id": "SRC_adeb3c7924e55226c012"
     },
     {
-      "dp_id": "DP_2b60f5af2523826a47f2e6df",
-      "link_id": "LK_2f950ebe123d761de61e",
+      "dp_id": "DP_06083ec4d468752e16d00863",
+      "link_id": "LK_b6836ed817388be62431",
       "role": "PRIMARY",
       "rule_ref": "RULE:SOURCE_IDENTITY_V1",
-      "scene_id": "SC_55d7894c530ce40a298e",
-      "source_dp_id": "DP_2b60f5af2523826a47f2e6df",
-      "source_id": "SRC_8987b984cd4a7a8b5610"
+      "scene_id": "SC_71f4c13fc64e650ce844",
+      "source_dp_id": "DP_f69a9fbbbb1497a89aeefdeb",
+      "source_id": "SRC_62ff1a5dcd6ffc2d36b2"
     }
   ],
   "null_semantics": {
@@ -281,33 +282,16 @@
     "SOURCE_PAGE": "null 表示页码估计不可用（PAGE_ESTIMATE_UNAVAILABLE），不能以 0 代替；主键为 (SOURCE_DOCUMENT, SOURCE_XPATH) / LOCATION，页码仅作定位参考。",
     "SUBMISSION_STATUS": "UNASSESSED=未判定；SUBMITTED/NOT_SUBMITTED 仅允许在人工依据（submission_decision.actor 与 reason 非空）下赋值。",
     "UNIT": "'' 表示单位未明确（UNIT_UNSPECIFIED），数值点须人工确认，非“无单位”。",
-    "frozen_events": "来自 append-only registry_event 的 FREEZE 事件证据；为空表示无事件资料，frozen_ref 标记 UNVERIFIED，不得宣称版本已核验。",
+    "frozen_events": "内嵌 FREEZE 事件快照，仅用于内部一致性检查；不能作为独立核验依据。只有可信登记库或单独提供的外部事件确认 version+sha256 后才标记 VERIFIED，缺少独立依据时保持 UNVERIFIED。",
     "frozen_ref": "null 表示活动工作快照；非 null 指向经 sha256 校验的冻结版本。",
     "mappings": "[] 表示尚未建立映射，SUBMISSION_STATUS 必须为 UNASSESSED（待人工判定）；绝不能仅凭空映射、相似度或缺省值推断 NOT SUBMITTED。",
     "source_ids": "provisional_dp_id -> canonical_dp_id 的归并映射，不删除任何来源。"
   },
   "pending": 0,
   "points": {
-    "DP_209eae9e4cdc12b561e39009": {
-      "canonical_dp_id": "DP_209eae9e4cdc12b561e39009",
-      "dp_id": "DP_209eae9e4cdc12b561e39009",
-      "field": "身高",
-      "mappings": [],
-      "response_options": [],
-      "response_type": "NUMBER",
-      "review_status": "REVIEWED",
-      "revision": 2,
-      "rule_version": "SYSTEM:CRF_RULES_V1",
-      "source_dp_ids": [
-        "DP_209eae9e4cdc12b561e39009"
-      ],
-      "submission_decision": null,
-      "submission_status": "UNASSESSED",
-      "unit": "cm"
-    },
-    "DP_2b60f5af2523826a47f2e6df": {
-      "canonical_dp_id": "DP_2b60f5af2523826a47f2e6df",
-      "dp_id": "DP_2b60f5af2523826a47f2e6df",
+    "DP_06083ec4d468752e16d00863": {
+      "canonical_dp_id": "DP_06083ec4d468752e16d00863",
+      "dp_id": "DP_06083ec4d468752e16d00863",
       "field": "体重",
       "mappings": [],
       "response_options": [],
@@ -316,16 +300,16 @@
       "revision": 3,
       "rule_version": "SYSTEM:CRF_RULES_V1",
       "source_dp_ids": [
-        "DP_2b60f5af2523826a47f2e6df",
-        "DP_7bde89fbd85d614d704ed032"
+        "DP_06083ec4d468752e16d00863",
+        "DP_f69a9fbbbb1497a89aeefdeb"
       ],
       "submission_decision": null,
       "submission_status": "UNASSESSED",
       "unit": "kg"
     },
-    "DP_ef8eea4b41deba7490006ab9": {
-      "canonical_dp_id": "DP_ef8eea4b41deba7490006ab9",
-      "dp_id": "DP_ef8eea4b41deba7490006ab9",
+    "DP_9e20be8c8cff64233b446245": {
+      "canonical_dp_id": "DP_9e20be8c8cff64233b446245",
+      "dp_id": "DP_9e20be8c8cff64233b446245",
       "field": "测量日期",
       "mappings": [],
       "response_options": [],
@@ -334,27 +318,33 @@
       "revision": 2,
       "rule_version": "SYSTEM:CRF_RULES_V1",
       "source_dp_ids": [
-        "DP_ef8eea4b41deba7490006ab9"
+        "DP_9e20be8c8cff64233b446245"
       ],
       "submission_decision": null,
       "submission_status": "UNASSESSED",
       "unit": ""
+    },
+    "DP_e469640af35f3918677d3f2c": {
+      "canonical_dp_id": "DP_e469640af35f3918677d3f2c",
+      "dp_id": "DP_e469640af35f3918677d3f2c",
+      "field": "身高",
+      "mappings": [],
+      "response_options": [],
+      "response_type": "NUMBER",
+      "review_status": "REVIEWED",
+      "revision": 2,
+      "rule_version": "SYSTEM:CRF_RULES_V1",
+      "source_dp_ids": [
+        "DP_e469640af35f3918677d3f2c"
+      ],
+      "submission_decision": null,
+      "submission_status": "UNASSESSED",
+      "unit": "cm"
     }
   },
   "provisional_points": {
-    "DP_209eae9e4cdc12b561e39009": {
-      "DP_ID": "DP_209eae9e4cdc12b561e39009",
-      "FIELD": "身高",
-      "RESPONSE_OPTIONS": [],
-      "RESPONSE_TYPE": "NUMBER",
-      "REVIEW_STATUS": "REVIEWED",
-      "REVISION": 2,
-      "SUBMISSION_STATUS": "UNASSESSED",
-      "UNIT": "cm",
-      "mappings": []
-    },
-    "DP_2b60f5af2523826a47f2e6df": {
-      "DP_ID": "DP_2b60f5af2523826a47f2e6df",
+    "DP_06083ec4d468752e16d00863": {
+      "DP_ID": "DP_06083ec4d468752e16d00863",
       "FIELD": "体重",
       "RESPONSE_OPTIONS": [],
       "RESPONSE_TYPE": "NUMBER",
@@ -364,19 +354,8 @@
       "UNIT": "kg",
       "mappings": []
     },
-    "DP_7bde89fbd85d614d704ed032": {
-      "DP_ID": "DP_7bde89fbd85d614d704ed032",
-      "FIELD": "体重",
-      "RESPONSE_OPTIONS": [],
-      "RESPONSE_TYPE": "NUMBER",
-      "REVIEW_STATUS": "LINK:DP_2b60f5af2523826a47f2e6df",
-      "REVISION": 2,
-      "SUBMISSION_STATUS": "UNASSESSED",
-      "UNIT": "kg",
-      "mappings": []
-    },
-    "DP_ef8eea4b41deba7490006ab9": {
-      "DP_ID": "DP_ef8eea4b41deba7490006ab9",
+    "DP_9e20be8c8cff64233b446245": {
+      "DP_ID": "DP_9e20be8c8cff64233b446245",
       "FIELD": "测量日期",
       "RESPONSE_OPTIONS": [],
       "RESPONSE_TYPE": "DATE",
@@ -385,22 +364,44 @@
       "SUBMISSION_STATUS": "UNASSESSED",
       "UNIT": "",
       "mappings": []
+    },
+    "DP_e469640af35f3918677d3f2c": {
+      "DP_ID": "DP_e469640af35f3918677d3f2c",
+      "FIELD": "身高",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "cm",
+      "mappings": []
+    },
+    "DP_f69a9fbbbb1497a89aeefdeb": {
+      "DP_ID": "DP_f69a9fbbbb1497a89aeefdeb",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "LINK:DP_06083ec4d468752e16d00863",
+      "REVISION": 2,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
     }
   },
   "qc": [
     {
       "code": "ESTIMATED_PAGES",
-      "location": "batch-5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1"
+      "location": "batch-9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6"
     },
     {
       "code": "DUPLICATE",
-      "dp": "DP_2b60f5af2523826a47f2e6df",
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[4]"
+      "dp": "DP_06083ec4d468752e16d00863",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[4]"
     },
     {
       "code": "DUPLICATE",
-      "dp": "DP_2b60f5af2523826a47f2e6df",
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[3]"
+      "dp": "DP_06083ec4d468752e16d00863",
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[3]"
     }
   ],
   "rules": [
@@ -467,200 +468,200 @@
       "evidence": "frozen_events[] 与 frozen_ref",
       "module": "crf/freeze.py, crf/contracts/events.py, crf/contracts/validate.py",
       "rule_id": "RULE:FROZEN_EVENT_V1",
-      "scope": "frozen_ref.version 与 sha256 必须与 append-only registry_event FREEZE 行一致；无事件资料时标 UNVERIFIED，错误版本或摘要拒绝并定位",
+      "scope": "内嵌 frozen_events 仅检内部一致性；只有可信登记库或单独提供的外部 FREEZE 行确认 version+sha256 后才标 VERIFIED，否则 UNVERIFIED；矛盾与冲突拒绝并定位",
       "version": "1"
     }
   ],
   "scenes": {
-    "SC_55d7894c530ce40a298e": {
+    "SC_71f4c13fc64e650ce844": {
       "form": "表单：随访记录",
-      "form_id": "Df5e5b8d8087e0297abdf#F3",
+      "form_id": "Dc40ad25674a00382364c#F3",
       "record_index": "",
       "repeat_group_id": "",
-      "scene_id": "SC_55d7894c530ce40a298e",
-      "scene_key": "访视2|Df5e5b8d8087e0297abdf#F3|Df5e5b8d8087e0297abdf#F3S1||",
+      "scene_id": "SC_71f4c13fc64e650ce844",
+      "scene_key": "访视2|Dc40ad25674a00382364c#F3|Dc40ad25674a00382364c#F3S1||",
       "section": "默认章节",
-      "section_id": "Df5e5b8d8087e0297abdf#F3S1",
+      "section_id": "Dc40ad25674a00382364c#F3S1",
       "study": "R03-SYN-03",
       "visit": "访视2"
     },
-    "SC_bae36d75170199d6833e": {
+    "SC_ede6a748d8d513bc9e69": {
       "form": "表单：生命体征",
-      "form_id": "Dd30b17898785899d85f7#F3",
+      "form_id": "D5f344509a29e0128b448#F3",
       "record_index": "",
       "repeat_group_id": "",
-      "scene_id": "SC_bae36d75170199d6833e",
-      "scene_key": "访视1|Dd30b17898785899d85f7#F3|Dd30b17898785899d85f7#F3S1||",
+      "scene_id": "SC_ede6a748d8d513bc9e69",
+      "scene_key": "访视1|D5f344509a29e0128b448#F3|D5f344509a29e0128b448#F3S1||",
       "section": "默认章节",
-      "section_id": "Dd30b17898785899d85f7#F3S1",
+      "section_id": "D5f344509a29e0128b448#F3S1",
       "study": "R03-SYN-03",
       "visit": "访视1"
     }
   },
   "scope": "PHASE1_REVIEW_ONLY",
   "source_ids": {
-    "DP_209eae9e4cdc12b561e39009": "DP_209eae9e4cdc12b561e39009",
-    "DP_2b60f5af2523826a47f2e6df": "DP_2b60f5af2523826a47f2e6df",
-    "DP_7bde89fbd85d614d704ed032": "DP_2b60f5af2523826a47f2e6df",
-    "DP_ef8eea4b41deba7490006ab9": "DP_ef8eea4b41deba7490006ab9"
+    "DP_06083ec4d468752e16d00863": "DP_06083ec4d468752e16d00863",
+    "DP_9e20be8c8cff64233b446245": "DP_9e20be8c8cff64233b446245",
+    "DP_e469640af35f3918677d3f2c": "DP_e469640af35f3918677d3f2c",
+    "DP_f69a9fbbbb1497a89aeefdeb": "DP_06083ec4d468752e16d00863"
   },
   "sources": {
-    "SRC_2e5ac3c8ca9ea7ad904b": {
-      "block_type": "source",
+    "SRC_1d8d0eb5e378ec34c453": {
+      "block_type": "paragraph",
       "column": null,
-      "document": "Df5e5b8d8087e0297abdf",
+      "document": "Dc40ad25674a00382364c",
       "linked_locations": [],
-      "location": "Df5e5b8d8087e0297abdf#",
-      "page": null,
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[2]",
+      "page": 1,
       "page_estimated": true,
       "row": null,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
       "source_file": "合成-03B-随访体重.docx",
-      "source_id": "SRC_2e5ac3c8ca9ea7ad904b",
-      "table": "",
-      "text": "",
-      "xpath": ""
-    },
-    "SRC_332d3b70c0ef8f70e945": {
-      "block_type": "source",
-      "column": null,
-      "document": "Dd30b17898785899d85f7",
-      "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#",
-      "page": null,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
-      "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_332d3b70c0ef8f70e945",
-      "table": "",
-      "text": "",
-      "xpath": ""
-    },
-    "SRC_73ef2fa3ea4070503ada": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Df5e5b8d8087e0297abdf",
-      "linked_locations": [],
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[1]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
-      "source_file": "合成-03B-随访体重.docx",
-      "source_id": "SRC_73ef2fa3ea4070503ada",
-      "table": "",
-      "text": "表单：随访记录",
-      "xpath": "/w:document/w:body/w:p[1]"
-    },
-    "SRC_7e89f53c5095da58fa54": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Dd30b17898785899d85f7",
-      "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[4]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
-      "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_7e89f53c5095da58fa54",
-      "table": "",
-      "text": "体重：___ kg",
-      "xpath": "/w:document/w:body/w:p[4]"
-    },
-    "SRC_8987b984cd4a7a8b5610": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Df5e5b8d8087e0297abdf",
-      "linked_locations": [],
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[3]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
-      "source_file": "合成-03B-随访体重.docx",
-      "source_id": "SRC_8987b984cd4a7a8b5610",
-      "table": "",
-      "text": "体重：___ kg",
-      "xpath": "/w:document/w:body/w:p[3]"
-    },
-    "SRC_9dee7235fc2d6a8a5a2a": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Dd30b17898785899d85f7",
-      "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[5]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
-      "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_9dee7235fc2d6a8a5a2a",
-      "table": "",
-      "text": "测量日期：YYYY-MM-DD",
-      "xpath": "/w:document/w:body/w:p[5]"
-    },
-    "SRC_af96b0acd79849ec2896": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Dd30b17898785899d85f7",
-      "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[2]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
-      "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_af96b0acd79849ec2896",
-      "table": "",
-      "text": "访视1",
-      "xpath": "/w:document/w:body/w:p[2]"
-    },
-    "SRC_b8d4b296cde5b7747ede": {
-      "block_type": "paragraph",
-      "column": null,
-      "document": "Df5e5b8d8087e0297abdf",
-      "linked_locations": [],
-      "location": "Df5e5b8d8087e0297abdf#/w:document/w:body/w:p[2]",
-      "page": 1,
-      "page_estimated": true,
-      "row": null,
-      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e",
-      "source_file": "合成-03B-随访体重.docx",
-      "source_id": "SRC_b8d4b296cde5b7747ede",
+      "source_id": "SRC_1d8d0eb5e378ec34c453",
       "table": "",
       "text": "访视2",
       "xpath": "/w:document/w:body/w:p[2]"
     },
-    "SRC_e923c7251e03f3648211": {
+    "SRC_54bb3144c28af187d108": {
       "block_type": "paragraph",
       "column": null,
-      "document": "Dd30b17898785899d85f7",
+      "document": "Dc40ad25674a00382364c",
       "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[3]",
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[1]",
       "page": 1,
       "page_estimated": true,
       "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
+      "source_file": "合成-03B-随访体重.docx",
+      "source_id": "SRC_54bb3144c28af187d108",
+      "table": "",
+      "text": "表单：随访记录",
+      "xpath": "/w:document/w:body/w:p[1]"
+    },
+    "SRC_62ff1a5dcd6ffc2d36b2": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "Dc40ad25674a00382364c",
+      "linked_locations": [],
+      "location": "Dc40ad25674a00382364c#/w:document/w:body/w:p[3]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
+      "source_file": "合成-03B-随访体重.docx",
+      "source_id": "SRC_62ff1a5dcd6ffc2d36b2",
+      "table": "",
+      "text": "体重：___ kg",
+      "xpath": "/w:document/w:body/w:p[3]"
+    },
+    "SRC_7941ed010765e37cc564": {
+      "block_type": "source",
+      "column": null,
+      "document": "Dc40ad25674a00382364c",
+      "linked_locations": [],
+      "location": "Dc40ad25674a00382364c#",
+      "page": null,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "7a310a3c504156ea43c145b8ab38e8ac5c8dfc7777116c593d887c355911ba40",
+      "source_file": "合成-03B-随访体重.docx",
+      "source_id": "SRC_7941ed010765e37cc564",
+      "table": "",
+      "text": "",
+      "xpath": ""
+    },
+    "SRC_88bddb86ba0577f46ebe": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D5f344509a29e0128b448",
+      "linked_locations": [],
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[4]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_e923c7251e03f3648211",
+      "source_id": "SRC_88bddb86ba0577f46ebe",
+      "table": "",
+      "text": "体重：___ kg",
+      "xpath": "/w:document/w:body/w:p[4]"
+    },
+    "SRC_95b58cd5ba2310c4133c": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D5f344509a29e0128b448",
+      "linked_locations": [],
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[2]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
+      "source_file": "合成-03A-生命体征.docx",
+      "source_id": "SRC_95b58cd5ba2310c4133c",
+      "table": "",
+      "text": "访视1",
+      "xpath": "/w:document/w:body/w:p[2]"
+    },
+    "SRC_9f3eb38787ebebb33494": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D5f344509a29e0128b448",
+      "linked_locations": [],
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[3]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
+      "source_file": "合成-03A-生命体征.docx",
+      "source_id": "SRC_9f3eb38787ebebb33494",
       "table": "",
       "text": "身高：___ cm",
       "xpath": "/w:document/w:body/w:p[3]"
     },
-    "SRC_e9efae81b3f28f4c74da": {
+    "SRC_a64d75409e5ec4063b48": {
+      "block_type": "source",
+      "column": null,
+      "document": "D5f344509a29e0128b448",
+      "linked_locations": [],
+      "location": "D5f344509a29e0128b448#",
+      "page": null,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
+      "source_file": "合成-03A-生命体征.docx",
+      "source_id": "SRC_a64d75409e5ec4063b48",
+      "table": "",
+      "text": "",
+      "xpath": ""
+    },
+    "SRC_adeb3c7924e55226c012": {
       "block_type": "paragraph",
       "column": null,
-      "document": "Dd30b17898785899d85f7",
+      "document": "D5f344509a29e0128b448",
       "linked_locations": [],
-      "location": "Dd30b17898785899d85f7#/w:document/w:body/w:p[1]",
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[5]",
       "page": 1,
       "page_estimated": true,
       "row": null,
-      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8",
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
       "source_file": "合成-03A-生命体征.docx",
-      "source_id": "SRC_e9efae81b3f28f4c74da",
+      "source_id": "SRC_adeb3c7924e55226c012",
+      "table": "",
+      "text": "测量日期：YYYY-MM-DD",
+      "xpath": "/w:document/w:body/w:p[5]"
+    },
+    "SRC_fc1fb2e50a9236fa55cf": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D5f344509a29e0128b448",
+      "linked_locations": [],
+      "location": "D5f344509a29e0128b448#/w:document/w:body/w:p[1]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "14238ae54cbf0ddd1afe293435edba0d3d13dc66a1e2a8e204403d9ab2a1d202",
+      "source_file": "合成-03A-生命体征.docx",
+      "source_id": "SRC_fc1fb2e50a9236fa55cf",
       "table": "",
       "text": "表单：生命体征",
       "xpath": "/w:document/w:body/w:p[1]"
