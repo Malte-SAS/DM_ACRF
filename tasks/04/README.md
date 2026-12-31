@@ -2,7 +2,7 @@
 
 # 04 · DOC 与 DOCX 只读导入
 
-**状态：待启动**　分支 `room/04-word`　[返回总计划](https://github.com/Malte-SAS/DM_ACRF/tree/plan/roadmap)
+**状态：已发布，待执行**　[执行任务书](ROOM04_DISPATCH.md) · [源码和测试包](Room04-v1.zip)　分支 `room/04-word`　[返回总计划](https://github.com/Malte-SAS/DM_ACRF/tree/plan/roadmap)
 
 ## 本房间的唯一目标
 

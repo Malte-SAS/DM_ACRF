@@ -2,6 +2,10 @@
 
 **先读 [审核总表](REVIEWS.md) 和 [执行及复审流程](AGENTS.md)**。任务书是发布快照，最新审核结论以本分支为准。交付记录留在执行分支 HANDOFF.md。
 
+## Room 04 · DOC 与 DOCX 只读导入
+
+[详细任务书](tasks/04/ROOM04_DISPATCH.md) · [源码及测试包](tasks/04/Room04-v1.zip) · main dc1a001
+
 ## Room 02
 
 [详细任务书](tasks/02/ROOM02_DISPATCH.md) · [源码及测试包](tasks/02/Room02-v1.zip)
