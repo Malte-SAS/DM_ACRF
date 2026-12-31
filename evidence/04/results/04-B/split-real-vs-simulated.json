@@ -6,9 +6,9 @@
       "version": "16.0",
       "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
     },
-    "converted_sha256": "767d5b3629d2a40702c7313f96a26ddd8d91f1224bd0e1ffddc995d276af2d66",
+    "converted_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800",
     "converted_filename": "converted.docx",
-    "elapsed_ms": 3517
+    "elapsed_ms": 3070
   },
   "simulated_conversion": {
     "converter": {
@@ -17,9 +17,9 @@
       "version": "1.0",
       "command": "scripted:ok"
     },
-    "converted_sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+    "converted_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
     "converted_filename": "converted.docx",
-    "elapsed_ms": 2
+    "elapsed_ms": 3
   },
   "real_field_set_diff": {
     "left_only": [],

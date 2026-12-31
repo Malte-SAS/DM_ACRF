@@ -19,12 +19,12 @@
       "case": "corrupt-doc",
       "status": "FAILED",
       "error_category": "CORRUPT_FILE",
-      "error_message": "ConversionFailedError: Word COM conversion failed (exit 1): Word 在试图打开文件时遇到错误。\r\n请尝试下列方法:\r\n* 检查文档或驱动器的文件权限。\r\n* 确保有足够的内存和磁盘空间。\r\n* 用文本恢复转换器打开文件。 (E:\\AI_workbuddy\\spaces\\...\\source.doc)\r\nAt E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_okuatoq1\\word_com.ps1:13 char:3\r\n+   $doc = $word.Documents.Open($InPath, $false, $true)\r\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (:) [], COMException\r\n    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException",
+      "error_message": "ConversionFailedError: Word COM conversion failed (exit 1): Word 在试图打开文件时遇到错误。\r\n请尝试下列方法:\r\n* 检查文档或驱动器的文件权限。\r\n* 确保有足够的内存和磁盘空间。\r\n* 用文本恢复转换器打开文件。 (E:\\AI_workbuddy\\spaces\\...\\source.doc)\r\nAt E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word__m5r53k3\\word_com.ps1:17 char:3\r\n+   $doc = $word.Documents.Open($InPath, $false, $true)\r\n+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (:) [], COMException\r\n    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException",
       "registry_is_none": true,
       "manifest_points": 0,
       "manifest_occurrences": 0,
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_okuatoq1",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word__m5r53k3",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -39,7 +39,7 @@
       "manifest_points": 0,
       "manifest_occurrences": 0,
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_3i_x7mm0",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_uaa13b5e",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -54,7 +54,7 @@
       "manifest_points": 0,
       "manifest_occurrences": 0,
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_l4jqmty7",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_d3tr95_s",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -69,7 +69,7 @@
       "manifest_points": 0,
       "manifest_occurrences": 0,
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_1w7k9rai",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_d09xy89d",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -97,7 +97,7 @@
     "points": 8,
     "occurrences": 8,
     "temp_cleanup": {
-      "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_alyozfke",
+      "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_qfxs7qb2",
       "created": true,
       "cleaned": true,
       "remaining": []

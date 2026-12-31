@@ -11,20 +11,20 @@
     "before": {
       "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
-      "sample_crf.doc": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
-      "sample_crf.docx": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
-      "sample_crf_swapped.doc": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
-      "sample_crf_swapped.docx": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
-      "samples.json": "12e5fc12b3623602e6c98d3952995cae27cae6658290ed0b2a3bde9dd73111ee"
+      "sample_crf.doc": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "sample_crf.docx": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sample_crf_swapped.doc": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sample_crf_swapped.docx": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "samples.json": "c533bc13017f625184dca83ba38bf4630368423a5da86bd827a80ef6b661efd3"
     },
     "after": {
       "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
-      "sample_crf.doc": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
-      "sample_crf.docx": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
-      "sample_crf_swapped.doc": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
-      "sample_crf_swapped.docx": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
-      "samples.json": "12e5fc12b3623602e6c98d3952995cae27cae6658290ed0b2a3bde9dd73111ee"
+      "sample_crf.doc": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "sample_crf.docx": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sample_crf_swapped.doc": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sample_crf_swapped.docx": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "samples.json": "c533bc13017f625184dca83ba38bf4630368423a5da86bd827a80ef6b661efd3"
     },
     "count": 6
   },

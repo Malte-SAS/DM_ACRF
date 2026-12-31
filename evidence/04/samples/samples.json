@@ -14,7 +14,7 @@
       "converter": "word-com",
       "version": "16.0",
       "format": 0,
-      "input_sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af"
+      "input_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
     }
   },
   "files": {
@@ -29,28 +29,28 @@
       "source": "synthetic"
     },
     "sample_crf.doc": {
-      "sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
       "size": 85504,
       "source": "synthetic"
     },
     "sample_crf.docx": {
-      "sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
       "size": 36950,
       "source": "synthetic"
     },
     "sample_crf_swapped.doc": {
-      "sha256": "936c8999e6a4c0e656bffad19530d62c7c8fe00e0d3ef802f817048dd87ed2af",
+      "sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
       "size": 36950,
       "source": "synthetic"
     },
     "sample_crf_swapped.docx": {
-      "sha256": "78c0bd42284fed0ac4da88b5805e9150a4f601a854d4f2fa9068407df3bf4789",
+      "sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
       "size": 85504,
       "source": "synthetic"
     },
     "samples.json": {
-      "sha256": "3134470c87ac9e59edd180237a4d28209a638519f898b3801b6bf976e4e02ba2",
-      "size": 2094,
+      "sha256": "c5ab864baa921a60fe4dcb92201162f6186e052cb7dbae6c65bf54d369489b04",
+      "size": 2096,
       "source": "unknown"
     }
   }
