@@ -1,0 +1,700 @@
+{
+  "batch": "ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453",
+  "blocks": [
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "type": "table",
+      "xpath": "/w:document/w:body/w:tbl"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "项目",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "基线",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "访视2",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "linked": [
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+      ],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "体重(kg)",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p"
+    },
+    {
+      "context": {
+        "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+        "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+        "LAYOUT_TYPE": "MATRIX",
+        "PARSE_CONFIDENCE": "MEDIUM",
+        "RECORD_INDEX": "",
+        "REPEAT_GROUP_ID": "",
+        "SOURCE_COLUMN": 2,
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_ROW": 2,
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "___",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
+    },
+    {
+      "context": {
+        "HEADER_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+        "LABEL_LOCATION": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+        "LAYOUT_TYPE": "MATRIX",
+        "PARSE_CONFIDENCE": "MEDIUM",
+        "RECORD_INDEX": "",
+        "REPEAT_GROUP_ID": "",
+        "SOURCE_COLUMN": 3,
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_ROW": 2,
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "T1",
+      "text": "___",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+    },
+    {
+      "context": {
+        "LAYOUT_TYPE": "PARAGRAPH",
+        "PARSE_CONFIDENCE": "MEDIUM",
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[1]"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "linked": [
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]"
+      ],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[1]",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "",
+      "text": "是否合并用药？",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[2]"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "",
+      "text": "□是",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D7d229f392c6fc171952f",
+        "SOURCE_SHA256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[3]"
+      },
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]",
+      "merge": {},
+      "page": 1,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "",
+      "text": "□否",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "document": "D7d229f392c6fc171952f",
+      "location": "D7d229f392c6fc171952f#",
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "table": "",
+      "type": "source"
+    }
+  ],
+  "candidates": {},
+  "contract_version": "registry-contract/2.0",
+  "coverage": [],
+  "frozen_events": [],
+  "frozen_ref": null,
+  "history": [],
+  "links": [
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_712ce28a96cfccf6523f",
+      "role": "PRIMARY",
+      "rule_ref": "RULE:SOURCE_IDENTITY_V1",
+      "scene_id": "SC_93265727e80ee7d6dae4",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_c4210d8f2d11ad643b7a"
+    },
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_228fc0297e7f912c3695",
+      "role": "LABEL",
+      "rule_ref": "RULE:SCENE_CONTEXT_V1",
+      "scene_id": "SC_93265727e80ee7d6dae4",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_3803287e91b96b817c9f"
+    },
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_8a8525e4f58ec6fa50a5",
+      "role": "HEADER",
+      "rule_ref": "RULE:SCENE_CONTEXT_V1",
+      "scene_id": "SC_93265727e80ee7d6dae4",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_e1f8b1a64d2608f46517"
+    },
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_ca2632e26e057a2a94b7",
+      "role": "PRIMARY",
+      "rule_ref": "RULE:SOURCE_IDENTITY_V1",
+      "scene_id": "SC_f14bad5e56e28caff4b2",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_b77424325a57b4ec2f22"
+    },
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_8a058d19222f14d6cb45",
+      "role": "LABEL",
+      "rule_ref": "RULE:SCENE_CONTEXT_V1",
+      "scene_id": "SC_f14bad5e56e28caff4b2",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_3803287e91b96b817c9f"
+    },
+    {
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "link_id": "LK_4a878a0036366455343b",
+      "role": "HEADER",
+      "rule_ref": "RULE:SCENE_CONTEXT_V1",
+      "scene_id": "SC_f14bad5e56e28caff4b2",
+      "source_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "source_id": "SRC_bf8a5bf29632bc3612e3"
+    },
+    {
+      "dp_id": "DP_69326773c193e7940690a70d",
+      "link_id": "LK_68eec5a0f9c3c9d94d37",
+      "role": "PRIMARY",
+      "rule_ref": "RULE:SOURCE_IDENTITY_V1",
+      "scene_id": "SC_7515aa1d13a4d8210694",
+      "source_dp_id": "DP_69326773c193e7940690a70d",
+      "source_id": "SRC_1d289e2b6efc0e98dd81"
+    },
+    {
+      "dp_id": "DP_69326773c193e7940690a70d",
+      "link_id": "LK_adcd3926916840e2dcb0",
+      "role": "LINKED",
+      "rule_ref": "RULE:BLOCK_LINK_V1",
+      "scene_id": "SC_7515aa1d13a4d8210694",
+      "source_dp_id": "DP_69326773c193e7940690a70d",
+      "source_id": "SRC_52c3e2de7d555cccc10d"
+    },
+    {
+      "dp_id": "DP_69326773c193e7940690a70d",
+      "link_id": "LK_7dc554a1a5414cc6f031",
+      "role": "LINKED",
+      "rule_ref": "RULE:BLOCK_LINK_V1",
+      "scene_id": "SC_7515aa1d13a4d8210694",
+      "source_dp_id": "DP_69326773c193e7940690a70d",
+      "source_id": "SRC_fb03f5fd139d3205d025"
+    }
+  ],
+  "null_semantics": {
+    "RESPONSE_OPTIONS": "[] 表示选项未明确（OPTIONS_UNSPECIFIED），单选/多选点须人工确认。",
+    "REVIEW_STATUS": "PENDING=待审；REVIEWED=已复核；LINK:<dp_id>=归并至规范数据点。自动通过由历史 actor=SYSTEM:CRF_RULES_V1 区分，不改变枚举。",
+    "SOURCE_PAGE": "null 表示页码估计不可用（PAGE_ESTIMATE_UNAVAILABLE），不能以 0 代替；主键为 (SOURCE_DOCUMENT, SOURCE_XPATH) / LOCATION，页码仅作定位参考。",
+    "SUBMISSION_STATUS": "UNASSESSED=未判定；SUBMITTED/NOT_SUBMITTED 仅允许在人工依据（submission_decision.actor 与 reason 非空）下赋值。",
+    "UNIT": "'' 表示单位未明确（UNIT_UNSPECIFIED），数值点须人工确认，非“无单位”。",
+    "frozen_events": "内嵌 FREEZE 事件快照，仅用于内部一致性检查；不能作为独立核验依据。只有可信登记库或单独提供的外部事件确认 version+sha256 后才标记 VERIFIED，缺少独立依据时保持 UNVERIFIED。",
+    "frozen_ref": "null 表示活动工作快照；非 null 指向经 sha256 校验的冻结版本。",
+    "mappings": "[] 表示尚未建立映射，SUBMISSION_STATUS 必须为 UNASSESSED（待人工判定）；绝不能仅凭空映射、相似度或缺省值推断 NOT SUBMITTED。",
+    "source_ids": "provisional_dp_id -> canonical_dp_id 的归并映射，不删除任何来源。"
+  },
+  "pending": 2,
+  "points": {
+    "DP_0c09243da1b82e8ba0db3814": {
+      "canonical_dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "dp_id": "DP_0c09243da1b82e8ba0db3814",
+      "field": "体重",
+      "mappings": [],
+      "response_options": [],
+      "response_type": "NUMBER",
+      "review_status": "PENDING",
+      "revision": 1,
+      "rule_version": "SYSTEM:CRF_RULES_V1",
+      "source_dp_ids": [
+        "DP_0c09243da1b82e8ba0db3814"
+      ],
+      "submission_decision": null,
+      "submission_status": "UNASSESSED",
+      "unit": "kg"
+    },
+    "DP_69326773c193e7940690a70d": {
+      "canonical_dp_id": "DP_69326773c193e7940690a70d",
+      "dp_id": "DP_69326773c193e7940690a70d",
+      "field": "是否合并用药",
+      "mappings": [],
+      "response_options": [
+        "是",
+        "否"
+      ],
+      "response_type": "MULTIPLE",
+      "review_status": "PENDING",
+      "revision": 1,
+      "rule_version": "SYSTEM:CRF_RULES_V1",
+      "source_dp_ids": [
+        "DP_69326773c193e7940690a70d"
+      ],
+      "submission_decision": null,
+      "submission_status": "UNASSESSED",
+      "unit": ""
+    }
+  },
+  "provisional_points": {
+    "DP_0c09243da1b82e8ba0db3814": {
+      "DP_ID": "DP_0c09243da1b82e8ba0db3814",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
+    },
+    "DP_69326773c193e7940690a70d": {
+      "DP_ID": "DP_69326773c193e7940690a70d",
+      "FIELD": "是否合并用药",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "RESPONSE_TYPE": "MULTIPLE",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "",
+      "mappings": []
+    }
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453"
+    },
+    {
+      "code": "DUPLICATE",
+      "dp": "DP_0c09243da1b82e8ba0db3814",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
+    },
+    {
+      "code": "DUPLICATE",
+      "dp": "DP_0c09243da1b82e8ba0db3814",
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+    }
+  ],
+  "rules": [
+    {
+      "basis": [
+        "STUDY_WORKFLOW.md",
+        "UAT-01/AUTO_REVIEW.md"
+      ],
+      "evidence": "review_history.actor 与 review_history.reason",
+      "module": "crf/auto_review.py, crf/triage.py",
+      "rule_id": "SYSTEM:CRF_RULES_V1",
+      "scope": "仅在初次、无冲突、来源可追溯且独立覆盖核查通过时自动通过采集复核",
+      "version": "1"
+    },
+    {
+      "basis": [
+        "STUDY_WORKFLOW.md §操作 2",
+        "crf/workflow.py:intake/snapshot"
+      ],
+      "evidence": "sources[].location 与 links[].source_id",
+      "module": "crf/contracts/migrate.py",
+      "rule_id": "RULE:SOURCE_IDENTITY_V1",
+      "scope": "以 LOCATION=<doc_id>#<xpath> 作为来源唯一键，跨访视/跨文档均保留独立来源",
+      "version": "1"
+    },
+    {
+      "basis": [
+        "crf/layout.py:register",
+        "PHASE1_REGISTRY.md §从导入到冻结 2"
+      ],
+      "evidence": "links[].role 与 blocks[].context",
+      "module": "crf/contracts/migrate.py",
+      "rule_id": "RULE:SCENE_CONTEXT_V1",
+      "scope": "LABEL/HEADER/INSTRUCTION/PARENT 块归入同一采集场景，形成一场景多来源",
+      "version": "1"
+    },
+    {
+      "basis": [
+        "crf/layout.py:interpret",
+        "STUDY_WORKFLOW.md §操作 2"
+      ],
+      "evidence": "links[].role=LINKED 与 blocks[].linked",
+      "module": "crf/contracts/migrate.py",
+      "rule_id": "RULE:BLOCK_LINK_V1",
+      "scope": "问题段与紧随其后的选项段通过 blocks[].linked 并入同一场景来源",
+      "version": "1"
+    },
+    {
+      "basis": [
+        "STUDY_WORKFLOW.md §后续阶段约束",
+        "tasks/03/README.md"
+      ],
+      "evidence": "points[].submission_decision 与 review_history",
+      "module": "crf/contracts/validate.py",
+      "rule_id": "RULE:SUBMISSION_DECISION_V1",
+      "scope": "空映射不等于不提交；域选择、非标准、NOT SUBMITTED 与衍生须留人工依据",
+      "version": "1"
+    },
+    {
+      "basis": [
+        "crf/freeze.py:read/events",
+        "tasks/03/REVIEW.md:R03-02"
+      ],
+      "evidence": "frozen_events[] 与 frozen_ref",
+      "module": "crf/freeze.py, crf/contracts/events.py, crf/contracts/validate.py",
+      "rule_id": "RULE:FROZEN_EVENT_V1",
+      "scope": "内嵌 frozen_events 仅检内部一致性；只有可信登记库或单独提供的外部 FREEZE 行确认 version+sha256 后才标 VERIFIED，否则 UNVERIFIED；矛盾与冲突拒绝并定位",
+      "version": "1"
+    }
+  ],
+  "scenes": {
+    "SC_7515aa1d13a4d8210694": {
+      "form": "默认表单",
+      "form_id": "D7d229f392c6fc171952f#F1",
+      "record_index": "",
+      "repeat_group_id": "",
+      "scene_id": "SC_7515aa1d13a4d8210694",
+      "scene_key": "|D7d229f392c6fc171952f#F1|D7d229f392c6fc171952f#F1S1||",
+      "section": "默认章节",
+      "section_id": "D7d229f392c6fc171952f#F1S1",
+      "study": "R03-SYN-02",
+      "visit": ""
+    },
+    "SC_93265727e80ee7d6dae4": {
+      "form": "默认表单",
+      "form_id": "D7d229f392c6fc171952f#F1_T1_2",
+      "record_index": "",
+      "repeat_group_id": "",
+      "scene_id": "SC_93265727e80ee7d6dae4",
+      "scene_key": "基线|D7d229f392c6fc171952f#F1_T1_2|D7d229f392c6fc171952f#F1_T1_2_F1S1||",
+      "section": "默认章节",
+      "section_id": "D7d229f392c6fc171952f#F1_T1_2_F1S1",
+      "study": "R03-SYN-02",
+      "visit": "基线"
+    },
+    "SC_f14bad5e56e28caff4b2": {
+      "form": "默认表单",
+      "form_id": "D7d229f392c6fc171952f#F1_T1_3",
+      "record_index": "",
+      "repeat_group_id": "",
+      "scene_id": "SC_f14bad5e56e28caff4b2",
+      "scene_key": "访视2|D7d229f392c6fc171952f#F1_T1_3|D7d229f392c6fc171952f#F1_T1_3_F1S1||",
+      "section": "默认章节",
+      "section_id": "D7d229f392c6fc171952f#F1_T1_3_F1S1",
+      "study": "R03-SYN-02",
+      "visit": "访视2"
+    }
+  },
+  "scope": "PHASE1_REVIEW_ONLY",
+  "source_ids": {
+    "DP_0c09243da1b82e8ba0db3814": "DP_0c09243da1b82e8ba0db3814",
+    "DP_69326773c193e7940690a70d": "DP_69326773c193e7940690a70d"
+  },
+  "sources": {
+    "SRC_1d289e2b6efc0e98dd81": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]"
+      ],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[1]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_1d289e2b6efc0e98dd81",
+      "table": "",
+      "text": "是否合并用药？",
+      "xpath": "/w:document/w:body/w:p[1]"
+    },
+    "SRC_1f5156c79709ad943334": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_1f5156c79709ad943334",
+      "table": "T1",
+      "text": "项目",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p"
+    },
+    "SRC_206685e98afbf6d49d0b": {
+      "block_type": "table",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl",
+      "page": null,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_206685e98afbf6d49d0b",
+      "table": "T1",
+      "text": "",
+      "xpath": "/w:document/w:body/w:tbl"
+    },
+    "SRC_3803287e91b96b817c9f": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+        "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+      ],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_3803287e91b96b817c9f",
+      "table": "T1",
+      "text": "体重(kg)",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p"
+    },
+    "SRC_52c3e2de7d555cccc10d": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[2]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_52c3e2de7d555cccc10d",
+      "table": "",
+      "text": "□是",
+      "xpath": "/w:document/w:body/w:p[2]"
+    },
+    "SRC_6f5b61e3da64c9b06bfb": {
+      "block_type": "source",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#",
+      "page": null,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_6f5b61e3da64c9b06bfb",
+      "table": "",
+      "text": "",
+      "xpath": ""
+    },
+    "SRC_b77424325a57b4ec2f22": {
+      "block_type": "paragraph",
+      "column": 3,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": 2,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_b77424325a57b4ec2f22",
+      "table": "T1",
+      "text": "___",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p"
+    },
+    "SRC_bf8a5bf29632bc3612e3": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_bf8a5bf29632bc3612e3",
+      "table": "T1",
+      "text": "访视2",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p"
+    },
+    "SRC_c4210d8f2d11ad643b7a": {
+      "block_type": "paragraph",
+      "column": 2,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": 2,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_c4210d8f2d11ad643b7a",
+      "table": "T1",
+      "text": "___",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p"
+    },
+    "SRC_e1f8b1a64d2608f46517": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_e1f8b1a64d2608f46517",
+      "table": "T1",
+      "text": "基线",
+      "xpath": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p"
+    },
+    "SRC_fb03f5fd139d3205d025": {
+      "block_type": "paragraph",
+      "column": null,
+      "document": "D7d229f392c6fc171952f",
+      "linked_locations": [],
+      "location": "D7d229f392c6fc171952f#/w:document/w:body/w:p[3]",
+      "page": 1,
+      "page_estimated": true,
+      "row": null,
+      "sha256": "40e99e8131c1e9af8871b258b09647143cf224ce9ed07f0fadbd60a1f5367342",
+      "source_file": "合成-02-矩阵多来源与链接选项.docx",
+      "source_id": "SRC_fb03f5fd139d3205d025",
+      "table": "",
+      "text": "□否",
+      "xpath": "/w:document/w:body/w:p[3]"
+    }
+  },
+  "standards": {
+    "current": {},
+    "history": [],
+    "status": "REFERENCE_ONLY_UNVERIFIED",
+    "targets": {
+      "CDASHIG": "2.3",
+      "CT": null,
+      "FDA": null,
+      "SDTMIG": "3.4"
+    }
+  },
+  "study": "R03-SYN-02",
+  "versions": {
+    "CDASHIG": "2.3",
+    "SDTMIG": null
+  }
+}

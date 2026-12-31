@@ -1,0 +1,70 @@
+{
+  "dangling_link_source": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "link.LK_d99cba0ea8c1baa3d173.source_id -> SRC_dangling_reference_for_test"
+    ]
+  },
+  "dangling_rule_ref": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "link.LK_d99cba0ea8c1baa3d173.rule_ref -> RULE:UNREGISTERED_V9"
+    ]
+  },
+  "dangling_source_ids": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "source_ids[DP_ghost] -> DP_does_not_exist"
+    ]
+  },
+  "duplicate_link_id_new_business": {
+    "code": "DUPLICATE_LINK",
+    "details": [
+      "link.LK_d99cba0ea8c1baa3d173: link_id 重复"
+    ]
+  },
+  "duplicate_primary_link": {
+    "code": "DUPLICATE_LINK",
+    "details": [
+      "link.LK_d99cba0ea8c1baa3d173: link_id 重复",
+      "link.LK_d99cba0ea8c1baa3d173: 业务关联 (DP_e469640af35f3918677d3f2c, SC_ede6a748d8d513bc9e69, SRC_9f3eb38787ebebb33494, PRIMARY) 重复"
+    ]
+  },
+  "empty_mapping_not_submitted": {
+    "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+    "details": [
+      "point.DP_06083ec4d468752e16d00863: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+    ]
+  },
+  "frozen_digest_mismatch": {
+    "code": "FROZEN_EVENT_MISMATCH",
+    "details": [
+      "frozen_ref.version=1 / sha256=0000000000000000000000000000000000000000000000000000000000000000 与内嵌 frozen_events 内部矛盾（内嵌事件版本=[1]；同版本摘要=不匹配）"
+    ]
+  },
+  "frozen_version_mismatch": {
+    "code": "FROZEN_EVENT_MISMATCH",
+    "details": [
+      "frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与内嵌 frozen_events 内部矛盾（内嵌事件版本=[1]；同版本摘要=不存在）"
+    ]
+  },
+  "paired_version_external_conflict": {
+    "code": "FROZEN_EVENT_MISMATCH",
+    "details": [
+      "frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与独立提供的 registry_event FREEZE 行不符（外部事件版本=[1]；同版本摘要=不存在）"
+    ]
+  },
+  "source_set_mismatch": {
+    "code": "SOURCE_SET_MISMATCH",
+    "details": [
+      "新增=['D_FAKE#/w:document/w:body/w:p[999]']",
+      "丢失=[]"
+    ]
+  },
+  "submitted_without_decision": {
+    "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+    "details": [
+      "point.DP_06083ec4d468752e16d00863: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "drug_options": [
+    "是",
+    "否"
+  ],
+  "scene_roles": {
+    "SC_7515aa1d13a4d8210694": [
+      "LINKED",
+      "LINKED",
+      "PRIMARY"
+    ],
+    "SC_93265727e80ee7d6dae4": [
+      "HEADER",
+      "LABEL",
+      "PRIMARY"
+    ],
+    "SC_f14bad5e56e28caff4b2": [
+      "HEADER",
+      "LABEL",
+      "PRIMARY"
+    ]
+  },
+  "weight_field": "体重",
+  "weight_unit": "kg",
+  "weight_visits": [
+    "基线",
+    "访视2"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "batch": "ba8d544da85a35f3d35e164961e96871b740b90cfba5ed38241030d0945a5453",
+  "contract_version": "registry-contract/2.0",
+  "counts": {
+    "links": 9,
+    "mappings": 0,
+    "points": 2,
+    "primary_links": 3,
+    "provisional_points": 2,
+    "scenes": 3,
+    "sources": 11
+  },
+  "empty_mapping_points": [
+    "DP_0c09243da1b82e8ba0db3814",
+    "DP_69326773c193e7940690a70d"
+  ],
+  "frozen_event_embedded_count": 0,
+  "frozen_event_external_count": 0,
+  "frozen_event_internal_consistency": "NOT_APPLICABLE",
+  "frozen_event_source": "NOT_APPLICABLE",
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_version": null,
+  "primary_source_identities": 3,
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "source_identities": 11,
+  "status": "PASS",
+  "study": "R03-SYN-02",
+  "submitted_points": []
+}

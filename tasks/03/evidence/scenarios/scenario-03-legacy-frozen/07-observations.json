@@ -1,0 +1,22 @@
+{
+  "canonical_weight_dp": "DP_06083ec4d468752e16d00863",
+  "empty_mapping_status": [
+    "UNASSESSED",
+    "UNASSESSED",
+    "UNASSESSED"
+  ],
+  "frozen_sha256": "6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687",
+  "frozen_version": 1,
+  "old_snapshot_still_identical_after_unlock_edit": true,
+  "source_ids": {
+    "DP_06083ec4d468752e16d00863": "DP_06083ec4d468752e16d00863",
+    "DP_9e20be8c8cff64233b446245": "DP_9e20be8c8cff64233b446245",
+    "DP_e469640af35f3918677d3f2c": "DP_e469640af35f3918677d3f2c",
+    "DP_f69a9fbbbb1497a89aeefdeb": "DP_06083ec4d468752e16d00863"
+  },
+  "weight_primary_sources": 2,
+  "weight_source_documents": [
+    "D5f344509a29e0128b448",
+    "Dc40ad25674a00382364c"
+  ]
+}

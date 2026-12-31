@@ -1,0 +1,509 @@
+# Room03 CLI 复现日志 2026-12-31 14:43:14 +0800
+PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
+=== scenario-01-two-visits: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-01",
+    "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
+    "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
+    "counts": {
+      "points": 1,
+      "provisional_points": 1,
+      "scenes": 2,
+      "sources": 5,
+      "links": 2,
+      "primary_links": 2,
+      "mappings": 0
+    },
+    "source_identities": 5,
+    "primary_source_identities": 2,
+    "empty_mapping_points": [
+      "DP_dac446b8dd52a6c25e0d87ff"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 5,
+    "after_count": 5,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 2,
+    "primary_after_count": 2,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-01-two-visits: export ===
+{
+  "diff": {
+    "before_count": 5,
+    "after_count": 5,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 2,
+    "primary_after_count": 2,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-01-two-visits: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-01",
+  "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
+  "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
+  "counts": {
+    "points": 1,
+    "provisional_points": 1,
+    "scenes": 2,
+    "sources": 5,
+    "links": 2,
+    "primary_links": 2,
+    "mappings": 0
+  },
+  "source_identities": 5,
+  "primary_source_identities": 2,
+  "empty_mapping_points": [
+    "DP_dac446b8dd52a6c25e0d87ff"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-01-two-visits: diff ===
+{
+  "before_count": 5,
+  "after_count": 5,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 2,
+  "primary_after_count": 2,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== scenario-02-scene-multi-source: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-02",
+    "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
+    "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
+    "counts": {
+      "points": 2,
+      "provisional_points": 2,
+      "scenes": 3,
+      "sources": 11,
+      "links": 9,
+      "primary_links": 3,
+      "mappings": 0
+    },
+    "source_identities": 11,
+    "primary_source_identities": 3,
+    "empty_mapping_points": [
+      "DP_b9b02cce5b2ef0b35e367ddc",
+      "DP_c3f016d86d84ec03bb394381"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 11,
+    "after_count": 11,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 3,
+    "primary_after_count": 3,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-02-scene-multi-source: export ===
+{
+  "diff": {
+    "before_count": 11,
+    "after_count": 11,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 3,
+    "primary_after_count": 3,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-02-scene-multi-source: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-02",
+  "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
+  "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
+  "counts": {
+    "points": 2,
+    "provisional_points": 2,
+    "scenes": 3,
+    "sources": 11,
+    "links": 9,
+    "primary_links": 3,
+    "mappings": 0
+  },
+  "source_identities": 11,
+  "primary_source_identities": 3,
+  "empty_mapping_points": [
+    "DP_b9b02cce5b2ef0b35e367ddc",
+    "DP_c3f016d86d84ec03bb394381"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-02-scene-multi-source: diff ===
+{
+  "before_count": 11,
+  "after_count": 11,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 3,
+  "primary_after_count": 3,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== scenario-03-legacy-frozen: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-03",
+    "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+    "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
+    "counts": {
+      "points": 3,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10,
+      "links": 4,
+      "primary_links": 4,
+      "mappings": 0
+    },
+    "source_identities": 10,
+    "primary_source_identities": 4,
+    "empty_mapping_points": [
+      "DP_209eae9e4cdc12b561e39009",
+      "DP_2b60f5af2523826a47f2e6df",
+      "DP_ef8eea4b41deba7490006ab9"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-03-legacy-frozen: export ===
+{
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-03-legacy-frozen: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+  "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 1,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_209eae9e4cdc12b561e39009",
+    "DP_2b60f5af2523826a47f2e6df",
+    "DP_ef8eea4b41deba7490006ab9"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-03-legacy-frozen: diff ===
+{
+  "before_count": 10,
+  "after_count": 10,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 4,
+  "primary_after_count": 4,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== R03-01: decision export and re-import validate ===
+{
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-03",
+    "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+    "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
+    "counts": {
+      "points": 3,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10,
+      "links": 4,
+      "primary_links": 4,
+      "mappings": 0
+    },
+    "source_identities": 10,
+    "primary_source_identities": 4,
+    "empty_mapping_points": [
+      "DP_209eae9e4cdc12b561e39009",
+      "DP_2b60f5af2523826a47f2e6df",
+      "DP_ef8eea4b41deba7490006ab9"
+    ],
+    "submitted_points": [
+      "DP_209eae9e4cdc12b561e39009"
+    ],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+  "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_209eae9e4cdc12b561e39009",
+    "DP_2b60f5af2523826a47f2e6df",
+    "DP_ef8eea4b41deba7490006ab9"
+  ],
+  "submitted_points": [
+    "DP_209eae9e4cdc12b561e39009"
+  ],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== R03-02: tampered frozen version with trusted events ===
+FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不存在）
+(exit=1 预期拒绝)
+=== R03-03: duplicate link ===
+DUPLICATE_LINK: link.LK_29068d73d8d0d639776c: link_id 重复; link.LK_29068d73d8d0d639776c: 业务关联 (DP_209eae9e4cdc12b561e39009, SC_bae36d75170199d6833e, SRC_e923c7251e03f3648211, PRIMARY) 重复
+(exit=1 预期拒绝)
+=== 对照反例: missing scene ===
+DANGLING_REFERENCE: link.LK_29068d73d8d0d639776c.scene_id -> missing
+(exit=1 预期拒绝)
+
+=== R03-02 复审：内部一致性 vs 独立事件核验（CLI 同步语义） ===
+--- 无外部事件：UNVERIFIED（内嵌事件不自证） ---
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "status": "UNVERIFIED"
+--- 无外部事件 + --require-verified：exit=1 预期 ---
+UNVERIFIED: 缺少独立可信冻结事件，未核验版本与摘要
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+  "frozen_version": 1,
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_06083ec4d468752e16d00863",
+    "DP_9e20be8c8cff64233b446245",
+    "DP_e469640af35f3918677d3f2c"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "UNVERIFIED"
+}
+(exit=1 预期)
+--- 独立事件匹配 + --require-verified：PASS ---
+  "frozen_event_verification": "VERIFIED",
+  "frozen_event_source": "INDEPENDENT",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 1,
+  "status": "PASS"
+--- 同步改写 frozen_ref.version 与内嵌 frozen_events[0].version ---
+--- 同步改写无外部事件：仍 UNVERIFIED ---
+  "frozen_event_verification": "UNVERIFIED",
+  "frozen_event_source": "NONE",
+  "frozen_event_internal_consistency": "MATCH",
+  "frozen_event_embedded_count": 1,
+  "frozen_event_external_count": 0,
+  "status": "UNVERIFIED"
+--- 同步改写的外部冲突：FROZEN_EVENT_MISMATCH ---
+FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与独立提供的 registry_event FREEZE 行不符（外部事件版本=[1]；同版本摘要=不存在）
+(exit=1 预期)

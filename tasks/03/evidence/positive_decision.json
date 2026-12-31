@@ -1,0 +1,101 @@
+{
+  "exported_decision": {
+    "actor": "DM",
+    "basis": [
+      "STUDY_WORKFLOW.md §后续阶段约束"
+    ],
+    "reason": "合成样例：人工判定该采集字段不进入下游 SDTM",
+    "rule_ref": "RULE:SUBMISSION_DECISION_V1",
+    "status": "NOT_SUBMITTED"
+  },
+  "mappings": [],
+  "point": "DP_06083ec4d468752e16d00863",
+  "roundtrip_decision": {
+    "actor": "DM",
+    "basis": [
+      "STUDY_WORKFLOW.md §后续阶段约束"
+    ],
+    "reason": "合成样例：人工判定该采集字段不进入下游 SDTM",
+    "rule_ref": "RULE:SUBMISSION_DECISION_V1",
+    "status": "NOT_SUBMITTED"
+  },
+  "roundtrip_validation": {
+    "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+    "contract_version": "registry-contract/2.0",
+    "counts": {
+      "links": 4,
+      "mappings": 0,
+      "points": 3,
+      "primary_links": 4,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10
+    },
+    "empty_mapping_points": [
+      "DP_06083ec4d468752e16d00863",
+      "DP_9e20be8c8cff64233b446245",
+      "DP_e469640af35f3918677d3f2c"
+    ],
+    "frozen_event_embedded_count": 0,
+    "frozen_event_external_count": 1,
+    "frozen_event_internal_consistency": "NOT_APPLICABLE",
+    "frozen_event_source": "NOT_APPLICABLE",
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_version": null,
+    "primary_source_identities": 4,
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "source_identities": 10,
+    "status": "PASS",
+    "study": "R03-SYN-03",
+    "submitted_points": [
+      "DP_06083ec4d468752e16d00863"
+    ]
+  },
+  "submission_status": "NOT_SUBMITTED",
+  "validation": {
+    "batch": "9c3b2c755a8d581f98469315348b62e2af75f03c6178128613dc54d3c2cbcdc6",
+    "contract_version": "registry-contract/2.0",
+    "counts": {
+      "links": 4,
+      "mappings": 0,
+      "points": 3,
+      "primary_links": 4,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10
+    },
+    "empty_mapping_points": [
+      "DP_06083ec4d468752e16d00863",
+      "DP_9e20be8c8cff64233b446245",
+      "DP_e469640af35f3918677d3f2c"
+    ],
+    "frozen_event_embedded_count": 1,
+    "frozen_event_external_count": 1,
+    "frozen_event_internal_consistency": "MATCH",
+    "frozen_event_source": "INDEPENDENT",
+    "frozen_event_verification": "VERIFIED",
+    "frozen_version": 1,
+    "primary_source_identities": 4,
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "source_identities": 10,
+    "status": "PASS",
+    "study": "R03-SYN-03",
+    "submitted_points": [
+      "DP_06083ec4d468752e16d00863"
+    ]
+  }
+}
