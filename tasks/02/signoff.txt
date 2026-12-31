@@ -1,0 +1,8 @@
+.................................................................        [100%]
+65 passed in 17.46s
+..                                                                       [100%]
+2 passed in 1.30s
+conflict PASS identical SQL dump
+interrupt PASS identical SQL dump
+success PASS two linked, retained pending
+chain PASS identical SQL dump '\u8be5\u6570\u636e\u70b9\u5df2\u6709\u4ece\u5c5e\u6765\u6e90\uff0c\u4e0d\u80fd\u518d\u6b21\u5f52\u5e76'

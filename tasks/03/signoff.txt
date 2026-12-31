@@ -1,0 +1,19 @@
+.......................................................................  [100%]
+71 passed in 10.47s
+..                                                                       [100%]
+2 passed in 1.35s
+version ContractError FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=6070ab73e37d3010483d914cc6a2bd604fb3296cc46df459d85b4ad0194bd687 与内嵌 frozen_events 内部矛盾（内嵌事件版本=[1]；同版本摘要=不存在）
+duplicate ContractError DUPLICATE_LINK: link.LK_d99cba0ea8c1baa3d173: link_id 重复; link.LK_d99cba0ea8c1baa3d173: 业务关联 (DP_e469640af35f3918677d3f2c, SC_ede6a748d8d513bc9e69, SRC_9f3eb38787ebebb33494, PRIMARY) 重复
+decision accepted
+decision exported {'status': 'NOT_SUBMITTED', 'actor': 'DM', 'reason': 'synthetic', 'basis': [], 'rule_ref': 'SYSTEM:CRF_RULES_V1'}
+missing_scene ContractError DANGLING_REFERENCE: link.LK_d99cba0ea8c1baa3d173.scene_id -> missing
+empty UNVERIFIED
+external PASS
+changed pair embedded UNVERIFIED
+external mismatch FROZEN_EVENT_MISMATCH
+other study rejected ContractError
+CLI no external 0 UNVERIFIED True
+CLI strict 1 UNVERIFIED True
+CLI match 0 VERIFIED True
+CLI changed 0 UNVERIFIED True
+CLI conflict 1 FROZEN_EVENT_MISMATCH True

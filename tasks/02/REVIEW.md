@@ -1,30 +1,16 @@
-## 2026-12-31 上游核对
+# Room02 正式技术签收
 
-Codex 核对 room/02-review-ui c5bc7c5。唯一前置 Room01 已对 [bc7c071](../01/REVIEW.md) 正式技术签收。交接引用的 088d1e2 未包含该交付。在本房间快照以独立虚拟环境加载本房间 crf，将 bc7c071 的 tests/baseline 和本房间未变化的 UAT-01 复制至 .venv/probe 下对应路径，按 Room01 环境设置并将 clinical-crf-to-cdisc 加入 PYTHONPATH。执行 python -B -m pytest .venv/probe/tests/baseline -q -s，预期两项通过，[实测 2/2](upstream.txt)。上游签收条件已满足，原缺陷关闭结论不变。本轮仅核对依赖，未重跑本房间全套或代签，正式核签待办。集成时应使用已签收测试版本。
+2026-12-31，审核人 Codex。分支 room/02-review-ui，提交 c5bc7c5ef683a99cb3071b3e21fcdd9418e4b9ae。技术复核通过，正式技术签收完成。仅覆盖该提交，业务人工审批另行记录，未合并产品。
 
-[上版报告及证据](history/c5bc7c5/REVIEW.md)。以下为此前技术复审记录，上游状态以本节为准。
-# Room 02 独立复审 | 2026-12-31
+唯一上游 [Room01](../01/REVIEW.md) 已签收 bc7c071。原交接引用的 088d1e2 未包含该交付，本轮直接使用已签收的隔离测试，两项均通过。集成时需采用已签收版本。
 
-审核版本 origin/room/02-review-ui c5bc7c5，前版 93b964a。R02-01 已关闭。技术复审通过。Room 01 远端 088d1e2 的 tasks/01 未见 HANDOFF.md、REVIEW.md，正式签收待核实上游。
+## 验收与缺陷
 
-## 验收记录
+- 02-A 至 02-C 通过。中文问题卡可完成操作，UAT 初始两条体重待审、两条规则通过。归并后待审 1 条，确认后 0 条。独立处理、暂缓刷新及历史防重复符合预期。全套 65 项通过，界面以 AppTest 及已有截图为据，未另跑 Chrome。
+- R02-01 维持关闭。单位冲突、中断、已有从属来源三种失败情形均保持 SQL 导出一致且无未结束事务。正常归并保留两条关联，目标回到待审。
 
-02-A 中文卡片及冲突拦截、02-B 合并、独立、暂缓刷新与冻结回归均通过。02-C 已核对修复测试和回归日志。界面使用 Streamlit AppTest，未独立重跑 Chrome。
+无未关闭阻断缺陷。[核签日志](signoff.txt) · [上游明细](upstream.txt) · [上版报告与证据](history/cf91639/REVIEW.md)
 
-在隔离快照根目录将 clinical-crf-to-cdisc 与本地 .deps 加入 PYTHONPATH。运行 python -B -m pytest -q --basetemp=tmpC5，65 项全部通过，耗时 29.67 秒。详见 regression.log。
+## 复现
 
-## R02-01 独立复核
-
-运行 python -B independent.py。脚本及结果见 independent.py 和 independent.log。四项均符合预期。
-
-|情形|实测|
-|---|---|
-|kg、kg、cm 末项冲突|拒绝整组，数据库导出前后一致|
-|写入两条历史后触发 SQLite 异常|整个事务回滚，数据库导出前后一致|
-|三条 kg 正常归并|两条关联保留项，保留项待审|
-|末项已有从属来源|拒绝归并，原关联保留，数据库导出前后一致|
-
-三项失败路径均无未结束事务，比对范围含数据点、版本及审核历史。审核人 Codex，业务审批另行记录。
-
-[上轮审核](history/93b964a/REVIEW.md)
-
+在该提交独立工作树使用 Python 3.13.12、pytest 9.2.0，临时目录指向各自 .venv，将根目录和 clinical-crf-to-cdisc 加入 PYTHONPATH。将 bc7c071 的 tests/baseline 与当前 UAT-01 按原目录结构复制到 .venv/probe。依次执行 python -B -m pytest -q、python -B -m pytest .venv/probe/tests/baseline -q 和 python -B [专项脚本](independent.py)（从根目录指定脚本绝对路径）。
