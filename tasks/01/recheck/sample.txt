@@ -1,0 +1,7 @@
+3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)] 3.50.4 49 nodes and dependency versions matched
+unchanged {'A-Matrix.docx': 'a5ca1231e5132e82b5c2b52b2074eeb9540c3f1ec19c2506e7e8027829fbe75e', 'B-Visit.docx': 'a1f9ab76b7c6a4fbfc3769f360f50a95b1b1a6c505f884f9761176953b94057d'}
+{"study": "ROOM01-A", "pid": 25680, "database": "<workspace>\\.venv\\review01-tkkcp09_\\ROOM01-A\\study.sqlite", "history": [2, 3], "weights_before": ["体重", "体重"], "weights_after": ["体重（复核）", "体重"]}
+SQL [('ROOM01-A',)] 3
+{"study": "ROOM01-B", "pid": 25544, "database": "<workspace>\\.venv\\review01-tkkcp09_\\ROOM01-B\\study.sqlite", "history": [2, 2], "weights_before": ["体重", "体重"], "weights_after": ["体重", "体重"]}
+SQL [('ROOM01-B',)] 2
+PASS

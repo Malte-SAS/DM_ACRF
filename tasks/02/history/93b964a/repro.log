@@ -1,0 +1,3 @@
+[('DP_348d20b3afa8176163289124', ''), ('DP_66ec7c897dc5dc4d6731f492', 'cm'), ('DP_9bbb570c642e590c5a03c431', 'kg'), ('DP_a6d63ba55d14b5fb2d34fae6', ''), ('DP_b09955b83c62739065a9ff39', ''), ('DP_c528d7888f2b38efcc23b3d2', 'kg')]
+类型、选项或单位不同，不能归并
+[('DP_348d20b3afa8176163289124', 'PENDING'), ('DP_66ec7c897dc5dc4d6731f492', 'PENDING'), ('DP_9bbb570c642e590c5a03c431', 'PENDING'), ('DP_a6d63ba55d14b5fb2d34fae6', 'PENDING'), ('DP_b09955b83c62739065a9ff39', 'PENDING'), ('DP_c528d7888f2b38efcc23b3d2', 'LINK:DP_9bbb570c642e590c5a03c431')]

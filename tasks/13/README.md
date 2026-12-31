@@ -1,3 +1,5 @@
+> 开始和交付前先刷新 [审核总表](https://github.com/Malte-SAS/DM_ACRF/blob/codex/task-hub/REVIEWS.md)，按 [审核流程](https://github.com/Malte-SAS/DM_ACRF/blob/codex/task-hub/AGENTS.md) 查阅 Room 13 与上游最新结论。
+
 # 13 · EDC 源变量对账
 
 **状态：待启动**　分支 `room/13-source`　[返回总计划](https://github.com/Malte-SAS/DM_ACRF/tree/plan/roadmap)
