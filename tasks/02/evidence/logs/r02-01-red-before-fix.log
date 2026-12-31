@@ -1,0 +1,59 @@
+.FF                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_merge_group_three_records_precheck_failure_changes_nothing _______
+
+    def test_merge_group_three_records_precheck_failure_changes_nothing():
+        """三条中第三条单位冲突：整组在写入前失败，数据状态、版本与审核历史均不变。"""
+        db, sid, data, why, _ = screened("MERGE3-UNIT", three_weight_files("cm"))
+        assert data["pending"] == 3 and len(data["points"]) == 3 and data["history"] == []
+        kg = [k for k, p in data["points"].items() if p["UNIT"] == "kg"]
+        cm = [k for k, p in data["points"].items() if p["UNIT"] == "cm"]
+        assert len(kg) == 2 and len(cm) == 1
+        retained, alias_ok, alias_bad = kg[0], kg[1], cm[0]
+        before_snapshot = snapshot(db, sid)
+        before_raw = raw_state(db, sid)
+        with pytest.raises(ValueError, match="类型、选项或单位不同"):
+            actions.merge_group(db, sid, retained, [alias_ok, alias_bad], "DM-三例", "尝试三条归并")
+        assert not db.in_transaction
+>       assert raw_state(db, sid) == before_raw
+E       assert {'events': []...VISION":2}')]} == {'events': []...VISION":1}')]}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'points': [('DP_041ed6c2174fd24016a87589', 2, '{"DP_ID":"DP_041ed6c2174fd24016a87589","FIELD":"体重","RESPONSE_TYPE":"N...S":[],"UNIT":"kg","SUBMISSION_STATUS":"UNASSESSED","REVIEW_STATUS":"LINK:DP_041ed6c2174fd24016a87589","REVISION":2}')]} != {'points': [('DP_041ed6c2174fd24016a87589', 1, '{"DP_ID":"DP_041ed6c2174fd24016a87589","FIELD":"体重","RESPONSE_TYPE":"N..."NUMBER","RESPONSE_OPTIONS":[],"UNIT":"kg","SUBMISSION_STATUS":"UNASSESSED","REVIEW_STATUS":"PENDING","REVISION":1}')]}
+E         {'history': [(1, 'DP_e6cd6eee6a63...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+clinical-crf-to-cdisc\tests\test_room02_questions.py:406: AssertionError
+_______ test_merge_group_three_records_db_failure_rolls_back_all_writes _______
+
+    def test_merge_group_three_records_db_failure_rolls_back_all_writes():
+        """写入第二条从属时数据库报错：第一条从属与保留项已写内容一并回滚。"""
+        db, sid, data, why, _ = screened("MERGE3-ROLLBACK", three_weight_files())
+        retained, alias1, alias2 = pending_cards(data, why)[0]["group"]
+        before_snapshot = snapshot(db, sid)
+        before_raw = raw_state(db, sid)
+        # 注入库级故障：第二条从属的写库中断，前一条从属与保留项的更新已实际执行
+        db.execute(
+            f"CREATE TRIGGER fail_second_alias BEFORE UPDATE ON data_point "
+            f"WHEN NEW.id = '{alias2}' AND NEW.revision = 2 "
+            f"BEGIN SELECT RAISE(ABORT,'注入失败：第二条归并写库中断'); END")
+        with pytest.raises(sqlite3.IntegrityError, match="注入失败"):
+            actions.merge_group(db, sid, retained, [alias1, alias2], "DM-三例", "注入写库失败验证回滚")
+        assert not db.in_transaction
+>       assert raw_state(db, sid) == before_raw
+E       assert {'events': []...VISION":1}')]} == {'events': []...VISION":1}')]}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'points': [('DP_c7a9c813f0e1344732d87b90', 2, '{"DP_ID":"DP_c7a9c813f0e1344732d87b90","FIELD":"体重","RESPONSE_TYPE":"N..."NUMBER","RESPONSE_OPTIONS":[],"UNIT":"kg","SUBMISSION_STATUS":"UNASSESSED","REVIEW_STATUS":"PENDING","REVISION":1}')]} != {'points': [('DP_c7a9c813f0e1344732d87b90', 1, '{"DP_ID":"DP_c7a9c813f0e1344732d87b90","FIELD":"体重","RESPONSE_TYPE":"N..."NUMBER","RESPONSE_OPTIONS":[],"UNIT":"kg","SUBMISSION_STATUS":"UNASSESSED","REVIEW_STATUS":"PENDING","REVISION":1}')]}
+E         {'history': [(1, 'DP_c89fdce064a7...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+clinical-crf-to-cdisc\tests\test_room02_questions.py:428: AssertionError
+=========================== short test summary info ===========================
+FAILED clinical-crf-to-cdisc/tests/test_room02_questions.py::test_merge_group_three_records_precheck_failure_changes_nothing
+FAILED clinical-crf-to-cdisc/tests/test_room02_questions.py::test_merge_group_three_records_db_failure_rolls_back_all_writes
+2 failed, 1 passed, 13 deselected in 1.49s

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from crf.models import Point
 from crf.storage import edit, load
-from crf.workflow import decide, snapshot
+from crf.workflow import _decide_in_tx, _validate_distinct, decide, snapshot
 
 DEFER_PREFIX = "暂缓："
 
@@ -78,24 +78,34 @@ def revise_definition(db, sid, point, actor, reason, *, unit=None,
 
 
 def merge_group(db, sid, retained_id, alias_ids, actor, reason):
-    """把若干数据点归并到明确保留项 ``retained_id``。
+    """把若干数据点原子地归并到明确保留项 ``retained_id``。
 
-    前置条件与 ``decide`` 一致：类型、选项、单位完全相同，且被归并方没有从属来源；
-    任一条件不满足都会抛出 ``ValueError`` 并保持数据不变。
+    修复 R02-01：整组先在同一事务内完成预校验（保留项与全部被归并项均存在、均未归并、
+    被归并方无从属来源、类型/选项/单位完全一致），全部通过后才在同一个事务里逐条写入；
+    任一条校验失败或写库异常都由事务整体回滚，数据点、版本与审核历史保持调用前状态。
     """
     actor, reason = _require(actor, reason)
     aliases = [a for a in dict.fromkeys(alias_ids) if a != retained_id]
     if not aliases:
         raise ValueError("请至少选择一条要归并的记录")
-    for alias in aliases:
-        points = load(db, sid).points
-        if retained_id not in points or alias not in points:
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        r = load(db, sid)
+        points = r.points
+        if retained_id not in points:
             raise ValueError("数据点已变化，请刷新后重试")
-        point, target = points[alias], points[retained_id]
-        if point.REVIEW_STATUS.startswith("LINK:") or target.REVIEW_STATUS.startswith("LINK:"):
-            raise ValueError("请先解除已有归并")
-        if (point.RESPONSE_TYPE, point.RESPONSE_OPTIONS, point.UNIT) != (
-                target.RESPONSE_TYPE, target.RESPONSE_OPTIONS, target.UNIT):
-            raise ValueError("类型、选项或单位不同，不能归并")
-        decide(db, sid, point, target, actor, reason)
+        target = points[retained_id]
+        # 全组预校验：任一条不满足都先失败，此时尚未写入任何记录
+        group = []
+        for alias in aliases:
+            if alias not in points:
+                raise ValueError("数据点已变化，请刷新后重试")
+            point = points[alias]
+            _validate_distinct(r, point, target)
+            group.append(point)
+        # 单事务逐条写入；任何异常都会回滚整组，不留下部分归并
+        for point in group:
+            updated, target = _decide_in_tx(db, sid, r, point, target, actor, reason)
+            r.points[point.DP_ID] = updated
+            r.points[retained_id] = target
     return snapshot(db, sid)

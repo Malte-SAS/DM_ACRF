@@ -8,7 +8,8 @@
 | 依赖房间 SHA | Room 01 `room/01-baseline` 上游提交 `088d1e2`（仅改 README/tasks；**未提供 HANDOFF/REVIEW 签收证明 → 依赖状态：待验证/待复核**，见 §3） |
 | 产品提交 SHA | `af56796c9477ad7af06b0e4e41ab4725479b9f59`（`Room 02：中文业务问题审核卡片与入口适配`，7 个文件，+1258/-27） |
 | 文档与证据提交 | 紧随其后的本分支提交（`tasks/02/HANDOFF.md` 与 `tasks/02/evidence/`，含截图/状态/日志/合成输入/驱动脚本） |
-| 复核状态 | **待独立复核**。本文件所有“审核结论及缺陷号”列统一留“待审”，`REVIEW.md` 未创建、留给独立复核人填写。 |
+| **R02-01 修复提交** | **本文件所在提交**（`修复 R02-01：merge_group 多记录归并原子性`）：`ui/questions/actions.py`、`crf/workflow.py`（等价内部重构）、`tests/test_room02_questions.py`（+3 用例）、`HANDOFF.md` 与 `logs/r02-01-*.log`；详见 §12 |
+| 复核状态 | **待独立复核 / 待复审**。本文件所有“审核结论及缺陷号”列统一留“待审”，`REVIEW.md` 未创建、留给独立复核人填写。 |
 
 ---
 
@@ -25,9 +26,10 @@
   逐项走查 UAT-01 与合成例，**32 个步骤全部通过**（每个场景独立新研究号）：初始 2/2/0 → 合并 1/2/0 → 确认保留项
   0/2/1 → 独立 1/2/1 → 0/2/2 → 暂缓后两次整页刷新仍 2/2/0 且历史不增 → 合成例修订/确认 2/0/0 → 1/0/1 →
   0/0/2 → 三类冲突 2/0/0 阻止归并 → 回归冻结 V1 / 解锁 / 身高修订重待审 1/1/2 → 确认 0/1/3 → 再冻结 V2。
-- **02-C 已完成**：`.\phase1.ps1 test` → **62 passed in 26.13s**（原 49 + 新增 `tests/test_room02_questions.py` 13 个用例）。
+- **02-C 已完成**：`.\phase1.ps1 test` → **62 passed in 26.13s**（原 49 + 新增 `tests/test_room02_questions.py` 13 个用例；为 `af56796` 时点结果）。
+- **R02-01 已修复（待复审）**：独立审核发现 `merge_group`（`ui/questions/actions.py`）多记录归并逐条调用 `decide`、各占独立事务，中途失败会留下部分归并。已改为**整组预校验 + 单事务写入 + 异常整组回滚**，并新增 3 条三条记录回归用例（成功 / 预校验失败 / 写库中途失败回滚）；`.\phase1.ps1 test` → **65 passed in 28.00s**。详见 §12。
 - 所有改动仅限 `ui/questions`、`exceptions_app.py` 入口适配、本任务专属测试与 `tasks/02/` 证据文档；
-  **未改** `crf/*` 规则、追溯、冻结、`storage`/`workflow` 状态机、`exceptions.ps1`/`phase1.ps1`、数据库结构，
+  `crf/workflow.py` 仅为 R02-01 做了**等价的内部重构**（抽出 `_validate_distinct` / `_decide_in_tx` 供事务内复用，`decide` 对外行为与错误文案不变）；**未改** `crf/*` 的判定规则、追溯、冻结、`storage`、`auto_review` 状态机、`exceptions.ps1`/`phase1.ps1`、数据库结构，
   未新增数据表，未提交数据库或任何真实数据。
 
 ## 2. 环境、版本与工具文档
@@ -79,7 +81,7 @@
 |---|---|---|
 | `ui/__init__.py`、`ui/questions/__init__.py` | 新增 | 导出 `build_card, build_side, conflict_reasons, original_text, pending_cards, render_card` |
 | `ui/questions/cards.py` | 新增 | 纯函数卡片层：卡片契约、`side_status`（待审/暂缓待审/修订待审/归并后待审/规则通过/人工已审/已归并至其他数据点）、`option_issue`、`conflict_reasons`、`revise_kind_for`、`pending_cards` |
-| `ui/questions/actions.py` | 新增 | 入口适配：`confirm_independent`（`decide(p,p)`）、`defer`（`edit(..., "暂缓："+原因, REVIEW_STATUS="PENDING")`）、`revise_definition`（人工填写单位或类型+选项，校验非空/≥2 项/不重复）、`merge_group`（逐从属校验三元组一致后 `decide`） |
+| `ui/questions/actions.py` | 新增 | 入口适配：`confirm_independent`（`decide(p,p)`）、`defer`（`edit(..., "暂缓："+原因, REVIEW_STATUS="PENDING")`）、`revise_definition`（人工填写单位或类型+选项，校验非空/≥2 项/不重复）、`merge_group`（~~逐从属校验三元组一致后 `decide`~~ → R02-01 修复后：整组预校验 + 单事务原子归并，见 §12） |
 | `ui/questions/render.py` | 新增 | Streamlit 中文卡片：并排原文对照、归并保留项 radio+审核人/依据、修订单位/选项表单、独立确认、暂缓；`show_tech` 时在 expander 展示技术标识 |
 | `exceptions_app.py` | 修改（+13/-27） | 待审区改为问题卡片（`pending_cards` + `selectbox("待审问题")` + `checkbox("显示技术标识（追溯用）")` + `render_card`）；移除旧“待审例外”下拉与 `manual-` 表单；保留指标行、`查看全部记录、修订或解除归并` 视图、拆分面板、标准登记、Excel、批次 QC、版本面板；`intake` 导入保持不变 |
 | `clinical-crf-to-cdisc/tests/test_room02_questions.py` | 新增 | 13 个用例（详见 §8 02-C 行） |
@@ -93,12 +95,24 @@
 - `tasks/02/evidence/synthetic/`（`make_synthetic.py`、7 个合成 DOCX、`README.md`）
 - `tasks/02/evidence/tools/`（`run_real_ui_evidence.py`、`cdp_driver.py`、`README.md`，证据驱动脚本存档）
 
+**R02-01 修复提交（本文件所在提交）**
+
+| 文件 | 性质 | 说明 |
+|---|---|---|
+| `ui/questions/actions.py` | 修改 | `merge_group` 重写：同一 `BEGIN IMMEDIATE` 事务内先对保留项与全部被归并项做整组预校验（存在性、是否已归并、从属来源、类型/选项/单位三元组），全部通过后再逐条写入；任何校验失败或写库异常由 `with db:` 整体回滚。对外签名 `(db, sid, retained_id, alias_ids, actor, reason)` 不变 |
+| `crf/workflow.py` | 修改（等价重构） | 从 `decide` 抽出只读校验 `_validate_distinct(r, p, target)` 与事务内判定 `_decide_in_tx(db, sid, r, p, target, actor, reason)`；`_record` 返回更新后的 `Point`。`decide` 仍自带事务、先校验 `p != point` 再复用 `_decide_in_tx`，对外行为、错误文案、历史写入顺序完全不变 |
+| `clinical-crf-to-cdisc/tests/test_room02_questions.py` | 修改（+3 用例） | 新增 R02-01 三条记录回归：`test_merge_group_three_records_atomic_success`、`test_merge_group_three_records_precheck_failure_changes_nothing`、`test_merge_group_three_records_db_failure_rolls_back_all_writes` |
+| `tasks/02/evidence/logs/r02-01-phase1-test.log` | 新增 | 修复后 `phase1.ps1 test` 原始输出：`65 passed in 28.00s` |
+| `tasks/02/evidence/logs/r02-01-red-before-fix.log` | 新增 | 同一批新用例运行在修复前代码（`93b964a`）上的输出：`2 failed, 1 passed`（两条失败用例复现“部分归并残留”），证明回归用例可捕获 R02-01 |
+| `tasks/02/HANDOFF.md` | 修改 | 增加 R02-01 缺陷说明、修复方案、红绿验证与复审指引（§12） |
+
 > 说明：`.gitignore` 含 `*.doc*`、`*.log`，故 `evidence/synthetic/*.docx` 与 `evidence/logs/*.log` 通过 `git add -f` 纳入；
 > 运行产物 `study-review.sqlite`、`.venv/`、`.deps/`、`.tmp/` 未提交。
 
 ## 6. 新增公共接口与输入输出示例（提请评审）
 
-`ui/questions` 为新增包（任务书建议修改范围“ui/questions、入口适配”），未改动 `crf` 既有公共接口。请复核以下契约：
+`ui/questions` 为新增包（任务书建议修改范围“ui/questions、入口适配”），未改动 `crf` 既有公共接口。
+R02-01 修复仅在 `crf.workflow` 新增**私有**复用函数 `_validate_distinct`、`_decide_in_tx`（`_record` 由返回 `None` 改为返回更新后的 `Point`，既有调用方均未使用其返回值），无新增公共 API。请复核以下契约：
 
 1. `cards.build_card(data, why, dp) -> dict`（纯函数，不读写数据库）——输入 `snapshot/screen` 快照与 `triage.reasons`，输出卡片字典，
    键：`dp_id, kind, kind_label, field, label, status, question, suggestion, reasons, reasons_label, actions, action_labels, sides, current, point, group, conflicts, merge_blocked, merge_block_reason, revise_kind`。
@@ -117,7 +131,9 @@
 3. `cards.build_side(data, dp, blocks=None, last=None) -> dict`、`conflict_reasons(sides) -> list[str]`、`original_text(row, blocks) -> str`（展示用原文）。
 4. `actions.confirm_independent(db, sid, point, actor, reason)`、`defer(...)`、`revise_definition(..., unit=None, response_type=None, response_options=None)`、`merge_group(db, sid, retained_id, alias_ids, actor, reason)`：
    - 输入示例：`revise_definition(db, sid, point, "DM-赵", "对照原件确认单位为 kg", unit="kg")`；
-   - 校验失败抛 `ValueError`（“请填写审核人和依据，二者均不得为空”“请填写修订后的单位，系统不会代为猜测”“至少填写两个选项，每行一项；系统不会猜测缺失选项”“类型、选项或单位不同，不能归并”等），且不写库。
+   - `merge_group` 示例：`actions.merge_group(db, sid, "DP_保留项", ["DP_别名1", "DP_别名2"], "DM-三例", "三份文件均为体重 kg，按同一概念归并")`；
+     输出：`snapshot(db, sid)`（保留项 `PENDING`、`REVISION` 按归并条数递增，别名 `LINK:<保留项>`、`REVISION=2`，每组别名写 1 条 `LINK` 历史 + 保留项写 1 条 `PENDING` 历史）；失败抛 `ValueError` **或数据库异常**（如注入的写库失败），此时整组无任何写入/全部回滚，数据点版本、审核历史与 `registry_event` 与调用前逐行一致（`test_merge_group_three_records_*` 断言）；
+   - 校验失败抛 `ValueError`（“请填写审核人和依据，二者均不得为空”“请填写修订后的单位，系统不会代为猜测”“至少填写两个选项，每行一项；系统不会猜测缺失选项”“请先解除已有归并”“该数据点已有从属来源，不能再次归并”“类型、选项或单位不同，请先核对”（与 `crf.workflow.decide` 共用同一校验与文案）等），且不写库。
 5. `render.render_card(db, sid, card, show_tech=False)`：仅界面渲染；`show_tech=True` 时在 expander 展开技术标识。
 
 ## 7. 验收清单对照（`tasks/02/README.md`）
@@ -149,6 +165,9 @@
 |02-C 自动化测试（三类卡片与状态变化测试）|`af56796` / 基线 `6cddcb8`；pytest 8.4.2、streamlit 1.69.0|在 `room2` 执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\phase1.ps1 test`（`PYTHONPATH` 由脚本设置；Windows 临时目录权限问题通过 `PYTEST_ADDOPTS="--basetemp=<room2>/.tmp/pytest"` 规避）。新增 `clinical-crf-to-cdisc/tests/test_room02_questions.py` 13 个用例：卡片契约与 JSON 可序列化、非标单位修订后仍可确认、UAT-01 仅两张体重卡与规则历史、合成缺单位、合成缺选项、暂缓双刷新不增历史、三类冲突阻止归并、界面合并路径、界面独立路径、界面暂缓双刷新、界面合成例与隐藏技术标识、界面冲突阻止归并、界面冻结/解锁/身高修订回归|预期：原 49 个回归用例不破坏、新增 13 个用例全过；失败项如实记录。**实测**：`62 passed in 26.13s`（无 failed、无 skipped、无 error）|`evidence/logs/phase1-test.log`；测试文件 `clinical-crf-to-cdisc/tests/test_room02_questions.py`|待审|
 |02-C 环境准备与依赖（requirements-phase1.txt）|`af56796` / 基线 `6cddcb8`|独立 `.venv`（Python 3.13.14），按 `requirements-phase1.txt` 离线安装 49 个 wheel（工作区 `_wheels/`，`resolved.json` 记录解析来源与 SHA）；`pip list` 记录关键依赖版本；真实浏览器 Chrome 159 CDP 1.3|预期：依赖可离线安装、应用可启动、测试与实测可复现。**实测**：streamlit 1.69.0 / pytest 8.4.2 / python-docx 1.2.0 / pydantic 2.12.5 等安装成功；8512 健康检查 200；真实界面 32 步全部通过（`ALL STEPS PASSED: 32 steps in 180.8s`）|`evidence/logs/env.txt`、`evidence/logs/real-ui-run.log`、`evidence/tools/README.md`|待审|
 |依赖核对：Room 01 前置签收|—|检查 Room 01 `room/01-baseline` 是否提供 HANDOFF/REVIEW 与已验收提交|预期：依赖有签收证明再宣称“依赖已验收”。**实测**：任务书明确“此次包未提供签收证明”，仓库 `room/01-baseline`（`088d1e2`）仅 README/tasks 变更，**缺件：Room 01 的 HANDOFF.md / REVIEW.md 签收结论** → 本行结论标“**待验证**”，未宣称依赖已通过|本文件 §3；任务书 `ROOM02_DISPATCH.md` 第 7 行|待审|
+|**R02-01 修复**：三条记录归并成功（单事务原子提交）|修复提交（本文件所在提交）/ 基线 `6cddcb8`|单测 `test_merge_group_three_records_atomic_success`：`screened("MERGE3-OK", three_weight_files())` 导入三份独立访视的 `体重：___ kg` → 初始 3 点均待审、历史 0 → 取 `pending_cards` 首卡 `group`（恰 3 个 DP）→ `actions.merge_group(db, sid, retained, [alias1, alias2], "DM-三例", "三份文件均为体重 kg，按同一概念归并")`。复现：`powershell -NoProfile -ExecutionPolicy Bypass -File .\phase1.ps1 test`（或加 `-k merge_group_three`）|预期：一次调用完成两条归并；保留项 `PENDING/REVISION=3`；两别名 `LINK:保留项/REVISION=2`；`points=1`；3 条体重采集行 `DP_ID` 均为保留项、`SOURCE_DP_ID` 三个互异；`source_ids` 三项全指向保留项；历史 4 条依次为 `(alias1,2,LINK) → (保留项,2,PENDING) → (alias2,2,LINK) → (保留项,3,PENDING)`，审核人均 `DM-三例`；调用结束 `db.in_transaction=False`。**实测：通过**（修复后全量 65 passed）|`clinical-crf-to-cdisc/tests/test_room02_questions.py`；`evidence/logs/r02-01-phase1-test.log`；本文件 §12|待审|
+|**R02-01 修复**：三条记录归并失败（预校验失败整组不写库）|修复提交（本文件所在提交）/ 基线 `6cddcb8`|单测 `test_merge_group_three_records_precheck_failure_changes_nothing`：三份文件 A `kg`、B `kg`、C `cm` → 保留 A，别名 `[B（合法）, C（单位冲突）]`（修复前会先提交 B 再在 C 失败）。复现同上|预期：抛 `ValueError`（“类型、选项或单位不同，请先核对”）；整组不写库。**实测：通过**——异常匹配；调用前后 `snapshot(db, sid)` 完全相等；`raw_state`（`data_point` 的 `id/revision/payload`、`review_history` 全行、`registry_event` 全行）逐行相等；`pending=3`、三点均 `PENDING/REVISION=1`、`history=0`；`db.in_transaction=False`。修复前同一用例**失败**（B 残留 `REVISION=2` 与 2 条历史），红绿证据见 `r02-01-red-before-fix.log`|同上；`evidence/logs/r02-01-red-before-fix.log`；§12|待审|
+|**R02-01 修复**：三条记录写库中途失败（已写内容整体回滚）|修复提交（本文件所在提交）/ 基线 `6cddcb8`|单测 `test_merge_group_three_records_db_failure_rolls_back_all_writes`：三条 `kg`；对第二条别名 `alias2` 注入 SQLite 触发器 `BEFORE UPDATE … RAISE(ABORT,'注入失败…')`（`NEW.id=alias2 AND NEW.revision=2`）→ 调用 `merge_group(db, sid, retained, [alias1, alias2], …)` → 移除触发器后重试同一调用。复现同上|预期：第一条别名与保留项的更新已执行后，第二条写库抛 `sqlite3.IntegrityError`，整组回滚，不留半归并。**实测：通过**——异常匹配“注入失败”；调用前后 `snapshot` 与 `raw_state` 完全相等（无 `data_point` 更新、无新增 `review_history`）；`db.in_transaction=False`；`DROP TRIGGER` 后同一调用完整成功（`pending=1`、保留项 `REVISION=3`、两别名 `LINK:保留项`、历史 4 条）。修复前同一用例**失败**（`alias1`/保留项更新与 2 条历史残留）|同上；`evidence/logs/r02-01-red-before-fix.log`；§12|待审|
 
 ## 9. 状态表（实测摘要；完整 32 步见 `evidence/state/STATE_TABLE.md`）
 
@@ -175,10 +194,61 @@
 7. **合成例与样例范围**：仅 `UAT-01` 公开样例与 7 个合成 DOCX；合成例中“规则未收录单位（斤）”仅由 AppTest/纯函数用例覆盖，真实界面截图未覆盖（待验证）。
 8. **未修改但需知悉的既有行为**：`study_review.py` 的“解除归并”与“修订字段”入口保留，本次未改其代码；归并后如需解除归并仍在该入口操作（本次未截图）。
 9. **运行产物与忽略规则**：`study-review.sqlite`（运行时库）、`.venv/`、`.deps/`、`.tmp/` 未入库；`*.docx`、`*.log` 因 `.gitignore` 默认忽略，本提交用 `git add -f` 仅纳入 `evidence/synthetic/*.docx` 与 `evidence/logs/*.log`。
-10. **未决事项**：无已知功能缺陷；`REVIEW.md` 留给独立复核人，本文件“审核结论及缺陷号”列全部为“待审”，请复核人签收或退回缺陷号。
+10. **缺陷状态**：独立审核发现的 **R02-01（`merge_group` 多记录归并原子性）已修复并补充三条记录成功/失败回归测试，等待复审**（详见 §12）；其余无已知功能缺陷。`REVIEW.md` 留给独立复核人，本文件“审核结论及缺陷号”列全部为“待审”，请复核人签收或退回缺陷号。
+11. **R02-01 修复的影响面与兼容性**：仅 `ui/questions/actions.py`（`merge_group` 内部实现）与 `crf/workflow.py`（等价内部重构，`decide` 行为/文案/历史写入顺序不变）；未新增表、未改 UI 控件与状态机、未改冻结保护、未改数据库结构。单人归并（1 条别名）的历史条数、版本递增与“归并后待审”展示与修复前一致（既有 `test_ui_uat01_merge_path`、`test_review` 等 62 个用例全部保持通过）。
 
 ## 11. 给独立复核人的复核建议
 
 1. 按 §8 表格逐行对照 `evidence/screenshots/`（每步截图对应当前滚动位置）与 `evidence/state/*.json`（含 `ui_metrics`、`queue_counts`、`pending`、`points`、`rows`、`history`（含 `current` 状态）、`source_ids`、`candidates`、`freeze.events`/`snapshots`）。
-2. 复跑：`powershell -NoProfile -ExecutionPolicy Bypass -File .\phase1.ps1 test`（预期 `62 passed`）；再按 `evidence/tools/README.md` 启动 8512 + Chrome 9223，运行 `run_real_ui_evidence.py`（预期 `ALL STEPS PASSED: 32 steps`）。
-3. 代码审阅重点：`ui/questions/cards.py`（`side_status`/`_merge_event`/`conflict_reasons`/`revise_kind_for`）、`ui/questions/actions.py`（校验与错误文案、不猜填）、`exceptions_app.py`（仅替换待审区，其余面板未动）、`render.py`（表单 key 含 sid/dp_id/revision，避免状态串用）。
+2. 复跑：`powershell -NoProfile -ExecutionPolicy Bypass -File .\phase1.ps1 test`（当前预期 **`65 passed`**：原 49 + Room 02 原 13 + R02-01 新增 3）；再按 `evidence/tools/README.md` 启动 8512 + Chrome 9223，运行 `run_real_ui_evidence.py`（预期 `ALL STEPS PASSED: 32 steps`；真实界面流程与截图基于 `af56796` 时点，R02-01 修复未改 UI 与单条归并行为，界面证据沿用）。
+3. 代码审阅重点：`ui/questions/cards.py`（`side_status`/`_merge_event`/`conflict_reasons`/`revise_kind_for`）、`ui/questions/actions.py`（校验与错误文案、不猜填；**`merge_group` 的整组预校验与单事务 / 回滚边界，见 §12**）、`exceptions_app.py`（仅替换待审区，其余面板未动）、`render.py`（表单 key 含 sid/dp_id/revision，避免状态串用）。
+4. R02-01 复审：对照 §12 的时序与红绿日志；可在本地以 `git worktree add .tmp/old 93b964a`、把当前 `tests/test_room02_questions.py` 复制过去并运行 `-k merge_group_three` 复现“修复前 2 failed, 1 passed”（见 `logs/r02-01-red-before-fix.log`），再在主分支运行得到“3 passed”（见 `logs/r02-01-phase1-test.log`）。
+
+---
+
+## 12. R02-01 缺陷修复说明（复审用）
+
+### 12.1 缺陷与影响
+- **缺陷号**：R02-01（Room 02 独立审核发现）。
+- **位置**：`ui/questions/actions.py::merge_group`。
+- **现象**：一次归并多条从属记录时逐条调用 `crf.workflow.decide`，每次 `decide` 各自 `with db: BEGIN IMMEDIATE … ` 独立提交，且校验在每条写入前才逐条进行；若第 2 条从属记录因单位/类型/选项不一致、已有从属来源、数据已变化或写库异常失败，第 1 条从属与保留项的版本递增及审核历史**已经提交**，留下“部分归并”的不一致状态（例如保留项 `REVISION=2`、别名1 已 `LINK`、别名2 仍 `PENDING`、历史多出 2 条）。
+- **触发面**：仅多记录归并（`len(alias_ids) > 1`）且中途失败时；单条归并、独立确认、暂缓、修订路径不受影响。
+
+### 12.2 修复方案
+1. **整组预校验（写入前一次性完成）**：在同一事务中 `load(db, sid)` 后，先校验保留项存在；再对**全部**别名依次校验：存在、双方均未处于 `LINK:`、被归并方没有任何 `LINK:<别名>` 的从属来源、`(RESPONSE_TYPE, RESPONSE_OPTIONS, UNIT)` 三元组与保留项一致。任一不满足立即抛 `ValueError`，此时尚未执行任何 `UPDATE`/`INSERT`。
+2. **单事务写入**：预校验全部通过后，在同一个 `BEGIN IMMEDIATE` 事务内逐条复用 `crf.workflow._decide_in_tx` 写入（先写别名 `LINK:<保留项>` 与其历史，再写保留项 `PENDING` 与其历史），不再调用自带事务的 `decide`。
+3. **失败完整回滚**：整个写入包裹在 `with db:` 中，任何异常（包括预校验 `ValueError` 或写库中途的 `sqlite3.IntegrityError`/触发器 ABORT/约束错误）退出上下文时由 SQLite 事务整体回滚；`merge_group` 只在整个 `with db:` 成功结束后才调用 `snapshot(db, sid)` 返回。
+4. **规则单一来源**：把 `decide` 内的校验与判定抽为 `crf.workflow._validate_distinct` / `_decide_in_tx`（私有），`decide` 与 `merge_group` 共用同一套规则与错误文案，避免两处校验漂移；`decide` 对外签名、事务边界、校验顺序（先查 `p != point` 再判定）与写入顺序不变。`_record` 改为返回更新后的 `Point`（既有调用方均忽略返回值）。
+5. **错误文案变化（仅归并失败场景）**：三元组不一致与“已有从属来源/已归并”报错沿用 `decide` 的统一文案（“类型、选项或单位不同，请先核对”“该数据点已有从属来源，不能再次归并”“请先解除已有归并”）；卡片在冲突时本就不提供归并按钮，界面文案来自 `merge_block_reason`，不受影响。
+
+### 12.3 事务时序（多记录归并）
+```
+BEGIN IMMEDIATE
+  r = load(db, sid)
+  校验 retained_id 存在
+  for alias in aliases:            # 全组预校验，只读
+      _validate_distinct(r, points[alias], points[retained_id])
+  for alias in aliases:            # 逐条写入（同一事务）
+      _decide_in_tx(... alias → LINK:retained, retained → PENDING, 各写 1 条历史)
+      r.points 同步更新
+COMMIT（with db 正常退出）/ 任何异常 → ROLLBACK（恢复全部 UPDATE 与 INSERT）
+snapshot(db, sid)                  # 仅提交成功后读取返回
+```
+
+### 12.4 回归测试与红绿证据
+新增 3 个用例（`clinical-crf-to-cdisc/tests/test_room02_questions.py` 的 R02-01 分组）：
+
+| 用例 | 场景 | 修复前（`93b964a`） | 修复后（本提交） |
+|---|---|---|---|
+| `test_merge_group_three_records_atomic_success` | 三条同单位 `体重：___ kg` 一次归并 | 通过（原有路径无失败） | **通过**：保留项 `PENDING/REV=3`、两别名 `LINK/REV=2`、历史 4 条、`points=1`、`rows=3` 且 `SOURCE_DP_ID` 三项互异 |
+| `test_merge_group_three_records_precheck_failure_changes_nothing` | 三条中第三条 `cm` 冲突（第二条合法） | **失败**：第二条已被提交（`REVISION=2`、历史 +2） | **通过**：`ValueError`；`snapshot` 与数据库原始行（`data_point`/`review_history`/`registry_event`）前后逐行相等；`history=0`、三点 `PENDING/REV=1` |
+| `test_merge_group_three_records_db_failure_rolls_back_all_writes` | 三条合法，第二条别名 UPDATE 被注入触发器 ABORT（第一条与保留项已实际写入后失败） | **失败**：第一条别名与保留项的更新及 2 条历史残留 | **通过**：`sqlite3.IntegrityError`；原始行前后完全相等；`db.in_transaction=False`；移除触发器后同调用完整成功 |
+
+- 修复前红：`evidence/logs/r02-01-red-before-fix.log` → `2 failed, 1 passed, 13 deselected in 1.49s`（在 `git worktree` 检出的 `93b964a` 上运行新测试文件）。
+- 修复后绿：`evidence/logs/r02-01-phase1-test.log` → `65 passed in 28.00s`（`phase1.ps1 test`，含原 49 + Room 02 原 13 + 新增 3）。
+- 复现命令（`room2` 下，独立 `.venv` 已按 `requirements-phase1.txt` 安装）：
+  `powershell -NoProfile -ExecutionPolicy Bypass -File .\phase1.ps1 test`；如遇 Windows 临时目录权限，按 §8 02-C 行设置 `PYTEST_ADDOPTS="--basetemp=<room2>/.tmp/pytest"`。定向运行：`... -m pytest clinical-crf-to-cdisc/tests/test_room02_questions.py -k merge_group_three`。
+- 回归面：`decide`/`unlink`/`split`/`auto_review` 既有测试、UI 合并/独立/暂缓/修订/冻结路径全部通过（62 个原用例零改动、全绿）；`test_ui_uat01_merge_path` 验证单条归并后仍然是保留项 `REVISION=2`、历史 4 条、“归并后待审”展示。
+
+### 12.5 复审结论栏
+R02-01 修复相关条目在 §8 中均标“待审”；请复审人核对代码、红绿日志与三条记录用例后，更新 `REVIEW.md` 与审核结论。

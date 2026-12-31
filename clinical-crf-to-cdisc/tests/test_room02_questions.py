@@ -3,6 +3,7 @@ from contextlib import closing
 from io import BytesIO
 from pathlib import Path
 import json
+import sqlite3
 
 import pytest
 from docx import Document
@@ -323,6 +324,117 @@ def test_conflict_blocks_merge_for_unit_type_and_options():
             p["REVIEW_STATUS"] == "PENDING" for p in state["points"].values())
         assert len(state["history"]) == 0
         db.close()
+
+
+# ---------------------------------------------------------------------------
+# R02-01 回归：merge_group 多记录归并的原子性（三条记录成功 / 失败回滚）
+# ---------------------------------------------------------------------------
+
+def three_weight_files(third_unit="kg"):
+    """三份内容不同的体重采集文件（各自独立访视标题，避免内容去重）。"""
+    files = []
+    for index, (name, unit) in enumerate((("A-Matrix.docx", "kg"),
+                                          ("B-Visit.docx", "kg"),
+                                          ("C-随访.docx", third_unit))):
+        d = Document()
+        d.add_heading(f"访视{index + 1}", 1)
+        d.add_paragraph(f"体重：___ {unit}")
+        buf = BytesIO()
+        d.save(buf)
+        files.append((name, buf.getvalue()))
+    return files
+
+
+def raw_state(db, sid):
+    """数据库级原始快照：数据点、审核历史与版本事件，用于逐行核对回滚。"""
+    return {
+        "points": db.execute(
+            "SELECT id, revision, payload FROM data_point WHERE study=? ORDER BY id",
+            (sid,)).fetchall(),
+        "history": db.execute(
+            "SELECT * FROM review_history WHERE study=? ORDER BY rowid", (sid,)).fetchall(),
+        "events": db.execute(
+            "SELECT * FROM registry_event WHERE study=? ORDER BY seq", (sid,)).fetchall(),
+    }
+
+
+def test_merge_group_three_records_atomic_success():
+    """三条记录一次归并：同事务提交，保留项与两条从属版本、历史逐条可追溯。"""
+    db, sid, data, why, _ = screened("MERGE3-OK", three_weight_files())
+    assert data["pending"] == 3 and len(data["points"]) == 3 and data["history"] == []
+    card = pending_cards(data, why)[0]
+    assert card["kind"] == "same_name" and len(card["group"]) == 3
+    retained, alias1, alias2 = card["group"]
+    after = actions.merge_group(db, sid, retained, [alias1, alias2], "DM-三例",
+                                "三份文件均为体重 kg，按同一概念归并")
+    assert not db.in_transaction
+    assert after["pending"] == 1 and len(after["points"]) == 1
+    merged = after["points"][retained]
+    assert (merged["FIELD"], merged["REVIEW_STATUS"], merged["REVISION"]) == ("体重", "PENDING", 3)
+    for alias in (alias1, alias2):
+        assert after["provisional"][alias]["REVIEW_STATUS"] == "LINK:" + retained
+        assert after["provisional"][alias]["REVISION"] == 2
+    assert after["source_ids"] == {retained: retained, alias1: retained, alias2: retained}
+    rows = [r for r in after["rows"] if r["FIELD"] == "体重"]
+    assert len(rows) == 3 and {r["DP_ID"] for r in rows} == {retained}
+    assert {r["SOURCE_DP_ID"] for r in rows} == {retained, alias1, alias2}
+    history = [(h["dp"], h["revision"], json.loads(h["current"])["REVIEW_STATUS"])
+               for h in after["history"]]
+    assert history == [
+        (alias1, 2, "LINK:" + retained),
+        (retained, 2, "PENDING"),
+        (alias2, 2, "LINK:" + retained),
+        (retained, 3, "PENDING"),
+    ]
+    assert all(h["actor"] == "DM-三例" for h in after["history"])
+    db.close()
+
+
+def test_merge_group_three_records_precheck_failure_changes_nothing():
+    """三条中第三条单位冲突：整组在写入前失败，数据状态、版本与审核历史均不变。"""
+    db, sid, data, why, _ = screened("MERGE3-UNIT", three_weight_files("cm"))
+    assert data["pending"] == 3 and len(data["points"]) == 3 and data["history"] == []
+    kg = [k for k, p in data["points"].items() if p["UNIT"] == "kg"]
+    cm = [k for k, p in data["points"].items() if p["UNIT"] == "cm"]
+    assert len(kg) == 2 and len(cm) == 1
+    retained, alias_ok, alias_bad = kg[0], kg[1], cm[0]
+    before_snapshot = snapshot(db, sid)
+    before_raw = raw_state(db, sid)
+    with pytest.raises(ValueError, match="类型、选项或单位不同"):
+        actions.merge_group(db, sid, retained, [alias_ok, alias_bad], "DM-三例", "尝试三条归并")
+    assert not db.in_transaction
+    assert raw_state(db, sid) == before_raw
+    assert snapshot(db, sid) == before_snapshot
+    assert all(p["REVIEW_STATUS"] == "PENDING" and p["REVISION"] == 1
+               for p in before_snapshot["points"].values())
+    assert before_snapshot["pending"] == 3 and before_snapshot["history"] == []
+    db.close()
+
+
+def test_merge_group_three_records_db_failure_rolls_back_all_writes():
+    """写入第二条从属时数据库报错：第一条从属与保留项已写内容一并回滚。"""
+    db, sid, data, why, _ = screened("MERGE3-ROLLBACK", three_weight_files())
+    retained, alias1, alias2 = pending_cards(data, why)[0]["group"]
+    before_snapshot = snapshot(db, sid)
+    before_raw = raw_state(db, sid)
+    # 注入库级故障：第二条从属的写库中断，前一条从属与保留项的更新已实际执行
+    db.execute(
+        f"CREATE TRIGGER fail_second_alias BEFORE UPDATE ON data_point "
+        f"WHEN NEW.id = '{alias2}' AND NEW.revision = 2 "
+        f"BEGIN SELECT RAISE(ABORT,'注入失败：第二条归并写库中断'); END")
+    with pytest.raises(sqlite3.IntegrityError, match="注入失败"):
+        actions.merge_group(db, sid, retained, [alias1, alias2], "DM-三例", "注入写库失败验证回滚")
+    assert not db.in_transaction
+    assert raw_state(db, sid) == before_raw
+    assert snapshot(db, sid) == before_snapshot
+    # 回滚后连接仍可用；移除故障注入后同一归并完整成功
+    db.execute("DROP TRIGGER fail_second_alias")
+    after = actions.merge_group(db, sid, retained, [alias1, alias2], "DM-三例", "注入写库失败验证回滚")
+    assert after["pending"] == 1 and after["points"][retained]["REVISION"] == 3
+    assert len(after["history"]) == 4
+    assert all(after["provisional"][a]["REVIEW_STATUS"] == "LINK:" + retained
+               for a in (alias1, alias2))
+    db.close()
 
 
 # ---------------------------------------------------------------------------
