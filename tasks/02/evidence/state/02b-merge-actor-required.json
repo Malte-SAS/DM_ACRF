@@ -1,0 +1,570 @@
+{
+  "study": "UAT-R02-MERGE",
+  "sid": 1,
+  "ui_metrics": {
+    "需人工": "2",
+    "规则通过": "2",
+    "人工已审": "0"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 2,
+    "规则通过": 2,
+    "人工已审": 0
+  },
+  "pending": 2,
+  "summary": [
+    {
+      "字段": "体重",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_1972483a5c6fe084ffe5dd19"
+    },
+    {
+      "字段": "测量日期",
+      "状态": "规则通过",
+      "依据": "采集规则 v1 自动通过，类型 DATE，来源及结构检查通过，无待判冲突",
+      "DP_ID": "DP_26555282d3e23bde5d95c573"
+    },
+    {
+      "字段": "身高",
+      "状态": "规则通过",
+      "依据": "采集规则 v1 自动通过，类型 NUMBER，来源及结构检查通过，无待判冲突",
+      "DP_ID": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "字段": "体重",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_e4303e42c7f4c6279abba0ad"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_1972483a5c6fe084ffe5dd19",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "体重",
+      "label": "同名判断｜体重｜B-Visit.docx（1 次采集）",
+      "status": "待审",
+      "question": "「体重」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧类型、单位、选项一致。判为同一概念：请明确保留哪一条并填写依据后归并（归并后保留项回到待审，需再次确认）；判为不同概念：逐条确认独立；暂不能判断：暂缓（仍待审）。",
+      "actions": [
+        "merge",
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "归并（明确保留项与依据）",
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [],
+      "merge_blocked": false,
+      "merge_block_reason": "",
+      "sides": [
+        {
+          "dp_id": "DP_1972483a5c6fe084ffe5dd19",
+          "file_label": "B-Visit.docx",
+          "unit_label": "kg",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ kg"
+          ]
+        },
+        {
+          "dp_id": "DP_e4303e42c7f4c6279abba0ad",
+          "file_label": "A-Matrix.docx",
+          "unit_label": "kg",
+          "visit_label": "筛选期、基线期、治疗结束",
+          "occurrence_count": 3,
+          "status": "待审",
+          "originals": [
+            "筛选期 · 体重（kg）：___",
+            "基线期 · 体重（kg）：（空白）",
+            "治疗结束 · 体重（kg）：___"
+          ]
+        }
+      ]
+    },
+    {
+      "dp_id": "DP_e4303e42c7f4c6279abba0ad",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "体重",
+      "label": "同名判断｜体重｜A-Matrix.docx（3 次采集）",
+      "status": "待审",
+      "question": "「体重」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧类型、单位、选项一致。判为同一概念：请明确保留哪一条并填写依据后归并（归并后保留项回到待审，需再次确认）；判为不同概念：逐条确认独立；暂不能判断：暂缓（仍待审）。",
+      "actions": [
+        "merge",
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "归并（明确保留项与依据）",
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [],
+      "merge_blocked": false,
+      "merge_block_reason": "",
+      "sides": [
+        {
+          "dp_id": "DP_1972483a5c6fe084ffe5dd19",
+          "file_label": "B-Visit.docx",
+          "unit_label": "kg",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ kg"
+          ]
+        },
+        {
+          "dp_id": "DP_e4303e42c7f4c6279abba0ad",
+          "file_label": "A-Matrix.docx",
+          "unit_label": "kg",
+          "visit_label": "筛选期、基线期、治疗结束",
+          "occurrence_count": 3,
+          "status": "待审",
+          "originals": [
+            "筛选期 · 体重（kg）：___",
+            "基线期 · 体重（kg）：（空白）",
+            "治疗结束 · 体重（kg）：___"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 2,
+  "history": [
+    {
+      "dp": "DP_26555282d3e23bde5d95c573",
+      "revision": 2,
+      "actor": "SYSTEM:CRF_RULES_V1",
+      "reason": "采集规则 v1 自动通过，类型 DATE，来源及结构检查通过，无待判冲突",
+      "created": "2026-12-31 03:53:17",
+      "current": {
+        "FIELD": "测量日期",
+        "UNIT": "",
+        "RESPONSE_TYPE": "DATE",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_49cb2cf859421251d4bee8e2",
+      "revision": 2,
+      "actor": "SYSTEM:CRF_RULES_V1",
+      "reason": "采集规则 v1 自动通过，类型 NUMBER，来源及结构检查通过，无待判冲突",
+      "created": "2026-12-31 03:53:17",
+      "current": {
+        "FIELD": "身高",
+        "UNIT": "cm",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    }
+  ],
+  "points": [
+    {
+      "DP_ID": "DP_1972483a5c6fe084ffe5dd19",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    },
+    {
+      "DP_ID": "DP_26555282d3e23bde5d95c573",
+      "FIELD": "测量日期",
+      "UNIT": "",
+      "RESPONSE_TYPE": "DATE",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2
+    },
+    {
+      "DP_ID": "DP_49cb2cf859421251d4bee8e2",
+      "FIELD": "身高",
+      "UNIT": "cm",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2
+    },
+    {
+      "DP_ID": "DP_e4303e42c7f4c6279abba0ad",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_e4303e42c7f4c6279abba0ad",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_2",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_2_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "筛选期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "___",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 2,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "SOURCE_DP_ID": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "DP_ID": "DP_e4303e42c7f4c6279abba0ad",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_3",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_3_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "基线期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 3,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "SOURCE_DP_ID": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "DP_ID": "DP_e4303e42c7f4c6279abba0ad",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_4",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_4_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "治疗结束",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "___",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 4,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[4]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "SOURCE_DP_ID": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "DP_ID": "DP_49cb2cf859421251d4bee8e2",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_2",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_2_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "筛选期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "FIELD": "身高",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 2,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "SOURCE_DP_ID": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "DP_ID": "DP_49cb2cf859421251d4bee8e2",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_3",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_3_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "基线期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "FIELD": "身高",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 3,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "SOURCE_DP_ID": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "DP_ID": "DP_49cb2cf859421251d4bee8e2",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_4",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_4_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "治疗结束",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "FIELD": "身高",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 4,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[4]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "SOURCE_DP_ID": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "DP_ID": "DP_1972483a5c6fe084ffe5dd19",
+      "FORM_ID": "D8451785bb17ba80e57a5#F1",
+      "SECTION_ID": "D8451785bb17ba80e57a5#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "B-Visit.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "体重：___ kg",
+      "LOCATION": "D8451785bb17ba80e57a5#/w:document/w:body/w:p[1]",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D8451785bb17ba80e57a5",
+      "SOURCE_SHA256": "98155b452a0f53a964d369f117238289eb0c936caaf010856ea45480e4196ee5",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[1]",
+      "SOURCE_DP_ID": "DP_1972483a5c6fe084ffe5dd19"
+    },
+    {
+      "DP_ID": "DP_26555282d3e23bde5d95c573",
+      "FORM_ID": "D8451785bb17ba80e57a5#F1",
+      "SECTION_ID": "D8451785bb17ba80e57a5#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "B-Visit.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "测量日期",
+      "SOURCE_PROMPT": "测量日期：YYYY-MM-DD",
+      "LOCATION": "D8451785bb17ba80e57a5#/w:document/w:body/w:p[2]",
+      "FIELD": "测量日期",
+      "RESPONSE_TYPE": "DATE",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D8451785bb17ba80e57a5",
+      "SOURCE_SHA256": "98155b452a0f53a964d369f117238289eb0c936caaf010856ea45480e4196ee5",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[2]",
+      "SOURCE_DP_ID": "DP_26555282d3e23bde5d95c573"
+    }
+  ],
+  "source_ids": {
+    "DP_1972483a5c6fe084ffe5dd19": "DP_1972483a5c6fe084ffe5dd19",
+    "DP_26555282d3e23bde5d95c573": "DP_26555282d3e23bde5d95c573",
+    "DP_49cb2cf859421251d4bee8e2": "DP_49cb2cf859421251d4bee8e2",
+    "DP_e4303e42c7f4c6279abba0ad": "DP_e4303e42c7f4c6279abba0ad"
+  },
+  "candidates": {
+    "体重": [
+      "DP_1972483a5c6fe084ffe5dd19",
+      "DP_e4303e42c7f4c6279abba0ad"
+    ]
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-fccb041c2705c654b74a58c571f16375d92028721fe19ad840faa22b12508cc2"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "dp": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "dp": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "dp": "DP_e4303e42c7f4c6279abba0ad"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "dp": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "dp": "DP_49cb2cf859421251d4bee8e2"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "dp": "DP_49cb2cf859421251d4bee8e2"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [],
+    "events": [],
+    "snapshots": {}
+  },
+  "note": "阻止：未填归并审核人与依据，未产生任何变更"
+}
