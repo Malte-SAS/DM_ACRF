@@ -1,0 +1,7 @@
+7b60e10c7f411e078eafe9ba26e020560b08e0b3
+bc7c071d310a192229d78c2f504d7965fd02036e
+c5bc7c5ef683a99cb3071b3e21fcdd9418e4b9ae
+ff91226c9f44fd0c026c768a190466698740f4ea
+delta ['clinical-crf-to-cdisc/tests/test_batch1.py', 'pytest.ini', 'tasks/integration/HANDOFF.md', 'tasks/integration/results.txt']
+PASS 1 version 1 history 5 sources 17
+PASS -1 version 1 history 5 sources 17
