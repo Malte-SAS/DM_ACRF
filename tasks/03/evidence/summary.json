@@ -4,13 +4,13 @@
     "dangling_link_source": {
       "code": "DANGLING_REFERENCE",
       "details": [
-        "link.LK_b2766374044bfa8b8e74.source_id -> SRC_dangling_reference_for_test"
+        "link.LK_29068d73d8d0d639776c.source_id -> SRC_dangling_reference_for_test"
       ]
     },
     "dangling_rule_ref": {
       "code": "DANGLING_REFERENCE",
       "details": [
-        "link.LK_b2766374044bfa8b8e74.rule_ref -> RULE:UNREGISTERED_V9"
+        "link.LK_29068d73d8d0d639776c.rule_ref -> RULE:UNREGISTERED_V9"
       ]
     },
     "dangling_source_ids": {
@@ -19,10 +19,35 @@
         "source_ids[DP_ghost] -> DP_does_not_exist"
       ]
     },
+    "duplicate_link_id_new_business": {
+      "code": "DUPLICATE_LINK",
+      "details": [
+        "link.LK_29068d73d8d0d639776c: link_id 重复"
+      ]
+    },
+    "duplicate_primary_link": {
+      "code": "DUPLICATE_LINK",
+      "details": [
+        "link.LK_29068d73d8d0d639776c: link_id 重复",
+        "link.LK_29068d73d8d0d639776c: 业务关联 (DP_209eae9e4cdc12b561e39009, SC_bae36d75170199d6833e, SRC_e923c7251e03f3648211, PRIMARY) 重复"
+      ]
+    },
     "empty_mapping_not_submitted": {
       "code": "EMPTY_MAPPING_NOT_SUBMITTED",
       "details": [
-        "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+        "point.DP_209eae9e4cdc12b561e39009: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+      ]
+    },
+    "frozen_digest_mismatch": {
+      "code": "FROZEN_EVENT_MISMATCH",
+      "details": [
+        "frozen_ref.version=1 / sha256=0000000000000000000000000000000000000000000000000000000000000000 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不匹配）"
+      ]
+    },
+    "frozen_version_mismatch": {
+      "code": "FROZEN_EVENT_MISMATCH",
+      "details": [
+        "frozen_ref.version=999999 / sha256=77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不存在）"
       ]
     },
     "source_set_mismatch": {
@@ -35,13 +60,13 @@
     "submitted_without_decision": {
       "code": "EMPTY_MAPPING_NOT_SUBMITTED",
       "details": [
-        "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+        "point.DP_209eae9e4cdc12b561e39009: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
       ]
     }
   },
   "scenarios": [
     {
-      "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+      "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
       "diff_migrate": {
         "added": [],
         "after_count": 5,
@@ -73,8 +98,8 @@
           "UNASSESSED"
         ],
         "primary_source_locations": [
-          "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]",
-          "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]"
+          "D993d01829b9b7c224c31#/w:document/w:body/w:p[2]",
+          "D993d01829b9b7c224c31#/w:document/w:body/w:p[4]"
         ],
         "visits": [
           "访视1",
@@ -84,7 +109,7 @@
       "scenario": "scenario-01-two-visits",
       "study": "R03-SYN-01",
       "validation": {
-        "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+        "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 2,
@@ -96,12 +121,15 @@
           "sources": 5
         },
         "empty_mapping_points": [
-          "DP_44483df97b13c4853f6b9e98"
+          "DP_dac446b8dd52a6c25e0d87ff"
         ],
+        "frozen_event_count": 0,
+        "frozen_event_verification": "NOT_APPLICABLE",
         "frozen_version": null,
         "primary_source_identities": 2,
         "rules": [
           "RULE:BLOCK_LINK_V1",
+          "RULE:FROZEN_EVENT_V1",
           "RULE:SCENE_CONTEXT_V1",
           "RULE:SOURCE_IDENTITY_V1",
           "RULE:SUBMISSION_DECISION_V1",
@@ -114,7 +142,7 @@
       }
     },
     {
-      "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+      "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
       "diff_migrate": {
         "added": [],
         "after_count": 11,
@@ -146,19 +174,19 @@
           "否"
         ],
         "scene_roles": {
-          "SC_6b77bc6f3098d5cfe2f7": [
+          "SC_259036616eb389e3e272": [
+            "LINKED",
+            "LINKED",
+            "PRIMARY"
+          ],
+          "SC_84e9f6f11e783ab42f37": [
             "HEADER",
             "LABEL",
             "PRIMARY"
           ],
-          "SC_84d4d06ef36ada1a3e5d": [
+          "SC_fc829b0cdd2ce4c4e829": [
             "HEADER",
             "LABEL",
-            "PRIMARY"
-          ],
-          "SC_c0b246678511a97edbde": [
-            "LINKED",
-            "LINKED",
             "PRIMARY"
           ]
         },
@@ -172,7 +200,7 @@
       "scenario": "scenario-02-scene-multi-source",
       "study": "R03-SYN-02",
       "validation": {
-        "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+        "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 9,
@@ -184,13 +212,16 @@
           "sources": 11
         },
         "empty_mapping_points": [
-          "DP_2dc7736d1078b8ff88685d0c",
-          "DP_836ec40ae2dde44bf7b985e1"
+          "DP_b9b02cce5b2ef0b35e367ddc",
+          "DP_c3f016d86d84ec03bb394381"
         ],
+        "frozen_event_count": 0,
+        "frozen_event_verification": "NOT_APPLICABLE",
         "frozen_version": null,
         "primary_source_identities": 3,
         "rules": [
           "RULE:BLOCK_LINK_V1",
+          "RULE:FROZEN_EVENT_V1",
           "RULE:SCENE_CONTEXT_V1",
           "RULE:SOURCE_IDENTITY_V1",
           "RULE:SUBMISSION_DECISION_V1",
@@ -203,7 +234,7 @@
       }
     },
     {
-      "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+      "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
       "diff_migrate": {
         "added": [],
         "after_count": 10,
@@ -230,31 +261,31 @@
       },
       "frozen_version": 1,
       "observations": {
-        "canonical_weight_dp": "DP_40d88775aa64145ff498396a",
+        "canonical_weight_dp": "DP_2b60f5af2523826a47f2e6df",
         "empty_mapping_status": [
           "UNASSESSED",
           "UNASSESSED",
           "UNASSESSED"
         ],
-        "frozen_sha256": "af03f2cb947f06fee322220b4fe8b5711ab7ea18d3b6244f768ab77fbb83be50",
+        "frozen_sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
         "frozen_version": 1,
         "old_snapshot_still_identical_after_unlock_edit": true,
         "source_ids": {
-          "DP_16492b6e08481bdf0454eef5": "DP_16492b6e08481bdf0454eef5",
-          "DP_40d88775aa64145ff498396a": "DP_40d88775aa64145ff498396a",
-          "DP_63be4c913cfec0b5269aac84": "DP_40d88775aa64145ff498396a",
-          "DP_d9285ffce7c8b53a16699d48": "DP_d9285ffce7c8b53a16699d48"
+          "DP_209eae9e4cdc12b561e39009": "DP_209eae9e4cdc12b561e39009",
+          "DP_2b60f5af2523826a47f2e6df": "DP_2b60f5af2523826a47f2e6df",
+          "DP_7bde89fbd85d614d704ed032": "DP_2b60f5af2523826a47f2e6df",
+          "DP_ef8eea4b41deba7490006ab9": "DP_ef8eea4b41deba7490006ab9"
         },
         "weight_primary_sources": 2,
         "weight_source_documents": [
-          "D22398f221db32577748b",
-          "D3c0fe169bef6fb3e57d9"
+          "Dd30b17898785899d85f7",
+          "Df5e5b8d8087e0297abdf"
         ]
       },
       "scenario": "scenario-03-legacy-frozen",
       "study": "R03-SYN-03",
       "validation": {
-        "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+        "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
         "contract_version": "registry-contract/2.0",
         "counts": {
           "links": 4,
@@ -266,14 +297,17 @@
           "sources": 10
         },
         "empty_mapping_points": [
-          "DP_16492b6e08481bdf0454eef5",
-          "DP_40d88775aa64145ff498396a",
-          "DP_d9285ffce7c8b53a16699d48"
+          "DP_209eae9e4cdc12b561e39009",
+          "DP_2b60f5af2523826a47f2e6df",
+          "DP_ef8eea4b41deba7490006ab9"
         ],
+        "frozen_event_count": 1,
+        "frozen_event_verification": "VERIFIED",
         "frozen_version": 1,
         "primary_source_identities": 4,
         "rules": [
           "RULE:BLOCK_LINK_V1",
+          "RULE:FROZEN_EVENT_V1",
           "RULE:SCENE_CONTEXT_V1",
           "RULE:SOURCE_IDENTITY_V1",
           "RULE:SUBMISSION_DECISION_V1",
@@ -289,19 +323,19 @@
   "synthetic_inputs": {
     "合成-01-两访视体重.docx": {
       "bytes": 36655,
-      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0"
+      "sha256": "2d94b9103245eeed34e1b5ca7f0374f892efd503e322414bb4188ed6795888c4"
     },
     "合成-02-矩阵多来源与链接选项.docx": {
       "bytes": 36825,
-      "sha256": "9cf51ffd98fd2d4a0142a34f7671b6526227c72961e6be1df0401dc4bdf99550"
+      "sha256": "e996189050cc65f3fd2e65f8aa8026d7a411fb55f8b843460f72180e34106f29"
     },
     "合成-03A-生命体征.docx": {
       "bytes": 36725,
-      "sha256": "6af0531f4b6179182a6d148ab9bc44fb2925afce0c69d16001913a151a91f16d"
+      "sha256": "f04994dd8153b6235c892e099e8456b450d06526900492ded82faefe80fc38d8"
     },
     "合成-03B-随访体重.docx": {
       "bytes": 36680,
-      "sha256": "1dc409d4b86b0346bdb27c25ee8eb50d8380efd0904917173f97f7e1890a2536"
+      "sha256": "bd7330abc85847115177da6db6dfaeaee0a52a34615f2a5249a3fc65970c7c2e"
     }
   }
 }

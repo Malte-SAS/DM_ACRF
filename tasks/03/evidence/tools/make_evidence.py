@@ -88,7 +88,7 @@ def synthetic_files() -> dict[str, bytes]:
 
 
 def run_case(name: str, files: list[tuple[str, bytes]], study: str,
-             frozen_event: dict | None = None):
+             frozen_event: dict | None = None, frozen_events: list | None = None):
     folder = SCENARIOS / name
     folder.mkdir(parents=True, exist_ok=True)
     with closing(storage.connect(":memory:")) as db:
@@ -100,8 +100,10 @@ def run_case(name: str, files: list[tuple[str, bytes]], study: str,
         before["standards"] = standards.profile(db, sid)
         write_json(folder / "01-before-v1.json", before)
 
-        contract = contracts.from_snapshot(before, frozen_ref=frozen_event)
-        report = contracts.validate(contract, expect_sources=contracts.source_identities(before))
+        contract = contracts.from_snapshot(before, frozen_ref=frozen_event,
+                                           frozen_events=frozen_events)
+        report = contracts.validate(contract, expect_sources=contracts.source_identities(before),
+                                    frozen_events=frozen_events)
         after = contract.model_dump()
         write_json(folder / "02-after-contract.json", after)
         write_json(folder / "03-validation.json", report)
@@ -181,12 +183,17 @@ def run_case(name: str, files: list[tuple[str, bytes]], study: str,
             frozen_ref["study"] = current["study"]
             frozen_ref["batch"] = current["batch"]
             legacy = freeze.read(db, sid, v)
+            trusted_events = [e.model_dump() for e in contracts.frozen_events_from_db(db, sid)]
+            assert trusted_events and trusted_events[0]["sha256"] == frozen_ref["sha256"]
             write_json(folder / "01-before-v1.json", legacy)
             write_json(folder / "00-frozen-event.json", frozen_ref)
+            write_json(folder / "00-frozen-events.json", trusted_events)
 
-            frozen_contract = contracts.from_snapshot(legacy, frozen_ref=frozen_ref)
+            frozen_contract = contracts.from_snapshot(legacy, frozen_ref=frozen_ref,
+                                                      frozen_events=trusted_events)
             frozen_report = contracts.validate(frozen_contract,
-                                               expect_sources=contracts.source_identities(legacy))
+                                               expect_sources=contracts.source_identities(legacy),
+                                               frozen_events=trusted_events)
             frozen_after = frozen_contract.model_dump()
             write_json(folder / "02-after-contract.json", frozen_after)
             write_json(folder / "03-validation.json", frozen_report)
@@ -290,22 +297,56 @@ def run_rejections(source_folder: Path) -> dict:
     assert cases["dangling_link_source"]["code"] == "DANGLING_REFERENCE"
     assert cases["dangling_source_ids"]["code"] == "DANGLING_REFERENCE"
     assert cases["dangling_rule_ref"]["code"] == "DANGLING_REFERENCE"
+
+    # R03-02: 冻结版本 / 摘要必须与可信 registry_event FREEZE 行一致。
+    bad_version = copy.deepcopy(base)
+    bad_version["frozen_ref"]["version"] = 999999
+    cases["frozen_version_mismatch"] = _capture(lambda: contracts.validate(bad_version))
+    bad_digest = copy.deepcopy(base)
+    bad_digest["frozen_ref"]["sha256"] = "0" * 64
+    cases["frozen_digest_mismatch"] = _capture(lambda: contracts.validate(bad_digest))
+
+    # R03-03: link_id 与业务关联组合重复均拒绝。
+    dup_link = copy.deepcopy(base)
+    dup_link["links"].append(copy.deepcopy(dup_link["links"][0]))
+    cases["duplicate_primary_link"] = _capture(lambda: contracts.validate(dup_link))
+    dup_business = copy.deepcopy(base)
+    altered = copy.deepcopy(dup_business["links"][0])
+    altered["source_id"] = next(sid_ for sid_ in dup_business["sources"]
+                                if sid_ != altered["source_id"])
+    dup_business["links"].append(altered)
+    cases["duplicate_link_id_new_business"] = _capture(lambda: contracts.validate(dup_business))
+
+    assert cases["frozen_version_mismatch"]["code"] == "FROZEN_EVENT_MISMATCH"
+    assert cases["frozen_digest_mismatch"]["code"] == "FROZEN_EVENT_MISMATCH"
+    assert cases["duplicate_primary_link"]["code"] == "DUPLICATE_LINK"
+    assert cases["duplicate_link_id_new_business"]["code"] == "DUPLICATE_LINK"
     write_json(EVIDENCE / "rejections.json", cases)
 
-    # Positive human decision: NOT_SUBMITTED with empty mapping is allowed only with explicit rationale.
+    # Positive human decision: NOT_SUBMITTED with empty mapping is allowed only with explicit rationale,
+    # and R03-01 requires the full decision to survive export -> re-import.
     human = copy.deepcopy(base)
     dp = next(iter(human["points"]))
     human["points"][dp]["submission_status"] = "NOT_SUBMITTED"
-    human["points"][dp]["submission_decision"] = {
+    decision = {
         "status": "NOT_SUBMITTED", "actor": "DM",
         "reason": "合成样例：人工判定该采集字段不进入下游 SDTM",
         "basis": ["STUDY_WORKFLOW.md §后续阶段约束"],
         "rule_ref": "RULE:SUBMISSION_DECISION_V1",
     }
+    human["points"][dp]["submission_decision"] = decision
     positive = contracts.validate(human)
+    exported = contracts.to_snapshot(contracts.from_snapshot(human))
+    reimported = contracts.from_snapshot(exported)
+    roundtrip_ok = reimported.points[dp].submission_decision == contracts.SubmissionDecision.model_validate(decision)
+    assert roundtrip_ok, "R03-01: NOT_SUBMITTED 人工依据往返丢失"
+    roundtrip_validation = contracts.validate(reimported)
     write_json(EVIDENCE / "positive_decision.json", {
         "point": dp, "submission_status": "NOT_SUBMITTED",
         "mappings": human["points"][dp]["mappings"], "validation": positive,
+        "exported_decision": exported["points"][dp].get("submission_decision"),
+        "roundtrip_decision": reimported.points[dp].submission_decision.model_dump(),
+        "roundtrip_validation": roundtrip_validation,
     })
     return cases
 

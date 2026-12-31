@@ -1,0 +1,10 @@
+[
+  {
+    "action": "FREEZE",
+    "actor": "DM",
+    "created": "2026-12-31 06:42:26",
+    "reason": "核查完毕冻结 V1",
+    "sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
+    "version": 1
+  }
+]

@@ -1,22 +1,22 @@
 {
-  "canonical_weight_dp": "DP_40d88775aa64145ff498396a",
+  "canonical_weight_dp": "DP_2b60f5af2523826a47f2e6df",
   "empty_mapping_status": [
     "UNASSESSED",
     "UNASSESSED",
     "UNASSESSED"
   ],
-  "frozen_sha256": "af03f2cb947f06fee322220b4fe8b5711ab7ea18d3b6244f768ab77fbb83be50",
+  "frozen_sha256": "77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56",
   "frozen_version": 1,
   "old_snapshot_still_identical_after_unlock_edit": true,
   "source_ids": {
-    "DP_16492b6e08481bdf0454eef5": "DP_16492b6e08481bdf0454eef5",
-    "DP_40d88775aa64145ff498396a": "DP_40d88775aa64145ff498396a",
-    "DP_63be4c913cfec0b5269aac84": "DP_40d88775aa64145ff498396a",
-    "DP_d9285ffce7c8b53a16699d48": "DP_d9285ffce7c8b53a16699d48"
+    "DP_209eae9e4cdc12b561e39009": "DP_209eae9e4cdc12b561e39009",
+    "DP_2b60f5af2523826a47f2e6df": "DP_2b60f5af2523826a47f2e6df",
+    "DP_7bde89fbd85d614d704ed032": "DP_2b60f5af2523826a47f2e6df",
+    "DP_ef8eea4b41deba7490006ab9": "DP_ef8eea4b41deba7490006ab9"
   },
   "weight_primary_sources": 2,
   "weight_source_documents": [
-    "D22398f221db32577748b",
-    "D3c0fe169bef6fb3e57d9"
+    "Dd30b17898785899d85f7",
+    "Df5e5b8d8087e0297abdf"
   ]
 }

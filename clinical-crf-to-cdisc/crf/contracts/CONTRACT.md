@@ -73,6 +73,14 @@ erDiagram
         string sha256 "冻结 JSON 的 SHA-256"
         string action "FREEZE"
     }
+    FROZEN_EVENT {
+        int version PK "registry_event.version"
+        string sha256 "冻结 JSON 的 SHA-256"
+        string action "FREEZE"
+        string actor
+        string reason
+    }
+    FROZEN_REF ||--|| FROZEN_EVENT : "version + sha256 精确匹配"
 ```
 
 **多对多语义**：`SOURCE_LINK` 为三元关联表。一个逻辑点可跨多个采集场景（如基线/访视 2 的同一体重），
@@ -87,12 +95,15 @@ erDiagram
 |`LOGICAL_POINT`|`dp_id`|`canonical_dp_id → points`, `review_status[LINK:] → points`, `submission_decision.rule_ref → rules`|沿用 Phase 1 `DP_` 标识，不重算|
 |`ACQUISITION_SCENE`|`scene_id`|`study → batch.study`|`SC_ + sha256(version, study, visit, form_id, section_id, repeat_group_id, record_index)[:20]`|
 |`SOURCE_ATOM`|`source_id`；`location` 唯一|`document/sha256/source_file → sources[] 清单`；`linked_locations → sources.location`|`SRC_ + sha256(version, study, location)[:20]`|
-|`SOURCE_LINK`|`link_id`|`dp_id → points`, `scene_id → scenes`, `source_id → sources`, `rule_ref → rules`|`LK_ + sha256(dp_id, scene_id, source_id, role)[:20]`|
-|`FROZEN_REF`|`(study, batch, version)`|`study/batch → BATCH`|由 `registry_event` 的 `FREEZE` 行提供，`sha256` 与冻结 payload 一致|
+|`SOURCE_LINK`|`link_id`（唯一）；`(dp_id, scene_id, source_id, role)` 唯一|`dp_id → points`, `scene_id → scenes`, `source_id → sources`, `rule_ref → rules`|`LK_ + sha256(dp_id, scene_id, source_id, role)[:20]`|
+|`FROZEN_REF`|`(study, batch, version)`|`study/batch → BATCH`；`(version, sha256) → FROZEN_EVENT`|由 `registry_event` 的 `FREEZE` 行提供，`sha256` 与冻结 payload 一致|
+|`FROZEN_EVENT`|`version`|来自 append-only `crf.freeze.events(db, sid)` 的 `FREEZE` 行|由 `crf.contracts.events.frozen_events_from_db` 导出或 `--frozen-events` 提供|
 |`MAPPING`|`dp_id + STANDARD + VERSION + VARIABLE`|`VERSION == versions[STANDARD]`，`MAPPING_RATIONALE` 必填|沿用 `crf.models.Mapping`|
 
 悬空引用（任一外键、上下文 `_LOCATION`、`block.linked`、规则 ID、冻结指纹格式不合法）由
 `validate()` 抛出 `ContractError(code="DANGLING_REFERENCE")`，并列出全部明细；**不静默跳过**。
+重复的 `link_id` 或业务关联组合抛 `DUPLICATE_LINK`（保留不同 `role`/`source_id`/`scene_id` 的合法多对多）；
+冻结版本与摘要不匹配抛 `FROZEN_EVENT_MISMATCH` 并定位 `frozen_ref.version` / `sha256`。
 
 ## 3. 坐标系（页面与原文追溯）
 
@@ -114,7 +125,8 @@ erDiagram
   空映射也不能标记为 `SUBMITTED`。
 - `NOT_SUBMITTED`（含空映射情形）与 `SUBMITTED` 必须附带
   `submission_decision{status, actor, reason, basis, rule_ref}` 且 `actor`、`reason` 非空；
-  域选择、非标准映射、衍生与不提交均属人工决策。
+  域选择、非标准映射、衍生与不提交均属人工决策。该决策随 `to_snapshot` 完整导出并在
+  `from_snapshot` 回读；旧快照缺失 `submission_decision` 时按 `None` 读入，仍受上述规则约束。
 - `UNIT = ""` 表示单位未明确，`RESPONSE_OPTIONS = []` 表示选项未明确，均需人工修订/暂缓，不作猜填。
 - `SOURCE_PAGE = null` 表示页码估计不可用，不用 0 替代。
 - `frozen_ref = null` 表示活动工作快照；冻结后下游输出必须记录冻结版本与指纹。
@@ -128,6 +140,14 @@ erDiagram
 - `frozen_ref{study, batch, version, sha256, action="FREEZE", actor, reason, created}` 对应
   `crf.freeze.read(db, sid, version)`；读取时校验 payload 的 SHA-256。冻结只表示采集版本留存，
   不表示批准申报或临床验证；标准资料版本由 `versions` 与 `standards` 单独登记。
+- **冻结事件核验（`RULE:FROZEN_EVENT_V1`）**：可信事件源为 append-only `registry_event`
+  的 `FREEZE` 行（受 `crf/freeze.py` 只读触发器保护），通过
+  `crf.contracts.events.frozen_events_from_db(db, sid)` 导出并写入 `frozen_events[]`，
+  或在 `validate(..., frozen_events=...)` / CLI `--frozen-events <events.json>` 显式提供。
+  `validate()` 要求 `frozen_ref.version` 与 `sha256` 同时匹配同一 `FREEZE` 事件：
+  不匹配抛 `FROZEN_EVENT_MISMATCH` 并列出事件已知版本；无事件资料则报告
+  `frozen_event_verification="UNVERIFIED"`、`status="UNVERIFIED"`，**不得视为版本已核验**。
+  `to_snapshot` 回导 v1 快照不含事件清单，重新读入时用 `--frozen-events` 重新附加。
 
 ## 6. 输入输出样例与复现
 
@@ -135,9 +155,9 @@ erDiagram
 「是否合并用药？□是 □否」。经 `workflow.intake` → `workflow.snapshot` 得到 v1 JSON，再执行：
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m crf.contracts migrate  01-before.json 02-after.json
+.\.venv\Scripts\python.exe -B -m crf.contracts migrate  01-before.json 02-after.json --frozen-events 00-frozen-events.json
 .\.venv\Scripts\python.exe -B -m crf.contracts export   02-after.json  03-roundtrip.json
-.\.venv\Scripts\python.exe -B -m crf.contracts validate 02-after.json
+.\.venv\Scripts\python.exe -B -m crf.contracts validate 02-after.json --frozen-events 00-frozen-events.json
 .\.venv\Scripts\python.exe -B -m crf.contracts diff     01-before.json 02-after.json
 ```
 

@@ -1,12 +1,14 @@
-# Room03 CLI 复现日志 2026-12-31 14:01:15 +0800
+# Room03 CLI 复现日志 2026-12-31 14:43:14 +0800
 PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
 === scenario-01-two-visits: migrate ===
 {
   "report": {
     "contract_version": "registry-contract/2.0",
     "study": "R03-SYN-01",
-    "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+    "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
     "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
     "counts": {
       "points": 1,
       "provisional_points": 1,
@@ -19,11 +21,12 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
     "source_identities": 5,
     "primary_source_identities": 2,
     "empty_mapping_points": [
-      "DP_44483df97b13c4853f6b9e98"
+      "DP_dac446b8dd52a6c25e0d87ff"
     ],
     "submitted_points": [],
     "rules": [
       "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
       "RULE:SCENE_CONTEXT_V1",
       "RULE:SOURCE_IDENTITY_V1",
       "RULE:SUBMISSION_DECISION_V1",
@@ -63,8 +66,10 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
 {
   "contract_version": "registry-contract/2.0",
   "study": "R03-SYN-01",
-  "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+  "batch": "bfda6df057961e1d060b7ae2adb5a4763767382d4370303907f51abd52dbe032",
   "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
   "counts": {
     "points": 1,
     "provisional_points": 1,
@@ -77,11 +82,12 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "source_identities": 5,
   "primary_source_identities": 2,
   "empty_mapping_points": [
-    "DP_44483df97b13c4853f6b9e98"
+    "DP_dac446b8dd52a6c25e0d87ff"
   ],
   "submitted_points": [],
   "rules": [
     "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
     "RULE:SCENE_CONTEXT_V1",
     "RULE:SOURCE_IDENTITY_V1",
     "RULE:SUBMISSION_DECISION_V1",
@@ -107,8 +113,10 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "report": {
     "contract_version": "registry-contract/2.0",
     "study": "R03-SYN-02",
-    "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+    "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
     "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
     "counts": {
       "points": 2,
       "provisional_points": 2,
@@ -121,12 +129,13 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
     "source_identities": 11,
     "primary_source_identities": 3,
     "empty_mapping_points": [
-      "DP_2dc7736d1078b8ff88685d0c",
-      "DP_836ec40ae2dde44bf7b985e1"
+      "DP_b9b02cce5b2ef0b35e367ddc",
+      "DP_c3f016d86d84ec03bb394381"
     ],
     "submitted_points": [],
     "rules": [
       "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
       "RULE:SCENE_CONTEXT_V1",
       "RULE:SOURCE_IDENTITY_V1",
       "RULE:SUBMISSION_DECISION_V1",
@@ -166,8 +175,10 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
 {
   "contract_version": "registry-contract/2.0",
   "study": "R03-SYN-02",
-  "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+  "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
   "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
   "counts": {
     "points": 2,
     "provisional_points": 2,
@@ -180,12 +191,13 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "source_identities": 11,
   "primary_source_identities": 3,
   "empty_mapping_points": [
-    "DP_2dc7736d1078b8ff88685d0c",
-    "DP_836ec40ae2dde44bf7b985e1"
+    "DP_b9b02cce5b2ef0b35e367ddc",
+    "DP_c3f016d86d84ec03bb394381"
   ],
   "submitted_points": [],
   "rules": [
     "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
     "RULE:SCENE_CONTEXT_V1",
     "RULE:SOURCE_IDENTITY_V1",
     "RULE:SUBMISSION_DECISION_V1",
@@ -211,8 +223,10 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "report": {
     "contract_version": "registry-contract/2.0",
     "study": "R03-SYN-03",
-    "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+    "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
     "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
     "counts": {
       "points": 3,
       "provisional_points": 4,
@@ -225,13 +239,14 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
     "source_identities": 10,
     "primary_source_identities": 4,
     "empty_mapping_points": [
-      "DP_16492b6e08481bdf0454eef5",
-      "DP_40d88775aa64145ff498396a",
-      "DP_d9285ffce7c8b53a16699d48"
+      "DP_209eae9e4cdc12b561e39009",
+      "DP_2b60f5af2523826a47f2e6df",
+      "DP_ef8eea4b41deba7490006ab9"
     ],
     "submitted_points": [],
     "rules": [
       "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
       "RULE:SCENE_CONTEXT_V1",
       "RULE:SOURCE_IDENTITY_V1",
       "RULE:SUBMISSION_DECISION_V1",
@@ -271,8 +286,10 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
 {
   "contract_version": "registry-contract/2.0",
   "study": "R03-SYN-03",
-  "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
   "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 1,
   "counts": {
     "points": 3,
     "provisional_points": 4,
@@ -285,13 +302,14 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "source_identities": 10,
   "primary_source_identities": 4,
   "empty_mapping_points": [
-    "DP_16492b6e08481bdf0454eef5",
-    "DP_40d88775aa64145ff498396a",
-    "DP_d9285ffce7c8b53a16699d48"
+    "DP_209eae9e4cdc12b561e39009",
+    "DP_2b60f5af2523826a47f2e6df",
+    "DP_ef8eea4b41deba7490006ab9"
   ],
   "submitted_points": [],
   "rules": [
     "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
     "RULE:SCENE_CONTEXT_V1",
     "RULE:SOURCE_IDENTITY_V1",
     "RULE:SUBMISSION_DECISION_V1",
@@ -312,6 +330,113 @@ PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
   "primary_removed": [],
   "primary_equal": true
 }
-=== negative: validate tampered dangling ===
-DANGLING_REFERENCE: link.LK_b2766374044bfa8b8e74.source_id -> SRC_dangling
-(exit=1 预期报错)
+=== R03-01: decision export and re-import validate ===
+{
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-03",
+    "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+    "frozen_version": null,
+    "frozen_event_verification": "NOT_APPLICABLE",
+    "frozen_event_count": 0,
+    "counts": {
+      "points": 3,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10,
+      "links": 4,
+      "primary_links": 4,
+      "mappings": 0
+    },
+    "source_identities": 10,
+    "primary_source_identities": 4,
+    "empty_mapping_points": [
+      "DP_209eae9e4cdc12b561e39009",
+      "DP_2b60f5af2523826a47f2e6df",
+      "DP_ef8eea4b41deba7490006ab9"
+    ],
+    "submitted_points": [
+      "DP_209eae9e4cdc12b561e39009"
+    ],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:FROZEN_EVENT_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "5bff3b3d62adb55696e86d9cc8833e9e6f2c702eec43ad93fdca41806d43f4d1",
+  "frozen_version": null,
+  "frozen_event_verification": "NOT_APPLICABLE",
+  "frozen_event_count": 0,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_209eae9e4cdc12b561e39009",
+    "DP_2b60f5af2523826a47f2e6df",
+    "DP_ef8eea4b41deba7490006ab9"
+  ],
+  "submitted_points": [
+    "DP_209eae9e4cdc12b561e39009"
+  ],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== R03-02: tampered frozen version with trusted events ===
+FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不存在）
+(exit=1 预期拒绝)
+=== R03-03: duplicate link ===
+DUPLICATE_LINK: link.LK_29068d73d8d0d639776c: link_id 重复; link.LK_29068d73d8d0d639776c: 业务关联 (DP_209eae9e4cdc12b561e39009, SC_bae36d75170199d6833e, SRC_e923c7251e03f3648211, PRIMARY) 重复
+(exit=1 预期拒绝)
+=== 对照反例: missing scene ===
+DANGLING_REFERENCE: link.LK_29068d73d8d0d639776c.scene_id -> missing
+(exit=1 预期拒绝)

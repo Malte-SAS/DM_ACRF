@@ -1,5 +1,5 @@
 {
-  "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+  "batch": "18c2999e6fd8de276b42c14b1a8a19467458b31a6be588418af031bd93a53d0b",
   "contract_version": "registry-contract/2.0",
   "counts": {
     "links": 9,
@@ -11,13 +11,16 @@
     "sources": 11
   },
   "empty_mapping_points": [
-    "DP_2dc7736d1078b8ff88685d0c",
-    "DP_836ec40ae2dde44bf7b985e1"
+    "DP_b9b02cce5b2ef0b35e367ddc",
+    "DP_c3f016d86d84ec03bb394381"
   ],
+  "frozen_event_count": 0,
+  "frozen_event_verification": "NOT_APPLICABLE",
   "frozen_version": null,
   "primary_source_identities": 3,
   "rules": [
     "RULE:BLOCK_LINK_V1",
+    "RULE:FROZEN_EVENT_V1",
     "RULE:SCENE_CONTEXT_V1",
     "RULE:SOURCE_IDENTITY_V1",
     "RULE:SUBMISSION_DECISION_V1",
