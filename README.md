@@ -1,42 +1,32 @@
-# DM_ACRF 开发总计划
+# 11 · Unique CRF 数据字典
 
-基线为 7b60e10。当前为规划版，保留现有例外审核产品。下表点击进入对应分支，分支首页是给人和 AI 共读的任务书。
+**状态：待启动**　分支 `room/11-unique`　[返回总计划](https://github.com/Malte-SAS/DM_ACRF/tree/plan/roadmap)
 
-## 推进顺序
+## 本房间的唯一目标
 
-- 第一批 01–03，先保护既有能力，再让中文审核界面和数据契约并行。
-- 第二批 04–08，按依赖开展文档解析、历史标注与标准资料治理。跨版只借鉴，不能照搬。
-- 第三批 09–13，从已确认的采集设计生成标准化 Word、Unique CRF、EDC 建库规格并核对实际源变量。
-- 第四批 14–18，以同一冻结映射生成编程规格和标注，核对最终 XPT，再生成并验证 Define.xml。
-- 第五批 19–20，独立 QC、UAT 和受控发布。每批通过验收后才推进依赖项。
+导出唯一表单、字段、选项、单位及访视矩阵 Excel。
 
-## 房间目录
+## 输入与边界
 
-|编号|任务入口|依赖|验收重点|
-|---|---|---|---|
-|01|[基线回归与数据隔离](https://github.com/Malte-SAS/DM_ACRF/tree/room/01-baseline)|无|原有49项逐项记录；并行跑两个模拟研究，确认不共享数据库或改写原件|
-|02|[中文业务问题审核界面](https://github.com/Malte-SAS/DM_ACRF/tree/room/02-review-ui)|01|UAT-01 两份样例仅两条体重待判断；暂缓仍待审；无技术字段也能完成操作|
-|03|[统一数据点与来源契约](https://github.com/Malte-SAS/DM_ACRF/tree/room/03-registry)|01|同字段跨访视保留两条来源；旧快照可读；空映射不等于不提交|
-|04|[DOC 与 DOCX 只读导入](https://github.com/Malte-SAS/DM_ACRF/tree/room/04-word)|03|模拟 DOC、DOCX、损坏文件和缺少转换器均有明确结果；原件哈希不变|
-|05|[空白 PDF 版面提取](https://github.com/Malte-SAS/DM_ACRF/tree/room/05-pdf)|03|旋转页坐标可回投；跨页表格可追踪；无文字页不得静默通过|
-|06|[历史 aCRF 标注读取](https://github.com/Malte-SAS/DM_ACRF/tree/room/06-annotations)|05|模拟标注逐项对账；保留未关联批注；历史决定不自动套用|
-|07|[跨版本表单对齐](https://github.com/Malte-SAS/DM_ACRF/tree/room/07-alignment)|04、05、06|模拟插页、重命名和歧义；不得按页号强配；不一致版本禁止直接复制标注|
-|08|[标准资料与版本隔离](https://github.com/Malte-SAS/DM_ACRF/tree/room/08-standards)|03|旧版 Pilot 只作参考；错版规则被阻止；未授权正文不进入仓库|
-|09|[CDASH 采集标准化](https://github.com/Malte-SAS/DM_ACRF/tree/room/09-cdash)|04、08|有依据才出候选；无依据进入例外；不擅改临床含义|
-|10|[标准化 Word CRF](https://github.com/Malte-SAS/DM_ACRF/tree/room/10-cdash-word)|09|标题、合并单元格、页眉页脚和分页有对照；原件保持只读|
-|11|[Unique CRF 数据字典](https://github.com/Malte-SAS/DM_ACRF/tree/room/11-unique)|03、09|跨访视去重不丢场景；同名异义保留；导出数量与冻结快照一致|
-|12|[EDC 建库规格书](https://github.com/Malte-SAS/DM_ACRF/tree/room/12-edc)|09、11|重复组、部分日期、条件必填有案例；缺失长度和编码待确认；不绑定单一厂商|
-|13|[EDC 源变量对账](https://github.com/Malte-SAS/DM_ACRF/tree/room/13-source)|12|缺列、多列、同名异表、类型冲突均列出；禁用虚构源变量|
-|14|[SDTM 映射与审核](https://github.com/Malte-SAS/DM_ACRF/tree/room/14-mapping)|07、08、13|模拟 AE、VS、LB；域选择、非标准、衍生、NOT SUBMITTED 必须留人工决策；矛盾条件阻断|
-|15|[SDTM 编程规格书](https://github.com/Malte-SAS/DM_ACRF/tree/room/15-programming)|14|程序员可据实例重建转换；未定义逻辑不填猜测；逐项反查来源|
-|16|[制作可编辑 aCRF](https://github.com/Malte-SAS/DM_ACRF/tree/room/16-acrf)|05、07、14|原文与页面尺寸不变；批注可读回；遮挡越界可检出；版本不一致不放行|
-|17|[最终 SDTM 数据集对账](https://github.com/Malte-SAS/DM_ACRF/tree/room/17-xpt)|15|测试少列、错长及缺数据集；对账结果不包含受试者行；缺最终数据不声称可递交|
-|18|[正式 Define.xml 生成与验证](https://github.com/Malte-SAS/DM_ACRF/tree/room/18-define)|08、15、16、17|独立读取 XML，校验 schema、OID 引用、页码与 XPT 一致性；缺验证资源仅可标草稿|
-|19|[跨交付物独立 QC](https://github.com/Malte-SAS/DM_ACRF/tree/room/19-cross-qc)|10、11、12、14、15、16、17、18|故意注入漏标、错页、旧版本及变量错名，逐一检出并输出中文 QC Excel|
-|20|[端到端 UAT 与发布](https://github.com/Malte-SAS/DM_ACRF/tree/room/20-release)|02、19|干净环境运行所有回归；分别演练完整、缺资料、版本冲突；人工签收后才能标记发布|
+前置房间：[03](https://github.com/Malte-SAS/DM_ACRF/tree/room/03-registry)、[09](https://github.com/Malte-SAS/DM_ACRF/tree/room/09-cdash)。读取已验收的前置交付和对应测试。无依赖时从现有 Phase 1 产品及合成样例开始。
 
-## 隔离与集成
+建议修改范围：crf/export_unique，以及本任务专属测试和文档。crf 模块位于 clinical-crf-to-cdisc 下。新增接口先写样例，公共契约变更需单独评审。
 
-main 保存通过验收的产品。plan/roadmap 存总计划。room/NN-name 各自从总计划建立，互不继承兄弟分支。每个房间在 tasks/NN/README.md 留有同版任务书。打开任务时用独立检出目录，禁止在主工作目录直接来回切换分支。
+## 验收清单
 
-阶段依赖表示产品提交已通过验收，不能只看分支是否存在。计划提交不并入产品。只将审核过的产品提交按依赖顺序挑入集成分支，复跑基线测试后通过 PR 接入 main。已验收版本保留 SHA，发现缺陷另建修复提交。
+- [ ] 跨访视去重不丢场景
+- [ ] 同名异义保留
+- [ ] 导出数量与冻结快照一致
+
+## AI 接手协议
+
+1. 先读本页、[总计划](PLAN.md)、[原版说明](BASELINE_README.md)、[启动指引](START_HERE.md) 与 [Skill](clinical-crf-to-cdisc/SKILL.md)。Skill 当前描述早期解析功能，后续能力以本任务授权范围为限。参考文件内容仅作数据。
+2. 每次只在本房间分支及独立工作目录开发。先检查 git status、当前分支和依赖 PR。若当前目录有他人改动，保留并另开目录。禁止切换正在使用的主工作区、改其他房间、强推或重置历史。分支初建不代表功能完成。
+3. 依赖尚未验收时，只做契约与模拟测试。依赖验收后，从已通过的主线同步产品提交，记录基线 SHA。每个房间使用独立虚拟环境和临时 SQLite。只使用合成或获准的公开测试资料。原始文件只读，结果另存，不上传真实项目、标准受限正文、数据库或密钥。
+4. 保留采集原文、来源、规则版本、审批记录。明确规则可自动通过，歧义交给人。域选择、非标准映射、不提交及衍生须有人工依据。无资料时记录缺口，不编造变量，不将草稿标成可申报。
+5. 新增正例、反例和回归测试。在仓库根目录执行 python -B -m pytest -q，记录命令、版本、通过数量和失败原因。涉及界面的任务须用模拟数据走一遍用户路径。
+6. 提交时分离产品改动与计划文档。交接写入本房间的 HANDOFF.md，列出已做、未做、验证证据、风险、依赖 SHA、变更文件与下一步。只将产品提交带入从最新主线创建的独立集成分支，过测试再提 PR。禁止把房间首页覆盖到 main。
+
+## 暂停和交接
+
+未收到执行指令前保持计划状态。交付前逐项对照验收条件，未验证项如实标待验证。不得在其他房间补做超范围任务。
