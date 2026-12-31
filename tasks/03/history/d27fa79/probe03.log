@@ -1,0 +1,10 @@
+version ContractError FROZEN_EVENT_MISMATCH: frozen_ref.version=999999 / sha256=77b2cee708103c9e11c8c871ee2914af9f3c8b4ae950109a6f9ba64a5604dd56 与可信 registry_event FREEZE 行不符（事件已知版本=[1]；同版本摘要=不存在）
+duplicate ContractError DUPLICATE_LINK: link.LK_29068d73d8d0d639776c: link_id 重复; link.LK_29068d73d8d0d639776c: 业务关联 (DP_209eae9e4cdc12b561e39009, SC_bae36d75170199d6833e, SRC_e923c7251e03f3648211, PRIMARY) 重复
+decision accepted
+decision exported {'status': 'NOT_SUBMITTED', 'actor': 'DM', 'reason': 'synthetic', 'basis': [], 'rule_ref': 'SYSTEM:CRF_RULES_V1'}
+missing_scene ContractError DANGLING_REFERENCE: link.LK_29068d73d8d0d639776c.scene_id -> missing
+empty UNVERIFIED
+external PASS
+changed pair embedded PASS
+external mismatch FROZEN_EVENT_MISMATCH
+other study rejected ValidationError

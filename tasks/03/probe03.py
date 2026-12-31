@@ -30,3 +30,21 @@ except Exception as e: print('external mismatch',str(e).split(':')[0])
 else: raise AssertionError()
 try: print('other study',validate(base,frozen_events=[dict(events[0],study='OTHER')])['status'])
 except Exception as e: print('other study rejected',type(e).__name__)
+
+import subprocess,sys,tempfile,pathlib
+with tempfile.TemporaryDirectory() as t:
+ p=pathlib.Path(t)/'doc.json'
+ q=p.with_name('events.json')
+ q.write_text(json.dumps(base['frozen_events']),encoding='utf8')
+ changed=copy.deepcopy(base)
+ changed['frozen_ref']['version']=changed['frozen_events'][0]['version']=999999
+ for name,doc,opts,rc,word in [
+ ('no external',base,[],0,'UNVERIFIED'),
+ ('strict',base,['--require-verified'],1,'UNVERIFIED'),
+ ('match',base,['--frozen-events',str(q),'--require-verified'],0,'VERIFIED'),
+ ('changed',changed,[],0,'UNVERIFIED'),
+ ('conflict',changed,['--frozen-events',str(q)],1,'FROZEN_EVENT_MISMATCH')]:
+  p.write_text(json.dumps(doc),encoding='utf8')
+  r=subprocess.run([sys.executable,'-B','-m','crf.contracts','validate',str(p),*opts],capture_output=True,encoding='utf8')
+  print('CLI',name,r.returncode,word,word in r.stdout+r.stderr)
+  assert r.returncode==rc and word in r.stdout+r.stderr and (word!='VERIFIED' or 'UNVERIFIED' not in r.stdout)
