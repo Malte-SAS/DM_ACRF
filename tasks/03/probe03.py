@@ -19,3 +19,14 @@ for case in ['version','duplicate','decision','missing_scene']:
    validate(from_snapshot(v))
  except Exception as e: print(case,type(e).__name__,str(e)[:250])
 
+d=copy.deepcopy(base)
+events=copy.deepcopy(d['frozen_events'])
+print('empty',validate(d,frozen_events=[])['status'])
+print('external',validate(d,frozen_events=events)['status'])
+d['frozen_ref']['version']=d['frozen_events'][0]['version']=999999
+print('changed pair embedded',validate(d)['status'])
+try: validate(d,frozen_events=events)
+except Exception as e: print('external mismatch',str(e).split(':')[0])
+else: raise AssertionError()
+try: print('other study',validate(base,frozen_events=[dict(events[0],study='OTHER')])['status'])
+except Exception as e: print('other study rejected',type(e).__name__)

@@ -1,0 +1,6 @@
+version accepted
+duplicate accepted
+decision accepted
+decision exported None
+decision ContractError EMPTY_MAPPING_NOT_SUBMITTED: point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）
+missing_scene ContractError DANGLING_REFERENCE: link.LK_b2766374044bfa8b8e74.scene_id -> missing
