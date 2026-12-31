@@ -1,0 +1,39 @@
+{
+  "dangling_link_source": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "link.LK_b2766374044bfa8b8e74.source_id -> SRC_dangling_reference_for_test"
+    ]
+  },
+  "dangling_rule_ref": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "link.LK_b2766374044bfa8b8e74.rule_ref -> RULE:UNREGISTERED_V9"
+    ]
+  },
+  "dangling_source_ids": {
+    "code": "DANGLING_REFERENCE",
+    "details": [
+      "source_ids[DP_ghost] -> DP_does_not_exist"
+    ]
+  },
+  "empty_mapping_not_submitted": {
+    "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+    "details": [
+      "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+    ]
+  },
+  "source_set_mismatch": {
+    "code": "SOURCE_SET_MISMATCH",
+    "details": [
+      "新增=['D_FAKE#/w:document/w:body/w:p[999]']",
+      "丢失=[]"
+    ]
+  },
+  "submitted_without_decision": {
+    "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+    "details": [
+      "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+  "blocks": [
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+        "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[1]"
+      },
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[1]",
+      "merge": {},
+      "page": 1,
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "text": "访视1",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[1]"
+    },
+    {
+      "context": {
+        "LAYOUT_TYPE": "PARAGRAPH",
+        "PARSE_CONFIDENCE": "MEDIUM",
+        "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+        "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[2]"
+      },
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]",
+      "merge": {},
+      "page": 1,
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "text": "体重：___ kg",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[2]"
+    },
+    {
+      "context": {
+        "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+        "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[3]"
+      },
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[3]",
+      "merge": {},
+      "page": 1,
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "text": "访视2",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[3]"
+    },
+    {
+      "context": {
+        "LAYOUT_TYPE": "PARAGRAPH",
+        "PARSE_CONFIDENCE": "MEDIUM",
+        "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+        "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+        "SOURCE_XPATH": "/w:document/w:body/w:p[4]"
+      },
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]",
+      "merge": {},
+      "page": 1,
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "text": "体重：___ kg",
+      "type": "paragraph",
+      "xpath": "/w:document/w:body/w:p[4]"
+    },
+    {
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#",
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "type": "source"
+    }
+  ],
+  "candidates": {},
+  "coverage": [],
+  "history": [],
+  "pending": 1,
+  "points": {
+    "DP_44483df97b13c4853f6b9e98": {
+      "DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
+    }
+  },
+  "provisional": {
+    "DP_44483df97b13c4853f6b9e98": {
+      "DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "FIELD": "体重",
+      "RESPONSE_OPTIONS": [],
+      "RESPONSE_TYPE": "NUMBER",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "UNIT": "kg",
+      "mappings": []
+    }
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675"
+    },
+    {
+      "code": "DUPLICATE",
+      "dp": "DP_44483df97b13c4853f6b9e98",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]"
+    },
+    {
+      "code": "DUPLICATE",
+      "dp": "DP_44483df97b13c4853f6b9e98",
+      "location": "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]"
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "FORM": "默认表单",
+      "FORM_ID": "D52415b3ae334c169aed0#F2",
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "LOCATION": "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SECTION": "默认章节",
+      "SECTION_ID": "D52415b3ae334c169aed0#F2S1",
+      "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+      "SOURCE_DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_FILE": "合成-01-两访视体重.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_PROMPT": "体重：___ kg",
+      "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "SOURCE_TABLE": "",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[2]",
+      "VISIT": "访视1"
+    },
+    {
+      "DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "FORM": "默认表单",
+      "FORM_ID": "D52415b3ae334c169aed0#F3",
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "LOCATION": "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SECTION": "默认章节",
+      "SECTION_ID": "D52415b3ae334c169aed0#F3S1",
+      "SOURCE_DOCUMENT": "D52415b3ae334c169aed0",
+      "SOURCE_DP_ID": "DP_44483df97b13c4853f6b9e98",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_FILE": "合成-01-两访视体重.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_PROMPT": "体重：___ kg",
+      "SOURCE_SHA256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "SOURCE_TABLE": "",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[4]",
+      "VISIT": "访视2"
+    }
+  ],
+  "scope": "PHASE1_REVIEW_ONLY",
+  "source_ids": {
+    "DP_44483df97b13c4853f6b9e98": "DP_44483df97b13c4853f6b9e98"
+  },
+  "sources": [
+    {
+      "document": "D52415b3ae334c169aed0",
+      "location": "D52415b3ae334c169aed0#",
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0",
+      "source_file": "合成-01-两访视体重.docx",
+      "table": "",
+      "type": "source"
+    }
+  ],
+  "standards": {
+    "current": {},
+    "history": [],
+    "status": "REFERENCE_ONLY_UNVERIFIED",
+    "targets": {
+      "CDASHIG": "2.3",
+      "CT": null,
+      "FDA": null,
+      "SDTMIG": "3.4"
+    }
+  },
+  "study": "R03-SYN-01",
+  "versions": {
+    "CDASHIG": "2.3",
+    "SDTMIG": null
+  }
+}

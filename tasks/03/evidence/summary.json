@@ -1,0 +1,307 @@
+{
+  "contract_version": "registry-contract/2.0",
+  "rejections": {
+    "dangling_link_source": {
+      "code": "DANGLING_REFERENCE",
+      "details": [
+        "link.LK_b2766374044bfa8b8e74.source_id -> SRC_dangling_reference_for_test"
+      ]
+    },
+    "dangling_rule_ref": {
+      "code": "DANGLING_REFERENCE",
+      "details": [
+        "link.LK_b2766374044bfa8b8e74.rule_ref -> RULE:UNREGISTERED_V9"
+      ]
+    },
+    "dangling_source_ids": {
+      "code": "DANGLING_REFERENCE",
+      "details": [
+        "source_ids[DP_ghost] -> DP_does_not_exist"
+      ]
+    },
+    "empty_mapping_not_submitted": {
+      "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+      "details": [
+        "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（NOT_SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+      ]
+    },
+    "source_set_mismatch": {
+      "code": "SOURCE_SET_MISMATCH",
+      "details": [
+        "新增=['D_FAKE#/w:document/w:body/w:p[999]']",
+        "丢失=[]"
+      ]
+    },
+    "submitted_without_decision": {
+      "code": "EMPTY_MAPPING_NOT_SUBMITTED",
+      "details": [
+        "point.DP_16492b6e08481bdf0454eef5: 空映射不等于不提交（SUBMITTED 必须有人工依据 submission_decision.actor / reason）"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+      "diff_migrate": {
+        "added": [],
+        "after_count": 5,
+        "before_count": 5,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 2,
+        "primary_before_count": 2,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "diff_roundtrip": {
+        "added": [],
+        "after_count": 5,
+        "before_count": 5,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 2,
+        "primary_before_count": 2,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "frozen_version": null,
+      "observations": {
+        "canonical_points": 1,
+        "empty_mapping_status": [
+          "UNASSESSED"
+        ],
+        "primary_source_locations": [
+          "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]",
+          "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]"
+        ],
+        "visits": [
+          "访视1",
+          "访视2"
+        ]
+      },
+      "scenario": "scenario-01-two-visits",
+      "study": "R03-SYN-01",
+      "validation": {
+        "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+        "contract_version": "registry-contract/2.0",
+        "counts": {
+          "links": 2,
+          "mappings": 0,
+          "points": 1,
+          "primary_links": 2,
+          "provisional_points": 1,
+          "scenes": 2,
+          "sources": 5
+        },
+        "empty_mapping_points": [
+          "DP_44483df97b13c4853f6b9e98"
+        ],
+        "frozen_version": null,
+        "primary_source_identities": 2,
+        "rules": [
+          "RULE:BLOCK_LINK_V1",
+          "RULE:SCENE_CONTEXT_V1",
+          "RULE:SOURCE_IDENTITY_V1",
+          "RULE:SUBMISSION_DECISION_V1",
+          "SYSTEM:CRF_RULES_V1"
+        ],
+        "source_identities": 5,
+        "status": "PASS",
+        "study": "R03-SYN-01",
+        "submitted_points": []
+      }
+    },
+    {
+      "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+      "diff_migrate": {
+        "added": [],
+        "after_count": 11,
+        "before_count": 11,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 3,
+        "primary_before_count": 3,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "diff_roundtrip": {
+        "added": [],
+        "after_count": 11,
+        "before_count": 11,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 3,
+        "primary_before_count": 3,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "frozen_version": null,
+      "observations": {
+        "drug_options": [
+          "是",
+          "否"
+        ],
+        "scene_roles": {
+          "SC_6b77bc6f3098d5cfe2f7": [
+            "HEADER",
+            "LABEL",
+            "PRIMARY"
+          ],
+          "SC_84d4d06ef36ada1a3e5d": [
+            "HEADER",
+            "LABEL",
+            "PRIMARY"
+          ],
+          "SC_c0b246678511a97edbde": [
+            "LINKED",
+            "LINKED",
+            "PRIMARY"
+          ]
+        },
+        "weight_field": "体重",
+        "weight_unit": "kg",
+        "weight_visits": [
+          "基线",
+          "访视2"
+        ]
+      },
+      "scenario": "scenario-02-scene-multi-source",
+      "study": "R03-SYN-02",
+      "validation": {
+        "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+        "contract_version": "registry-contract/2.0",
+        "counts": {
+          "links": 9,
+          "mappings": 0,
+          "points": 2,
+          "primary_links": 3,
+          "provisional_points": 2,
+          "scenes": 3,
+          "sources": 11
+        },
+        "empty_mapping_points": [
+          "DP_2dc7736d1078b8ff88685d0c",
+          "DP_836ec40ae2dde44bf7b985e1"
+        ],
+        "frozen_version": null,
+        "primary_source_identities": 3,
+        "rules": [
+          "RULE:BLOCK_LINK_V1",
+          "RULE:SCENE_CONTEXT_V1",
+          "RULE:SOURCE_IDENTITY_V1",
+          "RULE:SUBMISSION_DECISION_V1",
+          "SYSTEM:CRF_RULES_V1"
+        ],
+        "source_identities": 11,
+        "status": "PASS",
+        "study": "R03-SYN-02",
+        "submitted_points": []
+      }
+    },
+    {
+      "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+      "diff_migrate": {
+        "added": [],
+        "after_count": 10,
+        "before_count": 10,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 4,
+        "primary_before_count": 4,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "diff_roundtrip": {
+        "added": [],
+        "after_count": 10,
+        "before_count": 10,
+        "equal": true,
+        "primary_added": [],
+        "primary_after_count": 4,
+        "primary_before_count": 4,
+        "primary_equal": true,
+        "primary_removed": [],
+        "removed": []
+      },
+      "frozen_version": 1,
+      "observations": {
+        "canonical_weight_dp": "DP_40d88775aa64145ff498396a",
+        "empty_mapping_status": [
+          "UNASSESSED",
+          "UNASSESSED",
+          "UNASSESSED"
+        ],
+        "frozen_sha256": "af03f2cb947f06fee322220b4fe8b5711ab7ea18d3b6244f768ab77fbb83be50",
+        "frozen_version": 1,
+        "old_snapshot_still_identical_after_unlock_edit": true,
+        "source_ids": {
+          "DP_16492b6e08481bdf0454eef5": "DP_16492b6e08481bdf0454eef5",
+          "DP_40d88775aa64145ff498396a": "DP_40d88775aa64145ff498396a",
+          "DP_63be4c913cfec0b5269aac84": "DP_40d88775aa64145ff498396a",
+          "DP_d9285ffce7c8b53a16699d48": "DP_d9285ffce7c8b53a16699d48"
+        },
+        "weight_primary_sources": 2,
+        "weight_source_documents": [
+          "D22398f221db32577748b",
+          "D3c0fe169bef6fb3e57d9"
+        ]
+      },
+      "scenario": "scenario-03-legacy-frozen",
+      "study": "R03-SYN-03",
+      "validation": {
+        "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+        "contract_version": "registry-contract/2.0",
+        "counts": {
+          "links": 4,
+          "mappings": 0,
+          "points": 3,
+          "primary_links": 4,
+          "provisional_points": 4,
+          "scenes": 2,
+          "sources": 10
+        },
+        "empty_mapping_points": [
+          "DP_16492b6e08481bdf0454eef5",
+          "DP_40d88775aa64145ff498396a",
+          "DP_d9285ffce7c8b53a16699d48"
+        ],
+        "frozen_version": 1,
+        "primary_source_identities": 4,
+        "rules": [
+          "RULE:BLOCK_LINK_V1",
+          "RULE:SCENE_CONTEXT_V1",
+          "RULE:SOURCE_IDENTITY_V1",
+          "RULE:SUBMISSION_DECISION_V1",
+          "SYSTEM:CRF_RULES_V1"
+        ],
+        "source_identities": 10,
+        "status": "PASS",
+        "study": "R03-SYN-03",
+        "submitted_points": []
+      }
+    }
+  ],
+  "synthetic_inputs": {
+    "合成-01-两访视体重.docx": {
+      "bytes": 36655,
+      "sha256": "1ad4ddcd3087824e59a0484b2b8d5a454951a0d07427fd2cc170a76448a66cc0"
+    },
+    "合成-02-矩阵多来源与链接选项.docx": {
+      "bytes": 36825,
+      "sha256": "9cf51ffd98fd2d4a0142a34f7671b6526227c72961e6be1df0401dc4bdf99550"
+    },
+    "合成-03A-生命体征.docx": {
+      "bytes": 36725,
+      "sha256": "6af0531f4b6179182a6d148ab9bc44fb2925afce0c69d16001913a151a91f16d"
+    },
+    "合成-03B-随访体重.docx": {
+      "bytes": 36680,
+      "sha256": "1dc409d4b86b0346bdb27c25ee8eb50d8380efd0904917173f97f7e1890a2536"
+    }
+  }
+}

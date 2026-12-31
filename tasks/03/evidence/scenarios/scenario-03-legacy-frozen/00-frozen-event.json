@@ -1,0 +1,10 @@
+{
+  "action": "FREEZE",
+  "actor": "DM",
+  "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+  "created": "2026-12-31 06:00:22",
+  "reason": "核查完毕冻结 V1",
+  "sha256": "af03f2cb947f06fee322220b4fe8b5711ab7ea18d3b6244f768ab77fbb83be50",
+  "study": "R03-SYN-03",
+  "version": 1
+}

@@ -1,0 +1,317 @@
+# Room03 CLI 复现日志 2026-12-31 14:01:15 +0800
+PYTHONPATH=clinical-crf-to-cdisc; python -B -m crf.contracts ...
+=== scenario-01-two-visits: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-01",
+    "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+    "frozen_version": null,
+    "counts": {
+      "points": 1,
+      "provisional_points": 1,
+      "scenes": 2,
+      "sources": 5,
+      "links": 2,
+      "primary_links": 2,
+      "mappings": 0
+    },
+    "source_identities": 5,
+    "primary_source_identities": 2,
+    "empty_mapping_points": [
+      "DP_44483df97b13c4853f6b9e98"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 5,
+    "after_count": 5,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 2,
+    "primary_after_count": 2,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-01-two-visits: export ===
+{
+  "diff": {
+    "before_count": 5,
+    "after_count": 5,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 2,
+    "primary_after_count": 2,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-01-two-visits: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-01",
+  "batch": "1158094ea145712ec15f1944a533f1a20d374a648e440543e7e0af1f78c31675",
+  "frozen_version": null,
+  "counts": {
+    "points": 1,
+    "provisional_points": 1,
+    "scenes": 2,
+    "sources": 5,
+    "links": 2,
+    "primary_links": 2,
+    "mappings": 0
+  },
+  "source_identities": 5,
+  "primary_source_identities": 2,
+  "empty_mapping_points": [
+    "DP_44483df97b13c4853f6b9e98"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-01-two-visits: diff ===
+{
+  "before_count": 5,
+  "after_count": 5,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 2,
+  "primary_after_count": 2,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== scenario-02-scene-multi-source: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-02",
+    "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+    "frozen_version": null,
+    "counts": {
+      "points": 2,
+      "provisional_points": 2,
+      "scenes": 3,
+      "sources": 11,
+      "links": 9,
+      "primary_links": 3,
+      "mappings": 0
+    },
+    "source_identities": 11,
+    "primary_source_identities": 3,
+    "empty_mapping_points": [
+      "DP_2dc7736d1078b8ff88685d0c",
+      "DP_836ec40ae2dde44bf7b985e1"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 11,
+    "after_count": 11,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 3,
+    "primary_after_count": 3,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-02-scene-multi-source: export ===
+{
+  "diff": {
+    "before_count": 11,
+    "after_count": 11,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 3,
+    "primary_after_count": 3,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-02-scene-multi-source: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-02",
+  "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+  "frozen_version": null,
+  "counts": {
+    "points": 2,
+    "provisional_points": 2,
+    "scenes": 3,
+    "sources": 11,
+    "links": 9,
+    "primary_links": 3,
+    "mappings": 0
+  },
+  "source_identities": 11,
+  "primary_source_identities": 3,
+  "empty_mapping_points": [
+    "DP_2dc7736d1078b8ff88685d0c",
+    "DP_836ec40ae2dde44bf7b985e1"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-02-scene-multi-source: diff ===
+{
+  "before_count": 11,
+  "after_count": 11,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 3,
+  "primary_after_count": 3,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== scenario-03-legacy-frozen: migrate ===
+{
+  "report": {
+    "contract_version": "registry-contract/2.0",
+    "study": "R03-SYN-03",
+    "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+    "frozen_version": null,
+    "counts": {
+      "points": 3,
+      "provisional_points": 4,
+      "scenes": 2,
+      "sources": 10,
+      "links": 4,
+      "primary_links": 4,
+      "mappings": 0
+    },
+    "source_identities": 10,
+    "primary_source_identities": 4,
+    "empty_mapping_points": [
+      "DP_16492b6e08481bdf0454eef5",
+      "DP_40d88775aa64145ff498396a",
+      "DP_d9285ffce7c8b53a16699d48"
+    ],
+    "submitted_points": [],
+    "rules": [
+      "RULE:BLOCK_LINK_V1",
+      "RULE:SCENE_CONTEXT_V1",
+      "RULE:SOURCE_IDENTITY_V1",
+      "RULE:SUBMISSION_DECISION_V1",
+      "SYSTEM:CRF_RULES_V1"
+    ],
+    "status": "PASS"
+  },
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-03-legacy-frozen: export ===
+{
+  "diff": {
+    "before_count": 10,
+    "after_count": 10,
+    "added": [],
+    "removed": [],
+    "equal": true,
+    "primary_before_count": 4,
+    "primary_after_count": 4,
+    "primary_added": [],
+    "primary_removed": [],
+    "primary_equal": true
+  }
+}
+=== scenario-03-legacy-frozen: validate ===
+{
+  "contract_version": "registry-contract/2.0",
+  "study": "R03-SYN-03",
+  "batch": "d935e985386a79fe060cddf8d21d78cb44560a6f0bbc4228a9aa8a568175598d",
+  "frozen_version": null,
+  "counts": {
+    "points": 3,
+    "provisional_points": 4,
+    "scenes": 2,
+    "sources": 10,
+    "links": 4,
+    "primary_links": 4,
+    "mappings": 0
+  },
+  "source_identities": 10,
+  "primary_source_identities": 4,
+  "empty_mapping_points": [
+    "DP_16492b6e08481bdf0454eef5",
+    "DP_40d88775aa64145ff498396a",
+    "DP_d9285ffce7c8b53a16699d48"
+  ],
+  "submitted_points": [],
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "status": "PASS"
+}
+=== scenario-03-legacy-frozen: diff ===
+{
+  "before_count": 10,
+  "after_count": 10,
+  "added": [],
+  "removed": [],
+  "equal": true,
+  "primary_before_count": 4,
+  "primary_after_count": 4,
+  "primary_added": [],
+  "primary_removed": [],
+  "primary_equal": true
+}
+=== negative: validate tampered dangling ===
+DANGLING_REFERENCE: link.LK_b2766374044bfa8b8e74.source_id -> SRC_dangling
+(exit=1 预期报错)

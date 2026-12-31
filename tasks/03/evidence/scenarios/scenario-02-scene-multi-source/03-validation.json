@@ -1,0 +1,30 @@
+{
+  "batch": "dc7a8d1dddfbfe2418c2caa940e364dac4a2d3eeae0f38283281fa792df1140a",
+  "contract_version": "registry-contract/2.0",
+  "counts": {
+    "links": 9,
+    "mappings": 0,
+    "points": 2,
+    "primary_links": 3,
+    "provisional_points": 2,
+    "scenes": 3,
+    "sources": 11
+  },
+  "empty_mapping_points": [
+    "DP_2dc7736d1078b8ff88685d0c",
+    "DP_836ec40ae2dde44bf7b985e1"
+  ],
+  "frozen_version": null,
+  "primary_source_identities": 3,
+  "rules": [
+    "RULE:BLOCK_LINK_V1",
+    "RULE:SCENE_CONTEXT_V1",
+    "RULE:SOURCE_IDENTITY_V1",
+    "RULE:SUBMISSION_DECISION_V1",
+    "SYSTEM:CRF_RULES_V1"
+  ],
+  "source_identities": 11,
+  "status": "PASS",
+  "study": "R03-SYN-02",
+  "submitted_points": []
+}

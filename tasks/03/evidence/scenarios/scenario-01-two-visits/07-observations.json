@@ -1,0 +1,14 @@
+{
+  "canonical_points": 1,
+  "empty_mapping_status": [
+    "UNASSESSED"
+  ],
+  "primary_source_locations": [
+    "D52415b3ae334c169aed0#/w:document/w:body/w:p[2]",
+    "D52415b3ae334c169aed0#/w:document/w:body/w:p[4]"
+  ],
+  "visits": [
+    "访视1",
+    "访视2"
+  ]
+}
