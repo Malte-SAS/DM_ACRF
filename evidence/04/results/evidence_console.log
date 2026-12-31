@@ -11,22 +11,28 @@
     "before": {
       "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
-      "sample_crf.doc": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "sample_crf.docx": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "sample_crf_swapped.doc": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "sample_crf_swapped.docx": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "samples.json": "c533bc13017f625184dca83ba38bf4630368423a5da86bd827a80ef6b661efd3"
+      "nonword_ole.doc": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "sample_crf.doc": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "sample_crf.docx": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "sample_crf_swapped.doc": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "sample_crf_swapped.docx": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "samples.json": "05ede5847244360d663ab690f55af9b4660d7894938cbd19d3230da406bcd325",
+      "truncated_magic.doc": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "truncated_partial.doc": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2"
     },
     "after": {
       "corrupt.doc": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "corrupt.docx": "3236533c474ebb62d91a53185d1c66f9591c1a642658c60963129599bc68e4b4",
-      "sample_crf.doc": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "sample_crf.docx": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "sample_crf_swapped.doc": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "sample_crf_swapped.docx": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "samples.json": "c533bc13017f625184dca83ba38bf4630368423a5da86bd827a80ef6b661efd3"
+      "nonword_ole.doc": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "sample_crf.doc": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "sample_crf.docx": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "sample_crf_swapped.doc": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "sample_crf_swapped.docx": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "samples.json": "05ede5847244360d663ab690f55af9b4660d7894938cbd19d3230da406bcd325",
+      "truncated_magic.doc": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "truncated_partial.doc": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2"
     },
-    "count": 6
+    "count": 9
   },
   "04-B": {
     "real_status": [
@@ -58,6 +64,16 @@
     "all_failures_have_no_success_record": true,
     "retry_status": "OK",
     "temp_root_remaining": []
+  },
+  "R04-01": {
+    "malformed_cases": 5,
+    "all_malformed_corrupt_no_converter_call_no_success_record": true,
+    "error_categories": [
+      "CORRUPT_FILE"
+    ],
+    "valid_doc_with_trap_converter": "OK",
+    "valid_doc_converter_disabled": "MISSING_CONVERTER",
+    "valid_docx_direct": "OK"
   },
   "commands": [
     "python -B evidence/04/make_samples.py",

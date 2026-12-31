@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "CORRUPT_FILE",
+  "error_message": "unrecognized or damaged file: invalid Word binary document: directory sector 160 out of range",
+  "filename": "truncated_partial.doc",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "CORRUPT",
+  "extension": "doc",
+  "extension_matches": false,
+  "original_sha256": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+  "original_size": 2048,
+  "parsed_sha256": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+  "conversion": null,
+  "converter_unavailable": false,
+  "temp_cleanup": {
+    "workdir": null,
+    "created": false,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}

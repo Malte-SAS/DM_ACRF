@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "CORRUPT_FILE",
+  "error_message": "unrecognized or damaged file: invalid Word binary document: invalid OLE2 byte order 0x1514",
+  "filename": "corrupt.doc",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "CORRUPT",
+  "extension": "doc",
+  "extension_matches": false,
+  "original_sha256": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+  "original_size": 1057,
+  "parsed_sha256": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+  "conversion": null,
+  "converter_unavailable": false,
+  "temp_cleanup": {
+    "workdir": null,
+    "created": false,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}

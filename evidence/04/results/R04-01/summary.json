@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "case": "truncated-magic-8bytes",
+      "filename": "truncated_magic.doc",
+      "size": 8,
+      "detected": "CORRUPT",
+      "reason": "invalid Word binary document: truncated OLE2 header: 8 bytes < 512",
+      "original_sha256_before": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "original_sha256_after": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "with_trap_converter": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "registry_is_none": true,
+        "manifest_points": 0,
+        "manifest_occurrences": 0,
+        "converter_calls": 0
+      },
+      "converter_disabled": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "converter_unavailable": false,
+        "registry_is_none": true
+      }
+    },
+    {
+      "case": "truncated-partial-2048bytes",
+      "filename": "truncated_partial.doc",
+      "size": 2048,
+      "detected": "CORRUPT",
+      "reason": "invalid Word binary document: directory sector 160 out of range",
+      "original_sha256_before": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+      "original_sha256_after": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+      "with_trap_converter": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "registry_is_none": true,
+        "manifest_points": 0,
+        "manifest_occurrences": 0,
+        "converter_calls": 0
+      },
+      "converter_disabled": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "converter_unavailable": false,
+        "registry_is_none": true
+      }
+    },
+    {
+      "case": "nonword-ole",
+      "filename": "nonword_ole.doc",
+      "size": 5632,
+      "detected": "CORRUPT",
+      "reason": "invalid Word binary document: OLE2 container has no WordDocument stream (not a Word binary document)",
+      "original_sha256_before": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "original_sha256_after": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "with_trap_converter": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "registry_is_none": true,
+        "manifest_points": 0,
+        "manifest_occurrences": 0,
+        "converter_calls": 0
+      },
+      "converter_disabled": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "converter_unavailable": false,
+        "registry_is_none": true
+      }
+    },
+    {
+      "case": "legacy-corrupt-ole",
+      "filename": "corrupt.doc",
+      "size": 1057,
+      "detected": "CORRUPT",
+      "reason": "invalid Word binary document: invalid OLE2 byte order 0x1514",
+      "original_sha256_before": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "original_sha256_after": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
+      "with_trap_converter": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "registry_is_none": true,
+        "manifest_points": 0,
+        "manifest_occurrences": 0,
+        "converter_calls": 0
+      },
+      "converter_disabled": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "converter_unavailable": false,
+        "registry_is_none": true
+      }
+    },
+    {
+      "case": "broken-bytes",
+      "filename": "broken.doc",
+      "size": 6,
+      "detected": "CORRUPT",
+      "reason": "neither OLE2 DOC nor OOXML DOCX magic",
+      "original_sha256_before": "f526795c95399cea27c055c842c3d6ab018ed0fa4f66f701c28ab22dec28237b",
+      "original_sha256_after": "f526795c95399cea27c055c842c3d6ab018ed0fa4f66f701c28ab22dec28237b",
+      "with_trap_converter": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "registry_is_none": true,
+        "manifest_points": 0,
+        "manifest_occurrences": 0,
+        "converter_calls": 0
+      },
+      "converter_disabled": {
+        "status": "FAILED",
+        "error_category": "CORRUPT_FILE",
+        "converter_unavailable": false,
+        "registry_is_none": true
+      }
+    }
+  ],
+  "controls": {
+    "valid_doc_with_trap_converter": {
+      "status": "OK",
+      "error_category": "",
+      "detected": "DOC",
+      "converter_calls": 1,
+      "points": 8
+    },
+    "valid_doc_converter_disabled": {
+      "status": "FAILED",
+      "error_category": "MISSING_CONVERTER",
+      "detected": "DOC",
+      "converter_unavailable": true,
+      "registry_is_none": true
+    },
+    "valid_docx_direct": {
+      "status": "OK",
+      "error_category": "",
+      "detected": "DOCX",
+      "points": 8
+    }
+  }
+}

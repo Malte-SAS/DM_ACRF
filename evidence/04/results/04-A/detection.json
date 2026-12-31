@@ -11,8 +11,8 @@
       "detected": "DOCX",
       "extension": "docx",
       "extension_matches": true,
-      "original_sha256_before": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "original_sha256_after": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "original_sha256_before": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "original_sha256_after": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
       "status": "OK",
       "error_category": "",
       "converter": null,
@@ -28,8 +28,8 @@
       "detected": "DOC",
       "extension": "doc",
       "extension_matches": true,
-      "original_sha256_before": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "original_sha256_after": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "original_sha256_before": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "original_sha256_after": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
       "status": "OK",
       "error_category": "",
       "converter": {
@@ -39,7 +39,7 @@
         "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
       },
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_5d9f3bg8",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_kbftliug",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -50,8 +50,8 @@
       "detected": "DOCX",
       "extension": "doc",
       "extension_matches": false,
-      "original_sha256_before": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "original_sha256_after": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "original_sha256_before": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "original_sha256_after": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
       "status": "OK",
       "error_category": "",
       "converter": null,
@@ -67,8 +67,8 @@
       "detected": "DOC",
       "extension": "docx",
       "extension_matches": false,
-      "original_sha256_before": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "original_sha256_after": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "original_sha256_before": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "original_sha256_after": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
       "status": "OK",
       "error_category": "",
       "converter": {
@@ -78,7 +78,7 @@
         "command": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
       },
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_qwxtgomm",
+        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_e7atom3t",
         "created": true,
         "cleaned": true,
         "remaining": []
@@ -103,17 +103,68 @@
     },
     {
       "filename": "corrupt.doc",
-      "detected": "DOC",
+      "detected": "CORRUPT",
       "extension": "doc",
-      "extension_matches": true,
+      "extension_matches": false,
       "original_sha256_before": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "original_sha256_after": "dbc9a8f077066978647967b34fd780c36534b9891a2b37425d380f32e8e768ad",
       "status": "FAILED",
       "error_category": "CORRUPT_FILE",
       "converter": null,
       "temp_cleanup": {
-        "workdir": "E:\\AI_workbuddy\\spaces\\2026_12_31_10-44-25\\room4\\.tmp\\word_evidence\\dm_acrf_word_y5ky174k",
-        "created": true,
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "truncated_magic.doc",
+      "detected": "CORRUPT",
+      "extension": "doc",
+      "extension_matches": false,
+      "original_sha256_before": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "original_sha256_after": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "truncated_partial.doc",
+      "detected": "CORRUPT",
+      "extension": "doc",
+      "extension_matches": false,
+      "original_sha256_before": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+      "original_sha256_after": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
+        "cleaned": true,
+        "remaining": []
+      }
+    },
+    {
+      "filename": "nonword_ole.doc",
+      "detected": "CORRUPT",
+      "extension": "doc",
+      "extension_matches": false,
+      "original_sha256_before": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "original_sha256_after": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "status": "FAILED",
+      "error_category": "CORRUPT_FILE",
+      "converter": null,
+      "temp_cleanup": {
+        "workdir": null,
+        "created": false,
         "cleaned": true,
         "remaining": []
       }

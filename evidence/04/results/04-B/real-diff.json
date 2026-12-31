@@ -1,12 +1,12 @@
 {
   "left": {
     "filename": "sample_crf.docx",
-    "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+    "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
     "detected_format": "DOCX"
   },
   "right": {
     "filename": "sample_crf.doc",
-    "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+    "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
     "detected_format": "DOC"
   },
   "field_set_diff": {
@@ -37,8 +37,8 @@
     {
       "index": 0,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 1,
@@ -49,8 +49,8 @@
     {
       "index": 1,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 2,
@@ -61,8 +61,8 @@
     {
       "index": 2,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 3,
@@ -73,8 +73,8 @@
     {
       "index": 3,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 4,
@@ -85,8 +85,8 @@
     {
       "index": 4,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 5,
@@ -97,8 +97,8 @@
     {
       "index": 5,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 6,
@@ -109,8 +109,8 @@
     {
       "index": 6,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     },
     {
       "index": 7,
@@ -121,8 +121,8 @@
     {
       "index": 7,
       "column": "original_sha256",
-      "left": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "right": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3"
+      "left": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "right": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a"
     }
   ],
   "source_columns_changed": [

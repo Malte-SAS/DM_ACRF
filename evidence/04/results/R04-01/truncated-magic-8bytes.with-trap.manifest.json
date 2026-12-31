@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "CORRUPT_FILE",
+  "error_message": "unrecognized or damaged file: invalid Word binary document: truncated OLE2 header: 8 bytes < 512",
+  "filename": "truncated_magic.doc",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "CORRUPT",
+  "extension": "doc",
+  "extension_matches": false,
+  "original_sha256": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+  "original_size": 8,
+  "parsed_sha256": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+  "conversion": null,
+  "converter_unavailable": false,
+  "temp_cleanup": {
+    "workdir": null,
+    "created": false,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}

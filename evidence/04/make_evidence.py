@@ -10,6 +10,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "clinical-crf-to-cdisc"))
@@ -74,6 +75,9 @@ def main() -> None:
         "sample_crf_swapped.docx",
         "corrupt.docx",
         "corrupt.doc",
+        "truncated_magic.doc",
+        "truncated_partial.doc",
+        "nonword_ole.doc",
     ):
         data, digest = read_sample(name)
         info = detect_format(data, name)
@@ -216,6 +220,101 @@ def main() -> None:
         },
     )
 
+    # ---------- R04-01：截断/非 Word OLE 在调用转换器前判 CORRUPT ----------
+    trap = ScriptedConverter(
+        "ok",
+        payload_bytes=docx_bytes,
+        info=ConverterInfo("trap", "simulated", "1.0", "scripted:trap"),
+    )
+    malformed_inputs = [
+        ("truncated-magic-8bytes", (SAMPLES / "truncated_magic.doc").read_bytes(), "truncated_magic.doc"),
+        ("truncated-partial-2048bytes", (SAMPLES / "truncated_partial.doc").read_bytes(), "truncated_partial.doc"),
+        ("nonword-ole", (SAMPLES / "nonword_ole.doc").read_bytes(), "nonword_ole.doc"),
+        ("legacy-corrupt-ole", (SAMPLES / "corrupt.doc").read_bytes(), "corrupt.doc"),
+        ("broken-bytes", b"broken", "broken.doc"),
+    ]
+    r01_cases = []
+    for case_id, data, filename in malformed_inputs:
+        before_hash = sha256_bytes(data)
+        calls_before = len(trap.calls)
+        with_trap = import_word(data, filename, STUDY, converter=trap, temp_root=TEMP_ROOT)
+        trap_calls = len(trap.calls) - calls_before
+        with patch("crf.import_word.importer.discover_converter", return_value=None):
+            disabled = import_word(data, filename, STUDY)
+        info = detect_format(data, filename)
+        r01_cases.append(
+            {
+                "case": case_id,
+                "filename": filename,
+                "size": len(data),
+                "detected": info.detected,
+                "reason": info.reason,
+                "original_sha256_before": before_hash,
+                "original_sha256_after": sha256_bytes(data),
+                "with_trap_converter": {
+                    "status": with_trap.status,
+                    "error_category": with_trap.error_category,
+                    "registry_is_none": with_trap.registry is None,
+                    "manifest_points": with_trap.manifest()["points"],
+                    "manifest_occurrences": with_trap.manifest()["occurrences"],
+                    "converter_calls": trap_calls,
+                },
+                "converter_disabled": {
+                    "status": disabled.status,
+                    "error_category": disabled.error_category,
+                    "converter_unavailable": disabled.converter_unavailable,
+                    "registry_is_none": disabled.registry is None,
+                },
+            }
+        )
+        write_manifest(with_trap, RESULTS / "R04-01" / f"{case_id}.with-trap.manifest.json")
+        write_manifest(disabled, RESULTS / "R04-01" / f"{case_id}.converter-disabled.manifest.json")
+
+    calls_before = len(trap.calls)
+    valid_doc_trap = import_word(doc_bytes, "sample_crf.doc", STUDY, converter=trap, temp_root=TEMP_ROOT)
+    valid_doc_trap_calls = len(trap.calls) - calls_before
+    with patch("crf.import_word.importer.discover_converter", return_value=None):
+        valid_doc_missing = import_word(doc_bytes, "sample_crf.doc", STUDY)
+    valid_docx = import_word(docx_bytes, "sample_crf.docx", STUDY)
+    r01_control = {
+        "valid_doc_with_trap_converter": {
+            "status": valid_doc_trap.status,
+            "error_category": valid_doc_trap.error_category,
+            "detected": valid_doc_trap.detection.detected,
+            "converter_calls": valid_doc_trap_calls,
+            "points": valid_doc_trap.manifest()["points"],
+        },
+        "valid_doc_converter_disabled": {
+            "status": valid_doc_missing.status,
+            "error_category": valid_doc_missing.error_category,
+            "detected": valid_doc_missing.detection.detected,
+            "converter_unavailable": valid_doc_missing.converter_unavailable,
+            "registry_is_none": valid_doc_missing.registry is None,
+        },
+        "valid_docx_direct": {
+            "status": valid_docx.status,
+            "error_category": valid_docx.error_category,
+            "detected": valid_docx.detection.detected,
+            "points": valid_docx.manifest()["points"],
+        },
+    }
+    dump("R04-01/summary.json", {"cases": r01_cases, "controls": r01_control})
+    r01_ok = all(
+        c["detected"] == "CORRUPT"
+        and c["original_sha256_before"] == c["original_sha256_after"]
+        and c["with_trap_converter"]["status"] == STATUS_FAILED
+        and c["with_trap_converter"]["error_category"] == ERROR_CORRUPT_FILE
+        and c["with_trap_converter"]["registry_is_none"]
+        and c["with_trap_converter"]["manifest_points"] == 0
+        and c["with_trap_converter"]["manifest_occurrences"] == 0
+        and c["with_trap_converter"]["converter_calls"] == 0
+        and c["converter_disabled"]["status"] == STATUS_FAILED
+        and c["converter_disabled"]["error_category"] == ERROR_CORRUPT_FILE
+        and c["converter_disabled"]["registry_is_none"]
+        and c["converter_disabled"]["converter_unavailable"] is False
+        for c in r01_cases
+    )
+
     after_hashes = {
         p.name: sha256_bytes(p.read_bytes())
         for p in sorted(SAMPLES.iterdir())
@@ -252,6 +351,17 @@ def main() -> None:
                 ),
                 "retry_status": retry.status,
                 "temp_root_remaining": [p.name for p in TEMP_ROOT.iterdir()],
+            },
+            "R04-01": {
+                "malformed_cases": len(r01_cases),
+                "all_malformed_corrupt_no_converter_call_no_success_record": r01_ok,
+                "error_categories": sorted(
+                    {c["with_trap_converter"]["error_category"] for c in r01_cases}
+                    | {c["converter_disabled"]["error_category"] for c in r01_cases}
+                ),
+                "valid_doc_with_trap_converter": valid_doc_trap.status,
+                "valid_doc_converter_disabled": valid_doc_missing.error_category,
+                "valid_docx_direct": valid_docx.status,
             },
             "commands": commands,
         },

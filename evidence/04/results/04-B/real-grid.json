@@ -62,8 +62,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_2e646d4853f39069f5b3",
@@ -79,8 +79,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "访视评估",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_e42efcbbf07b9f59a055",
@@ -96,8 +96,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "检查项目",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_45c313f73132a5ea5552",
@@ -113,8 +113,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "筛选期",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_7b11a2ca56ce182e7ea5",
@@ -130,8 +130,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "基线期",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_b3210befe0fe7428f068",
@@ -147,8 +147,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "治疗结束",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_ded6f48735a66768f355",
@@ -164,8 +164,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "体重（kg） | ___ ___ ___",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     },
     {
       "DP_ID": "DP_4159dc695ae38f40d040",
@@ -184,8 +184,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "是否用药 ○是 ○否 |   ",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[4]/w:tc[1]/w:p",
-      "original_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
-      "parsed_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "original_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
+      "parsed_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     }
   ],
   "source_trace_doc": [
@@ -203,8 +203,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[1]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_2e646d4853f39069f5b3",
@@ -220,8 +220,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "访视评估",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_e42efcbbf07b9f59a055",
@@ -237,8 +237,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "检查项目",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_45c313f73132a5ea5552",
@@ -254,8 +254,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "筛选期",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_7b11a2ca56ce182e7ea5",
@@ -271,8 +271,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "基线期",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_b3210befe0fe7428f068",
@@ -288,8 +288,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "治疗结束",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_ded6f48735a66768f355",
@@ -305,8 +305,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "体重（kg） | ___ ___ ___",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     },
     {
       "DP_ID": "DP_4159dc695ae38f40d040",
@@ -325,8 +325,8 @@
       "SOURCE_PAGE": 1,
       "SOURCE_PROMPT": "是否用药 ○是 ○否 |   ",
       "LOCATION": "/w:document/w:body/w:tbl/w:tr[4]/w:tc[1]/w:p",
-      "original_sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
-      "parsed_sha256": "eaa43d1d20eccf44ce46c61a66545b4e4d71da8fb869d474f2440517a983a800"
+      "original_sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
+      "parsed_sha256": "45542134a4b48eda1e03de6205ac25ae28a117f53115d4bbed7e022ac6278502"
     }
   ]
 }

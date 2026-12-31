@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +62,65 @@ finally {
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def build_minimal_ole(streams: dict[str, bytes]) -> bytes:
+    """构造结构合法的极简 OLE2/CFB 文件（单 FAT + 单目录扇区，供非 Word OLE 反例使用）。"""
+    sector = 512
+
+    def pad(payload: bytes) -> bytes:
+        size = max(4096, ((len(payload) + sector - 1) // sector) * sector)
+        return payload + b"\x00" * (size - len(payload))
+
+    padded = [(name, pad(payload)) for name, payload in streams.items()]
+    fat = [0xFFFFFFFD, 0xFFFFFFFE]  # sector 0 = FAT, sector 1 = directory
+    starts: list[int] = []
+    cursor = 2
+    for _name, blob in padded:
+        count = len(blob) // sector
+        if cursor + count > 128:
+            raise ValueError("sample too large for a single FAT sector")
+        starts.append(cursor)
+        for i in range(count):
+            fat.append(0xFFFFFFFE if i == count - 1 else cursor + i + 1)
+        cursor += count
+    fat.extend([0xFFFFFFFF] * (128 - len(fat)))
+    fat_bytes = struct.pack("<128I", *fat)
+
+    def entry(name: str, obj_type: int, start: int, size: int, right: int = 0xFFFFFFFF) -> bytes:
+        raw = bytearray(128)
+        encoded = name.encode("utf-16-le") + b"\x00\x00"
+        raw[: len(encoded)] = encoded
+        struct.pack_into("<H", raw, 64, len(encoded))
+        raw[66] = obj_type
+        raw[67] = 1
+        struct.pack_into("<III", raw, 68, 0xFFFFFFFF, right, 0xFFFFFFFF)
+        struct.pack_into("<II", raw, 116, start, size)
+        return bytes(raw)
+
+    root = bytearray(entry("Root Entry", 5, 0xFFFFFFFE, 0))
+    struct.pack_into("<I", root, 76, 1 if padded else 0xFFFFFFFF)
+    entries = [bytes(root)]
+    for idx, ((name, blob), start) in enumerate(zip(padded, starts)):
+        right = idx + 2 if idx + 1 < len(padded) else 0xFFFFFFFF
+        entries.append(entry(name, 2, start, len(blob), right=right))
+    dir_bytes = b"".join(entries) + b"\x00" * (sector - 128 * len(entries))
+
+    header = bytearray(512)
+    header[:8] = _OLE_MAGIC
+    struct.pack_into("<HHHHH", header, 24, 0x003E, 3, 0xFFFE, 9, 6)
+    struct.pack_into("<I", header, 40, 0)
+    struct.pack_into("<I", header, 44, 1)
+    struct.pack_into("<I", header, 48, 1)
+    struct.pack_into("<I", header, 56, 4096)
+    struct.pack_into("<I", header, 60, 0xFFFFFFFE)
+    struct.pack_into("<I", header, 68, 0xFFFFFFFE)
+    struct.pack_into("<I", header, 72, 0)
+    struct.pack_into("<109I", header, 76, 0, *([0xFFFFFFFF] * 108))
+    return bytes(header) + fat_bytes + dir_bytes + b"".join(blob for _n, blob in padded)
 
 
 def build_docx() -> bytes:
@@ -148,13 +208,23 @@ def main() -> None:
         + b"CORRUPT_OLE2_SECTOR_TABLE"
     )
 
+    # R04-01 反例：截断 OLE（仅魔数 / 真实 DOC 截断）与非 Word 的合法 OLE 容器
+    truncated_magic = OUT / "truncated_magic.doc"
+    truncated_magic.write_bytes(_OLE_MAGIC)
+    truncated_partial = OUT / "truncated_partial.doc"
+    truncated_partial.write_bytes(doc_bytes[:2048])
+    nonword_ole = OUT / "nonword_ole.doc"
+    nonword_ole.write_bytes(build_minimal_ole({"Workbook": b"non-word ole payload"}))
+
     files = {}
     for path in sorted(OUT.iterdir()):
-        if path.is_file():
+        if path.is_file() and path.name != "samples.json":
             files[path.name] = {
                 "sha256": sha(path.read_bytes()),
                 "size": path.stat().st_size,
-                "source": "synthetic" if path.name.startswith(("sample_crf", "corrupt")) else "unknown",
+                "source": "synthetic"
+                if path.name.startswith(("sample_crf", "corrupt", "truncated", "nonword"))
+                else "unknown",
             }
     meta = {
         "schema": "dm-acrf/import-word/samples/1.0",
@@ -163,6 +233,7 @@ def main() -> None:
             "本机 Word COM 只读打开临时副本并 SaveAs2 Format=0 生成 sample_crf.doc（Word 97-2003 二进制 DOC）",
             "互换扩展名生成 sample_crf_swapped.doc / sample_crf_swapped.docx（字节不变）",
             "构造 corrupt.docx（ZIP 魔数但无 OOXML 部件）与 corrupt.doc（OLE2 魔数但截断）",
+            "R04-01 构造 truncated_magic.doc（仅 8 字节 OLE2 魔数）、truncated_partial.doc（合法 DOC 截断至 2048 字节）、nonword_ole.doc（合法 OLE2 容器仅含 Workbook 流，非 Word 文档）",
             "逐一记录 SHA-256；生成前后核对源字节哈希不变",
         ],
         "dependencies": {

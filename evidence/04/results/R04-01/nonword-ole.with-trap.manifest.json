@@ -1,0 +1,30 @@
+{
+  "schema": "dm-acrf/import-word/manifest/1.0",
+  "status": "FAILED",
+  "error_category": "CORRUPT_FILE",
+  "error_message": "unrecognized or damaged file: invalid Word binary document: OLE2 container has no WordDocument stream (not a Word binary document)",
+  "filename": "nonword_ole.doc",
+  "study": "ROOM04-SYN-001",
+  "detected_format": "CORRUPT",
+  "extension": "doc",
+  "extension_matches": false,
+  "original_sha256": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+  "original_size": 5632,
+  "parsed_sha256": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+  "conversion": null,
+  "converter_unavailable": false,
+  "temp_cleanup": {
+    "workdir": null,
+    "created": false,
+    "cleaned": true,
+    "remaining": []
+  },
+  "points": 0,
+  "occurrences": 0,
+  "field_set": [],
+  "visits": [],
+  "units": [],
+  "options": [],
+  "issues": [],
+  "source_trace": []
+}

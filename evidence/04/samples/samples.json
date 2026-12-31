@@ -5,6 +5,7 @@
     "本机 Word COM 只读打开临时副本并 SaveAs2 Format=0 生成 sample_crf.doc（Word 97-2003 二进制 DOC）",
     "互换扩展名生成 sample_crf_swapped.doc / sample_crf_swapped.docx（字节不变）",
     "构造 corrupt.docx（ZIP 魔数但无 OOXML 部件）与 corrupt.doc（OLE2 魔数但截断）",
+    "R04-01 构造 truncated_magic.doc（仅 8 字节 OLE2 魔数）、truncated_partial.doc（合法 DOC 截断至 2048 字节）、nonword_ole.doc（合法 OLE2 容器仅含 Workbook 流，非 Word 文档）",
     "逐一记录 SHA-256；生成前后核对源字节哈希不变"
   ],
   "dependencies": {
@@ -14,7 +15,7 @@
       "converter": "word-com",
       "version": "16.0",
       "format": 0,
-      "input_sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708"
+      "input_sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f"
     }
   },
   "files": {
@@ -28,30 +29,40 @@
       "size": 57,
       "source": "synthetic"
     },
+    "nonword_ole.doc": {
+      "sha256": "4868206bead98be69c273841b55cdf75f84505697bf01efc0e46129ad2aae325",
+      "size": 5632,
+      "source": "synthetic"
+    },
     "sample_crf.doc": {
-      "sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
       "size": 85504,
       "source": "synthetic"
     },
     "sample_crf.docx": {
-      "sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
       "size": 36950,
       "source": "synthetic"
     },
     "sample_crf_swapped.doc": {
-      "sha256": "1fe491c605138f006f48965598a9362e2c1959e38f20a073856739c350a4c708",
+      "sha256": "45ea11cc9f9d96935b60bf7381ce909c55bba261be61251e31f131a700afde6f",
       "size": 36950,
       "source": "synthetic"
     },
     "sample_crf_swapped.docx": {
-      "sha256": "156eaef578a38d6d5a99958e61738b32540e5dde97296ebb488010a7091ae7b3",
+      "sha256": "21e2dc49759671fd7efc37d98b5619f38e5949c3fdf3ba35863059f5b3c0028a",
       "size": 85504,
       "source": "synthetic"
     },
-    "samples.json": {
-      "sha256": "c5ab864baa921a60fe4dcb92201162f6186e052cb7dbae6c65bf54d369489b04",
-      "size": 2096,
-      "source": "unknown"
+    "truncated_magic.doc": {
+      "sha256": "6dda1524c96123bdeaba431bb8bcf4eaae977606559d411919ffdda50edf3efe",
+      "size": 8,
+      "source": "synthetic"
+    },
+    "truncated_partial.doc": {
+      "sha256": "0fbbfded9e88cbf12a09aa86e44cff9637a44184f639574157654b38274f21c2",
+      "size": 2048,
+      "source": "synthetic"
     }
   }
 }
