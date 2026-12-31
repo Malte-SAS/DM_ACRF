@@ -89,4 +89,4 @@ clinical-crf-to-cdisc/tests/test_workflow.py::test_reject PASSED         [ 96%]
 clinical-crf-to-cdisc/tests/test_workflow.py::test_study_ui PASSED       [ 97%]
 tests/baseline/test_isolation.py::test_shared_rejected PASSED            [ 98%]
 tests/baseline/test_isolation.py::test_parallel PASSED                   [100%]
-============================= 90 passed in 24.83s =============================
+============================= 90 passed in 24.86s =============================
