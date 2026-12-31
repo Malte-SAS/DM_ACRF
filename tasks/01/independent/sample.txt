@@ -1,0 +1,7 @@
+3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)] 3.50.4 49 nodes and dependency versions matched
+unchanged {'A-Matrix.docx': '7c5c39b0afae824db6b363ca29fe86ca86e56439d63b9e1f1ee38670402c4b6b', 'B-Visit.docx': '0240c4f042a139bcd6f293863423507369e4b3f2f052cc5568cc6c80b0151d51'}
+{"study": "ROOM01-A", "pid": 26860, "database": "C:\\Users\\mingxuan.cheng\\.codex-openai\\worktrees\\r01-audit-1231\\DM_ACRF\\.venv\\review01-_6p8c1_n\\ROOM01-A\\study.sqlite", "history": [2, 3], "weights_before": ["体重", "体重"], "weights_after": ["体重（复核）", "体重"]}
+SQL [('ROOM01-A',)] 3
+{"study": "ROOM01-B", "pid": 17520, "database": "C:\\Users\\mingxuan.cheng\\.codex-openai\\worktrees\\r01-audit-1231\\DM_ACRF\\.venv\\review01-_6p8c1_n\\ROOM01-B\\study.sqlite", "history": [2, 2], "weights_before": ["体重", "体重"], "weights_after": ["体重", "体重"]}
+SQL [('ROOM01-B',)] 2
+PASS
