@@ -139,14 +139,18 @@ _WORD_COM_PS = r"""
 param([string]$InPath, [string]$OutPath)
 $ErrorActionPreference = 'Stop'
 $OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$before = @(Get-Process WINWORD -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
 $word = $null
 $doc = $null
+$newPids = @()
 try {
   $word = New-Object -ComObject Word.Application
   $word.Visible = $false
   $word.DisplayAlerts = 0
   $word.AutomationSecurity = 3
   $version = [string]$word.Version
+  $after = @(Get-Process WINWORD -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+  $newPids = @($after | Where-Object { $before -notcontains $_ })
   $doc = $word.Documents.Open($InPath, $false, $true)
   $doc.SaveAs2($OutPath, 16)
   Write-Output ("CONVERTER_VERSION=" + $version)
@@ -156,6 +160,16 @@ finally {
   if ($word -ne $null) {
     try { $word.Quit(0) } catch {}
     try { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null } catch {}
+  }
+  [GC]::Collect()
+  [GC]::WaitForPendingFinalizers()
+  foreach ($np in $newPids) {
+    try {
+      $p = Get-Process -Id $np -ErrorAction Stop
+      if ($p.ProcessName -eq 'WINWORD' -and [string]::IsNullOrWhiteSpace($p.MainWindowTitle)) {
+        Stop-Process -Id $np -Force -Confirm:$false -ErrorAction Stop
+      }
+    } catch {}
   }
 }
 """
