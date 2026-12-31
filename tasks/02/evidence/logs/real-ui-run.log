@@ -1,0 +1,409 @@
+removed previous runtime db file: study-review.sqlite
+Room02 real-UI evidence run started 2026-12-31 11:53:10 target=http://127.0.0.1:8512
+
+==================== S1 合并路径 / UAT-R02-MERGE ====================
+
+[S1 合并路径] 01-init-same-name | study=UAT-R02-MERGE | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 01-init-same-name.png (1440x1000)
+  state: 01-init-same-name.json | pending=2 points=4 rows=8 history=2 versions=[] locked=False
+  note: 初始：仅两条体重同名待审，身高与测量日期规则通过，历史仅两条规则记录
+  [OK] 卡片标题为 同名判断：体重
+  [OK] 卡片同时展示疑问与建议
+  [OK] 并排展示两侧文件
+  [OK] 并排展示两侧单位与原文（含筛选期/基线期/治疗结束）
+  [OK] 默认隐藏技术标识（无 DP_、无 xpath）
+  [OK] 待审问题下拉恰有 2 张同名判断卡片
+  [OK] 历史 2 条，操作人均为 SYSTEM:CRF_RULES_V1
+  [OK] 候选仅体重，2 个候选点
+  [OK] 未选保留项时提示：请先明确保留哪一条记录
+
+[S1 合并路径] 02a-merge-retain-required | study=UAT-R02-MERGE | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 02a-merge-retain-required.png (1440x1000)
+  state: 02a-merge-retain-required.json | pending=2 points=4 rows=8 history=2 versions=[] locked=False
+  note: 阻止：未明确保留项，未产生任何变更
+  [OK] 未填审核人/依据时提示：请填写审核人和依据，二者均不得为空
+
+[S1 合并路径] 02b-merge-actor-required | study=UAT-R02-MERGE | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 02b-merge-actor-required.png (1440x1000)
+  state: 02b-merge-actor-required.json | pending=2 points=4 rows=8 history=2 versions=[] locked=False
+  note: 阻止：未填归并审核人与依据，未产生任何变更
+
+[S1 合并路径] 03-merged-retained-pending | study=UAT-R02-MERGE | UI 需人工/规则通过/人工已审=['1', '2', '0']
+  [OK] UI 指标 [1, 2, 0] 与数据库队列统计 {'需人工': 1, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '2', '0'] 实测 ['1', '2', '0']
+  screenshot: 03-merged-retained-pending.png (1440x1000)
+  state: 03-merged-retained-pending.json | pending=1 points=3 rows=8 history=4 versions=[] locked=False
+  note: 合并后 1/2/0：保留项 A-Matrix 回到待审，B 归并为从属来源；核对四次采集及来源
+  [OK] 卡片显示合并后 4 次采集
+  [OK] 卡片来源显示两份文件
+  [OK] 卡片展示原文：筛选期 · 体重（kg）：___
+  [OK] 卡片展示原文：基线期 · 体重（kg）：（空白）
+  [OK] 卡片展示原文：治疗结束 · 体重（kg）：___
+  [OK] 卡片展示原文：体重：___ kg
+  [OK] 合并后卡片仍隐藏技术标识
+  [OK] 数据库体重采集 4 条
+  [OK] 4 次采集来自 2 个原始来源数据点
+  [OK] 来源文件为 A×3 + B×1
+  [OK] 逻辑点 3 个、采集 8 行
+  [OK] 保留项 A-Matrix 状态 PENDING、REVISION=2
+  [OK] 待审卡片为保留项 A-Matrix
+  [OK] 保留项归于 A-Matrix 且采集次数为 4
+  [OK] 来源映射：恰有 1 个来源被归并到保留项
+  [OK] 历史 4 条（2 条规则 + 2 条归并记录）
+  [OK] 两条归并历史均为 REVISION=2
+  [OK] 归并历史分别记录保留项与被归并来源
+  [OK] 历史操作人为归并审核人 DM-张
+  [OK] 合并后卡片状态为 归并后待审（保留项回到待审，非人工修订）
+  [OK] 卡片数据状态为 归并后待审
+  [OK] 卡片疑问提示核对保留项的全部采集与来源
+
+[S1 合并路径] 04-merge-confirmed | study=UAT-R02-MERGE | UI 需人工/规则通过/人工已审=['0', '2', '1']
+  [OK] UI 指标 [0, 2, 1] 与数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 1} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '2', '1'] 实测 ['0', '2', '1']
+  screenshot: 04-merge-confirmed.png (1440x1000)
+  state: 04-merge-confirmed.json | pending=0 points=3 rows=8 history=5 versions=[] locked=False
+  note: 确认保留项后 0/2/1：归并后的体重点已人工复核
+  [OK] 保留项 REVIEWED、pending=0
+  [OK] 历史 5 条，最后一条为人工确认
+
+==================== S2 独立路径 / UAT-R02-INDEP ====================
+
+[S2 独立路径] 05a-indep-before | study=UAT-R02-INDEP | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 05a-indep-before.png (1440x1000)
+  state: 05a-indep-before.json | pending=2 points=4 rows=8 history=2 versions=[] locked=False
+  note: 独立路径起点：2/2/0
+  [OK] 初始 2 张待审问题
+
+[S2 独立路径] 05b-indep-first-confirmed | study=UAT-R02-INDEP | UI 需人工/规则通过/人工已审=['1', '2', '1']
+  [OK] UI 指标 [1, 2, 1] 与数据库队列统计 {'需人工': 1, '规则通过': 2, '人工已审': 1} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '2', '1'] 实测 ['1', '2', '1']
+  screenshot: 05b-indep-first-confirmed.png (1440x1000)
+  state: 05b-indep-first-confirmed.json | pending=1 points=4 rows=8 history=3 versions=[] locked=False
+  note: 逐条确认第一条后 1/2/1，剩余 1 张卡片仍待审
+  [OK] 剩余待审卡片恰有 1 张
+  [OK] 剩余卡片仍为待审（未联动通过）
+  [OK] 剩余卡片为另一条同名体重
+
+[S2 独立路径] 06-indep-both-confirmed | study=UAT-R02-INDEP | UI 需人工/规则通过/人工已审=['0', '2', '2']
+  [OK] UI 指标 [0, 2, 2] 与数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 2} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '2', '2'] 实测 ['0', '2', '2']
+  screenshot: 06-indep-both-confirmed.png (1440x1000)
+  state: 06-indep-both-confirmed.json | pending=0 points=4 rows=8 history=4 versions=[] locked=False
+  note: 两条分别确认独立后 0/2/2：两个体重概念及来源分别保留
+  [OK] 两个体重概念均为 REVIEWED
+  [OK] 逻辑点 4 个、采集 8 行
+  [OK] 来源映射恒等：未归并，来源各自保留
+  [OK] 4 条体重采集的 DP_ID 与 SOURCE_DP_ID 一致（未合并）
+  [OK] 体重采集分属 2 个独立数据点
+  [OK] 历史 4 条：2 条规则 + 2 条人工独立确认
+
+==================== S3 暂缓路径 / UAT-R02-DEFER ====================
+
+[S3 暂缓路径] 07a-defer-before | study=UAT-R02-DEFER | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 07a-defer-before.png (1440x1000)
+  state: 07a-defer-before.json | pending=2 points=4 rows=8 history=2 versions=[] locked=False
+  note: 暂缓前 2/2/0，历史 2 条
+
+[S3 暂缓路径] 07b-defer-still-pending | study=UAT-R02-DEFER | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 07b-defer-still-pending.png (1440x1000)
+  state: 07b-defer-still-pending.json | pending=2 points=4 rows=8 history=3 versions=[] locked=False
+  note: 暂缓后仍 2/2/0：不计入已审，历史 +1 且原因为 暂缓：…
+  [OK] 1 个体重点 REVISION=2 且仍 PENDING
+  [OK] 历史 3 条，末条为 暂缓：…（DM-周）
+  [OK] 被暂缓卡片状态显示 暂缓待审
+
+[S3 暂缓路径] 08-refresh1-still | study=UAT-R02-DEFER | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 08-refresh1-still.png (1440x1000)
+  state: 08-refresh1-still.json | pending=2 points=4 rows=8 history=3 versions=[] locked=False
+  note: 刷新第 1 次（整页重载+重新导入）后仍 2/2/0，历史不新增
+  [OK] 暂缓点未自动通过、未被改写
+  [OK] 历史仍为 3 条，未新增
+  [OK] 刷新后卡片状态仍为 暂缓待审
+
+[S3 暂缓路径] 09-refresh2-still | study=UAT-R02-DEFER | UI 需人工/规则通过/人工已审=['2', '2', '0']
+  [OK] UI 指标 [2, 2, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 2, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '2', '0'] 实测 ['2', '2', '0']
+  screenshot: 09-refresh2-still.png (1440x1000)
+  state: 09-refresh2-still.json | pending=2 points=4 rows=8 history=3 versions=[] locked=False
+  note: 刷新第 2 次（整页重载+重新导入）后仍 2/2/0，历史不新增
+  [OK] 暂缓点未自动通过、未被改写
+  [OK] 历史仍为 3 条，未新增
+  [OK] 刷新后卡片状态仍为 暂缓待审
+
+==================== S4 合成例（缺单位/选项不明） / UAT-R02-SYNTH ====================
+  选择待审问题 -> 单位缺失｜体重｜合成-缺单位与缺选项.docx（1 次采集）
+
+[S4 合成例（缺单位/选项不明）] 10-synth-default-hidden-tech | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 10-synth-default-hidden-tech.png (1440x1000)
+  state: 10-synth-default-hidden-tech.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 合成输入「体重 ___」「是否用药 □是 □」：初始 2/0/0，默认隐藏技术标识
+  [OK] 体重卡提示核对/填写单位且不猜填
+  [OK] 体重卡展示原文 体重 ___
+  [OK] 当前卡片提供人工填写单位的修订输入
+  [OK] 默认不出现 DP_、SOURCE_XPATH、xpath 路径
+  当前展开区标题=['keyboard_arrow_right 拆分一次采集', 'keyboard_arrow_right 标准版本与来源登记']
+  [OK] 默认不渲染技术标识（追溯用）区
+  [OK] 数据库待审卡恰为单位缺失与选项不明两类
+  [OK] 另一张卡片为 选项不明｜是否用药（标签含 选项不明｜是否用药）
+  [OK] 单位缺失卡字段为 体重
+  [OK] 两类卡片动作均为 修订/暂缓（无归并、无独立确认）
+  [OK] 卡片标签使用业务语言，不含技术标识
+  [OK] 勾选后渲染 技术标识（追溯用） 展开区
+  [OK] 勾选并展开后可见 DP_ID 与 SOURCE_XPATH
+
+[S4 合成例（缺单位/选项不明）] 11-synth-show-tech | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 11-synth-show-tech.png (1440x1000)
+  state: 11-synth-show-tech.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 勾选 显示技术标识（追溯用） 并展开后，可追溯 DP_ID/SOURCE_XPATH；业务区不变
+  [OK] 关闭开关后技术标识再次隐藏（不渲染技术标识区）
+  [OK] 当前卡片为单位缺失：体重
+  [OK] 未填单位时提示：请填写修订后的单位，系统不会代为猜测
+
+[S4 合成例（缺单位/选项不明）] 12-missing-unit-blocked | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 12-missing-unit-blocked.png (1440x1000)
+  state: 12-missing-unit-blocked.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 阻止：未填单位直接保存，提示由人工填写且系统不猜填；点位未变
+  [OK] 草案未写入：体重 UNIT 仍为空、REVISION=1、历史仍 0 条
+
+[S4 合成例（缺单位/选项不明）] 13-unit-revised-pending | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 13-unit-revised-pending.png (1440x1000)
+  state: 13-unit-revised-pending.json | pending=2 points=2 rows=2 history=1 versions=[] locked=False
+  note: 人工填写单位 kg 后 2/0/0：体重变为 修订待审，未自动通过
+  [OK] 体重 UNIT=kg、REVIEW_STATUS=PENDING、REVISION=2
+  [OK] 历史 1 条（人工修订），操作人 DM-赵
+  [OK] 修订后体重卡片状态 修订待审，可继续确认独立或再修订/暂缓
+  [OK] 修订后卡片仍隐藏技术标识
+
+[S4 合成例（缺单位/选项不明）] 14-synth-weight-confirmed | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['1', '0', '1']
+  [OK] UI 指标 [1, 0, 1] 与数据库队列统计 {'需人工': 1, '规则通过': 0, '人工已审': 1} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '0', '1'] 实测 ['1', '0', '1']
+  screenshot: 14-synth-weight-confirmed.png (1440x1000)
+  state: 14-synth-weight-confirmed.json | pending=1 points=2 rows=2 history=2 versions=[] locked=False
+  note: 确认修订后的体重点后 1/0/1；剩余 1 张选项不明卡片
+  [OK] 剩余卡片为 选项不明：是否用药
+  选择待审问题 -> 选项不明｜是否用药｜合成-缺单位与缺选项.docx（1 次采集）
+  选项文本域默认值='是'（仅含已识别到的选项，系统不猜填缺失项）
+  [OK] 选项文本域未预填缺失选项（默认仅含已识别的 1 项 是）
+  [OK] 未选响应类型时提示：请选择响应类型（单选或多选）
+
+[S4 合成例（缺单位/选项不明）] 15-missing-options-type-required | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['1', '0', '1']
+  [OK] UI 指标 [1, 0, 1] 与数据库队列统计 {'需人工': 1, '规则通过': 0, '人工已审': 1} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '0', '1'] 实测 ['1', '0', '1']
+  screenshot: 15-missing-options-type-required.png (1440x1000)
+  state: 15-missing-options-type-required.json | pending=1 points=2 rows=2 history=2 versions=[] locked=False
+  note: 阻止：未选响应类型直接保存，提示先选择单选或多选；点位未变
+  [OK] 仅 1 个选项时提示：至少填写两个选项
+
+[S4 合成例（缺单位/选项不明）] 16-missing-options-one-option-blocked | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['1', '0', '1']
+  [OK] UI 指标 [1, 0, 1] 与数据库队列统计 {'需人工': 1, '规则通过': 0, '人工已审': 1} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '0', '1'] 实测 ['1', '0', '1']
+  screenshot: 16-missing-options-one-option-blocked.png (1440x1000)
+  state: 16-missing-options-one-option-blocked.json | pending=1 points=2 rows=2 history=2 versions=[] locked=False
+  note: 阻止：响应类型=单选但仅 1 个选项，提示至少填写两个选项；点位未变
+  [OK] 草案未写入：是否用药仍 MULTIPLE/[是, 空]/REVISION=1
+
+[S4 合成例（缺单位/选项不明）] 17-options-revised-pending | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['1', '0', '1']
+  [OK] UI 指标 [1, 0, 1] 与数据库队列统计 {'需人工': 1, '规则通过': 0, '人工已审': 1} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '0', '1'] 实测 ['1', '0', '1']
+  screenshot: 17-options-revised-pending.png (1440x1000)
+  state: 17-options-revised-pending.json | pending=1 points=2 rows=2 history=3 versions=[] locked=False
+  note: 人工补全 是/否 并选 单选 后 1/0/1：是否用药 修订待审，未自动通过
+  [OK] 是否用药 RESPONSE_TYPE=SINGLE、RESPONSE_OPTIONS=[是, 否]
+  [OK] 是否用药 PENDING、REVISION=2
+  [OK] 补全后 QC 不再有 OPTIONS_INCOMPLETE
+  [OK] 修订后卡片仍隐藏技术标识
+
+[S4 合成例（缺单位/选项不明）] 18-synth-all-confirmed | study=UAT-R02-SYNTH | UI 需人工/规则通过/人工已审=['0', '0', '2']
+  [OK] UI 指标 [0, 0, 2] 与数据库队列统计 {'需人工': 0, '规则通过': 0, '人工已审': 2} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '0', '2'] 实测 ['0', '0', '2']
+  screenshot: 18-synth-all-confirmed.png (1440x1000)
+  state: 18-synth-all-confirmed.json | pending=0 points=2 rows=2 history=4 versions=[] locked=False
+  note: 两张合成问题卡修订并确认后 0/0/2，pending=0
+  [OK] pending=0、历史 4 条
+
+==================== S5a 冲突阻止归并（单位） / UAT-R02-CONFLICT-UNIT ====================
+  [OK] 卡片明确显示 不能归并
+  [OK] 说明冲突原因：单位不一致
+  [OK] 不提供 确认归并 按钮
+  [OK] 仍提供 独立确认 与 暂缓 动作
+
+[S5a 冲突阻止归并（单位）] 19-conflict-unit-blocked | study=UAT-R02-CONFLICT-UNIT | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 19-conflict-unit-blocked.png (1440x1000)
+  state: 19-conflict-unit-blocked.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 同名冲突（单位）说明原因并阻止归并；仍可独立确认或暂缓
+  [OK] 两张卡片均标记 merge_blocked
+  [OK] 动作列表不含 merge
+  [OK] 卡片数据含冲突原因
+  [OK] 无变更：pending=2、历史 0 条
+  [OK] 所有点仍为 PENDING
+
+==================== S5b 冲突阻止归并（类型） / UAT-R02-CONFLICT-TYPE ====================
+  [OK] 卡片明确显示 不能归并
+  [OK] 说明冲突原因：类型不一致
+  [OK] 不提供 确认归并 按钮
+  [OK] 仍提供 独立确认 与 暂缓 动作
+
+[S5b 冲突阻止归并（类型）] 20-conflict-type-blocked | study=UAT-R02-CONFLICT-TYPE | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 20-conflict-type-blocked.png (1440x1000)
+  state: 20-conflict-type-blocked.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 同名冲突（类型）说明原因并阻止归并；仍可独立确认或暂缓
+  [OK] 两张卡片均标记 merge_blocked
+  [OK] 动作列表不含 merge
+  [OK] 卡片数据含冲突原因
+  [OK] 无变更：pending=2、历史 0 条
+  [OK] 所有点仍为 PENDING
+
+==================== S5c 冲突阻止归并（选项） / UAT-R02-CONFLICT-OPTIONS ====================
+  [OK] 卡片明确显示 不能归并
+  [OK] 说明冲突原因：选项不一致
+  [OK] 不提供 确认归并 按钮
+  [OK] 仍提供 独立确认 与 暂缓 动作
+
+[S5c 冲突阻止归并（选项）] 21-conflict-options-blocked | study=UAT-R02-CONFLICT-OPTIONS | UI 需人工/规则通过/人工已审=['2', '0', '0']
+  [OK] UI 指标 [2, 0, 0] 与数据库队列统计 {'需人工': 2, '规则通过': 0, '人工已审': 0} 一致
+  [OK] snapshot.pending=2 == 需人工 2
+  [OK] 预期指标 ['2', '0', '0'] 实测 ['2', '0', '0']
+  screenshot: 21-conflict-options-blocked.png (1440x1000)
+  state: 21-conflict-options-blocked.json | pending=2 points=2 rows=2 history=0 versions=[] locked=False
+  note: 同名冲突（选项）说明原因并阻止归并；仍可独立确认或暂缓
+  [OK] 两张卡片均标记 merge_blocked
+  [OK] 动作列表不含 merge
+  [OK] 卡片数据含冲突原因
+  [OK] 无变更：pending=2、历史 0 条
+  [OK] 所有点仍为 PENDING
+
+==================== S6 回归（冻结/解锁/身高修订） / UAT-R02-REGRESS ====================
+
+[S6 回归（冻结/解锁/身高修订）] 22-regress-both-independent | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['0', '2', '2']
+  [OK] UI 指标 [0, 2, 2] 与数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 2} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '2', '2'] 实测 ['0', '2', '2']
+  screenshot: 22-regress-both-independent.png (1440x1000)
+  state: 22-regress-both-independent.json | pending=0 points=4 rows=8 history=4 versions=[] locked=False
+  note: 回归前置：两条体重分别独立确认后 0/2/2，可冻结
+  [OK] pending=0、历史 4 条
+
+[S6 回归（冻结/解锁/身高修订）] 23-regress-all-points | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['0', '2', '2']
+  [OK] UI 指标 [0, 2, 2] 与数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 2} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '2', '2'] 实测 ['0', '2', '2']
+  screenshot: 23-regress-all-points.png (1440x1000)
+  state: 23-regress-all-points.json | pending=0 points=4 rows=8 history=4 versions=[] locked=False
+  note: 查看全部记录视图：展示采集场景与版本记录表单
+
+[S6 回归（冻结/解锁/身高修订）] 24-regress-frozen-v1 | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=（冻结视图不显示指标行）
+  [OK] 冻结视图不显示指标行；数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 2}
+  screenshot: 24-regress-frozen-v1.png (1440x1000)
+  state: 24-regress-frozen-v1.json | pending=0 points=4 rows=8 history=4 versions=[1] locked=True
+  note: 冻结 V1：界面提示 当前批次已冻结（冻结视图不显示指标行），批次只读；数据库队列 0/2/2
+  [OK] 数据库 locked=True、versions=[1]
+  [OK] V1 快照 pending=0 且字段为 身高
+  [OK] 版本事件 1 条 FREEZE（DM-王）
+  [OK] 冻结视图提供 解锁并保留历史 按钮
+
+[S6 回归（冻结/解锁/身高修订）] 25-regress-unlocked | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['0', '2', '2']
+  [OK] UI 指标 [0, 2, 2] 与数据库队列统计 {'需人工': 0, '规则通过': 2, '人工已审': 2} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '2', '2'] 实测 ['0', '2', '2']
+  screenshot: 25-regress-unlocked.png (1440x1000)
+  state: 25-regress-unlocked.json | pending=0 points=4 rows=8 history=4 versions=[1] locked=False
+  note: 解锁：保留历史，界面提示没有待审数据点；批次可再次修改
+  [OK] 解锁后 locked=False、历史版本仍为 [1]
+  [OK] 版本事件 FREEZE -> UNLOCK
+  选择数据点 -> A-Matrix.docx · 默认表单 · 身高 · DP_292b6a98477eb7e303a1d41f
+  [OK] 展开 修订字段或解除归并 后可见字段/单位/选项修订表单
+
+[S6 回归（冻结/解锁/身高修订）] 26-regress-height-revised-pending | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['1', '1', '2']
+  [OK] UI 指标 [1, 1, 2] 与数据库队列统计 {'需人工': 1, '规则通过': 1, '人工已审': 2} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '1', '2'] 实测 ['1', '1', '2']
+  screenshot: 26-regress-height-revised-pending.png (1440x1000)
+  state: 26-regress-height-revised-pending.json | pending=1 points=4 rows=8 history=5 versions=[1] locked=False
+  note: 全量视图修订身高字段为 身高值 并保存：重新待审，1/1/2
+  [OK] 身高值 PENDING、REVISION=3、UNIT 仍为 cm
+  [OK] 采集行 SOURCE_FIELD 仍为原文 身高
+  [OK] 历史 5 条，末条为修订（DM-王）
+  [OK] 卡片显示 待确认：身高值 / 修订待审，且不含技术标识
+
+[S6 回归（冻结/解锁/身高修订）] 27-regress-revised-card | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['1', '1', '2']
+  [OK] UI 指标 [1, 1, 2] 与数据库队列统计 {'需人工': 1, '规则通过': 1, '人工已审': 2} 一致
+  [OK] snapshot.pending=1 == 需人工 1
+  [OK] 预期指标 ['1', '1', '2'] 实测 ['1', '1', '2']
+  screenshot: 27-regress-revised-card.png (1440x1000)
+  state: 27-regress-revised-card.json | pending=1 points=4 rows=8 history=5 versions=[1] locked=False
+  note: 修订后回到卡片视图：待确认：身高值（修订待审），须再次人工确认
+  [OK] 卡片为待确认类、修订待审、可独立确认或暂缓
+  [OK] 卡片字段为修订后的 身高值
+
+[S6 回归（冻结/解锁/身高修订）] 28-regress-height-confirmed | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=['0', '1', '3']
+  [OK] UI 指标 [0, 1, 3] 与数据库队列统计 {'需人工': 0, '规则通过': 1, '人工已审': 3} 一致
+  [OK] snapshot.pending=0 == 需人工 0
+  [OK] 预期指标 ['0', '1', '3'] 实测 ['0', '1', '3']
+  screenshot: 28-regress-height-confirmed.png (1440x1000)
+  state: 28-regress-height-confirmed.json | pending=0 points=4 rows=8 history=6 versions=[1] locked=False
+  note: 确认修订后的身高值点：0/1/3，pending=0
+  [OK] pending=0、历史 6 条
+  [OK] 历史末条操作人 DM-王
+
+[S6 回归（冻结/解锁/身高修订）] 29-regress-frozen-v2 | study=UAT-R02-REGRESS | UI 需人工/规则通过/人工已审=（冻结视图不显示指标行）
+  [OK] 冻结视图不显示指标行；数据库队列统计 {'需人工': 0, '规则通过': 1, '人工已审': 3}
+  screenshot: 29-regress-frozen-v2.png (1440x1000)
+  state: 29-regress-frozen-v2.json | pending=0 points=4 rows=8 history=6 versions=[1, 2] locked=True
+  note: 重新冻结为 V2（冻结视图不显示指标行；数据库队列 0/1/3）：V1 快照保留原字段 身高，V2 含 身高值
+  [OK] locked=True、versions=[1, 2]
+  [OK] V1 快照保留字段 身高
+  [OK] V2 快照含修订后字段 身高值
+  [OK] 版本事件 FREEZE -> UNLOCK -> FREEZE
+
+state table written: E:\AI_workbuddy\spaces\2026_12_31_10-44-25\room2\tasks\02\evidence\state\STATE_TABLE.md (32 steps)
+
+ALL STEPS PASSED: 32 steps in 180.8s

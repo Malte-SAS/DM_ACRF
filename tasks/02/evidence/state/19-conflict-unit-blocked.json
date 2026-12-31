@@ -1,0 +1,239 @@
+{
+  "study": "UAT-R02-CONFLICT-UNIT",
+  "sid": 5,
+  "ui_metrics": {
+    "需人工": "2",
+    "规则通过": "0",
+    "人工已审": "0"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 2,
+    "规则通过": 0,
+    "人工已审": 0
+  },
+  "pending": 2,
+  "summary": [
+    {
+      "字段": "体重",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_08e032ef7b130b7bdba98f15"
+    },
+    {
+      "字段": "体重",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_d84847e5e9307db7ca6a987e"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_08e032ef7b130b7bdba98f15",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "体重",
+      "label": "同名判断｜体重｜合成-冲突A-体重kg.docx（1 次采集）",
+      "status": "待审",
+      "question": "「体重」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」",
+      "sides": [
+        {
+          "dp_id": "DP_08e032ef7b130b7bdba98f15",
+          "file_label": "合成-冲突A-体重kg.docx",
+          "unit_label": "kg",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ kg"
+          ]
+        },
+        {
+          "dp_id": "DP_d84847e5e9307db7ca6a987e",
+          "file_label": "合成-冲突B-体重cm.docx",
+          "unit_label": "cm",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ cm"
+          ]
+        }
+      ]
+    },
+    {
+      "dp_id": "DP_d84847e5e9307db7ca6a987e",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "体重",
+      "label": "同名判断｜体重｜合成-冲突B-体重cm.docx（1 次采集）",
+      "status": "待审",
+      "question": "「体重」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "单位不一致：合成-冲突A-体重kg.docx 为「kg」，合成-冲突B-体重cm.docx 为「cm」",
+      "sides": [
+        {
+          "dp_id": "DP_08e032ef7b130b7bdba98f15",
+          "file_label": "合成-冲突A-体重kg.docx",
+          "unit_label": "kg",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ kg"
+          ]
+        },
+        {
+          "dp_id": "DP_d84847e5e9307db7ca6a987e",
+          "file_label": "合成-冲突B-体重cm.docx",
+          "unit_label": "cm",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "体重：___ cm"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 0,
+  "history": [],
+  "points": [
+    {
+      "DP_ID": "DP_08e032ef7b130b7bdba98f15",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    },
+    {
+      "DP_ID": "DP_d84847e5e9307db7ca6a987e",
+      "FIELD": "体重",
+      "UNIT": "cm",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_08e032ef7b130b7bdba98f15",
+      "FORM_ID": "D4c77d275aa03934534e0#F1",
+      "SECTION_ID": "D4c77d275aa03934534e0#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突A-体重kg.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "体重：___ kg",
+      "LOCATION": "D4c77d275aa03934534e0#/w:document/w:body/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D4c77d275aa03934534e0",
+      "SOURCE_SHA256": "9ee8469487c9bcba63a5fed5e1d497d24bc30191e565e256b9c19470077c5bb6",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_08e032ef7b130b7bdba98f15"
+    },
+    {
+      "DP_ID": "DP_d84847e5e9307db7ca6a987e",
+      "FORM_ID": "Daa2ee0b5e511f892bdc6#F1",
+      "SECTION_ID": "Daa2ee0b5e511f892bdc6#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突B-体重cm.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "体重：___ cm",
+      "LOCATION": "Daa2ee0b5e511f892bdc6#/w:document/w:body/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "Daa2ee0b5e511f892bdc6",
+      "SOURCE_SHA256": "2403ad632a9515481f3626b393d318cf984bbf95441deb5d6ded16afebfa6bf0",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_d84847e5e9307db7ca6a987e"
+    }
+  ],
+  "source_ids": {
+    "DP_08e032ef7b130b7bdba98f15": "DP_08e032ef7b130b7bdba98f15",
+    "DP_d84847e5e9307db7ca6a987e": "DP_d84847e5e9307db7ca6a987e"
+  },
+  "candidates": {
+    "体重": [
+      "DP_08e032ef7b130b7bdba98f15",
+      "DP_d84847e5e9307db7ca6a987e"
+    ]
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-bd3655826e13b5d8158a5db4755e9de83ff25d6b454485402f33899821057c3f"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [],
+    "events": [],
+    "snapshots": {}
+  },
+  "note": "同名冲突（单位）说明原因并阻止归并；仍可独立确认或暂缓"
+}

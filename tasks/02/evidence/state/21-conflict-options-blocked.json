@@ -1,0 +1,251 @@
+{
+  "study": "UAT-R02-CONFLICT-OPTIONS",
+  "sid": 7,
+  "ui_metrics": {
+    "需人工": "2",
+    "规则通过": "0",
+    "人工已审": "0"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 2,
+    "规则通过": 0,
+    "人工已审": 0
+  },
+  "pending": 2,
+  "summary": [
+    {
+      "字段": "状态",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_653f5d945ec68fd3b27860cd"
+    },
+    {
+      "字段": "状态",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_aa4f56566dec4db145647505"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_653f5d945ec68fd3b27860cd",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "状态",
+      "label": "同名判断｜状态｜合成-冲突E-状态A.docx（1 次采集）",
+      "status": "待审",
+      "question": "「状态」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」",
+      "sides": [
+        {
+          "dp_id": "DP_653f5d945ec68fd3b27860cd",
+          "file_label": "合成-冲突E-状态A.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "状态：○是 ○否"
+          ]
+        },
+        {
+          "dp_id": "DP_aa4f56566dec4db145647505",
+          "file_label": "合成-冲突F-状态B.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "状态：○是 ○可能"
+          ]
+        }
+      ]
+    },
+    {
+      "dp_id": "DP_aa4f56566dec4db145647505",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "状态",
+      "label": "同名判断｜状态｜合成-冲突F-状态B.docx（1 次采集）",
+      "status": "待审",
+      "question": "「状态」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "选项不一致：合成-冲突E-状态A.docx 为「是 / 否」，合成-冲突F-状态B.docx 为「是 / 可能」",
+      "sides": [
+        {
+          "dp_id": "DP_653f5d945ec68fd3b27860cd",
+          "file_label": "合成-冲突E-状态A.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "状态：○是 ○否"
+          ]
+        },
+        {
+          "dp_id": "DP_aa4f56566dec4db145647505",
+          "file_label": "合成-冲突F-状态B.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "状态：○是 ○可能"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 0,
+  "history": [],
+  "points": [
+    {
+      "DP_ID": "DP_653f5d945ec68fd3b27860cd",
+      "FIELD": "状态",
+      "UNIT": "",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    },
+    {
+      "DP_ID": "DP_aa4f56566dec4db145647505",
+      "FIELD": "状态",
+      "UNIT": "",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "可能"
+      ],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_653f5d945ec68fd3b27860cd",
+      "FORM_ID": "D6b8d204cdc80bebb6e59#F1",
+      "SECTION_ID": "D6b8d204cdc80bebb6e59#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突E-状态A.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "状态",
+      "SOURCE_PROMPT": "状态：○是 ○否",
+      "LOCATION": "D6b8d204cdc80bebb6e59#/w:document/w:body/w:p",
+      "FIELD": "状态",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D6b8d204cdc80bebb6e59",
+      "SOURCE_SHA256": "310bf0f8c5f5097200ba82f3d0305f059eea03b98ccd9b171a56f04d46279bb9",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_653f5d945ec68fd3b27860cd"
+    },
+    {
+      "DP_ID": "DP_aa4f56566dec4db145647505",
+      "FORM_ID": "Dbd7264d4579caf54fa72#F1",
+      "SECTION_ID": "Dbd7264d4579caf54fa72#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突F-状态B.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "状态",
+      "SOURCE_PROMPT": "状态：○是 ○可能",
+      "LOCATION": "Dbd7264d4579caf54fa72#/w:document/w:body/w:p",
+      "FIELD": "状态",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "可能"
+      ],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "Dbd7264d4579caf54fa72",
+      "SOURCE_SHA256": "2137e43475d91370fc1b5276b7c9e75fdd2652274ec611163360b22d4be9c623",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_aa4f56566dec4db145647505"
+    }
+  ],
+  "source_ids": {
+    "DP_653f5d945ec68fd3b27860cd": "DP_653f5d945ec68fd3b27860cd",
+    "DP_aa4f56566dec4db145647505": "DP_aa4f56566dec4db145647505"
+  },
+  "candidates": {
+    "状态": [
+      "DP_653f5d945ec68fd3b27860cd",
+      "DP_aa4f56566dec4db145647505"
+    ]
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-d53acd385dce8cc90333fc9e8af8b6fae5efdbddd652597ea3f2920458ff4370"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [],
+    "events": [],
+    "snapshots": {}
+  },
+  "note": "同名冲突（选项）说明原因并阻止归并；仍可独立确认或暂缓"
+}

@@ -1,0 +1,590 @@
+{
+  "study": "UAT-R02-REGRESS",
+  "sid": 8,
+  "ui_metrics": {
+    "需人工": "1",
+    "规则通过": "1",
+    "人工已审": "2"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 1,
+    "规则通过": 1,
+    "人工已审": 2
+  },
+  "pending": 1,
+  "summary": [
+    {
+      "字段": "体重",
+      "状态": "人工已审",
+      "依据": "分别确认独立",
+      "DP_ID": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "字段": "身高值",
+      "状态": "需人工",
+      "依据": "修订、拆分或归并后须确认",
+      "DP_ID": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "字段": "测量日期",
+      "状态": "规则通过",
+      "依据": "采集规则 v1 自动通过，类型 DATE，来源及结构检查通过，无待判冲突",
+      "DP_ID": "DP_aeddbcd6fa7e8ea32dd34051"
+    },
+    {
+      "字段": "体重",
+      "状态": "人工已审",
+      "依据": "分别确认独立",
+      "DP_ID": "DP_c1ed27da3de1a9ef3927fddd"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_292b6a98477eb7e303a1d41f",
+      "kind": "other",
+      "kind_label": "待确认",
+      "field": "身高值",
+      "label": "待确认｜身高值｜A-Matrix.docx（3 次采集）",
+      "status": "修订待审",
+      "question": "「身高值」修订待审，请对照原文与当前定义确认是否可作为独立数据点。",
+      "suggestion": "请对照原文核对字段、类型、单位与选项：无误则确认独立并复核；暂不能判断可暂缓（仍待审）；需修订字段定义请展开“查看全部记录、修订或解除归并”。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [],
+      "merge_blocked": false,
+      "merge_block_reason": "",
+      "sides": [
+        {
+          "dp_id": "DP_292b6a98477eb7e303a1d41f",
+          "file_label": "A-Matrix.docx",
+          "unit_label": "cm",
+          "visit_label": "筛选期、基线期、治疗结束",
+          "occurrence_count": 3,
+          "status": "修订待审",
+          "originals": [
+            "筛选期 · 身高（cm）：（空白）",
+            "基线期 · 身高（cm）：（空白）",
+            "治疗结束 · 身高（cm）：（空白）"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 5,
+  "history": [
+    {
+      "dp": "DP_292b6a98477eb7e303a1d41f",
+      "revision": 2,
+      "actor": "SYSTEM:CRF_RULES_V1",
+      "reason": "采集规则 v1 自动通过，类型 NUMBER，来源及结构检查通过，无待判冲突",
+      "created": "2026-12-31 03:55:32",
+      "current": {
+        "FIELD": "身高",
+        "UNIT": "cm",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_aeddbcd6fa7e8ea32dd34051",
+      "revision": 2,
+      "actor": "SYSTEM:CRF_RULES_V1",
+      "reason": "采集规则 v1 自动通过，类型 DATE，来源及结构检查通过，无待判冲突",
+      "created": "2026-12-31 03:55:32",
+      "current": {
+        "FIELD": "测量日期",
+        "UNIT": "",
+        "RESPONSE_TYPE": "DATE",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_0bbae031e0cc3d0d85c1347e",
+      "revision": 2,
+      "actor": "DM-王",
+      "reason": "分别确认独立",
+      "created": "2026-12-31 03:55:35",
+      "current": {
+        "FIELD": "体重",
+        "UNIT": "kg",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_c1ed27da3de1a9ef3927fddd",
+      "revision": 2,
+      "actor": "DM-王",
+      "reason": "分别确认独立",
+      "created": "2026-12-31 03:55:38",
+      "current": {
+        "FIELD": "体重",
+        "UNIT": "kg",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_292b6a98477eb7e303a1d41f",
+      "revision": 3,
+      "actor": "DM-王",
+      "reason": "按原件修订字段名",
+      "created": "2026-12-31 03:55:58",
+      "current": {
+        "FIELD": "身高值",
+        "UNIT": "cm",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "PENDING",
+        "REVISION": 3
+      }
+    }
+  ],
+  "points": [
+    {
+      "DP_ID": "DP_0bbae031e0cc3d0d85c1347e",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2
+    },
+    {
+      "DP_ID": "DP_292b6a98477eb7e303a1d41f",
+      "FIELD": "身高值",
+      "UNIT": "cm",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 3
+    },
+    {
+      "DP_ID": "DP_aeddbcd6fa7e8ea32dd34051",
+      "FIELD": "测量日期",
+      "UNIT": "",
+      "RESPONSE_TYPE": "DATE",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2
+    },
+    {
+      "DP_ID": "DP_c1ed27da3de1a9ef3927fddd",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_0bbae031e0cc3d0d85c1347e",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_2",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_2_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "筛选期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "___",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 2,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "SOURCE_DP_ID": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "DP_ID": "DP_0bbae031e0cc3d0d85c1347e",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_3",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_3_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "基线期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 3,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "SOURCE_DP_ID": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "DP_ID": "DP_0bbae031e0cc3d0d85c1347e",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_4",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_4_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "治疗结束",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "___",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 2,
+      "SOURCE_COLUMN": 4,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[4]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "SOURCE_DP_ID": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "DP_ID": "DP_292b6a98477eb7e303a1d41f",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_2",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_2_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "筛选期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "FIELD": "身高值",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 3,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 2,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[2]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "SOURCE_DP_ID": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "DP_ID": "DP_292b6a98477eb7e303a1d41f",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_3",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_3_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "基线期",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "FIELD": "身高值",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 3,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 3,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[3]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "SOURCE_DP_ID": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "DP_ID": "DP_292b6a98477eb7e303a1d41f",
+      "FORM_ID": "D2f15d0623594ae28bdeb#F1_T1_4",
+      "SECTION_ID": "D2f15d0623594ae28bdeb#F1_T1_4_F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "治疗结束",
+      "SOURCE_FILE": "A-Matrix.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "T1",
+      "SOURCE_FIELD": "身高",
+      "SOURCE_PROMPT": "",
+      "LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "FIELD": "身高值",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "cm",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 3,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "MATRIX",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_ROW": 3,
+      "SOURCE_COLUMN": 4,
+      "LABEL_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[1]/w:p",
+      "HEADER_LOCATION": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[1]/w:tc[4]/w:p",
+      "REPEAT_GROUP_ID": "",
+      "RECORD_INDEX": "",
+      "SOURCE_DOCUMENT": "D2f15d0623594ae28bdeb",
+      "SOURCE_SHA256": "4464fbea1478385476cf52a0f6878930d7003d97d11cff70fe1f48ded5361583",
+      "SOURCE_XPATH": "/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "SOURCE_DP_ID": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "DP_ID": "DP_c1ed27da3de1a9ef3927fddd",
+      "FORM_ID": "D8451785bb17ba80e57a5#F1",
+      "SECTION_ID": "D8451785bb17ba80e57a5#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "B-Visit.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "体重：___ kg",
+      "LOCATION": "D8451785bb17ba80e57a5#/w:document/w:body/w:p[1]",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D8451785bb17ba80e57a5",
+      "SOURCE_SHA256": "98155b452a0f53a964d369f117238289eb0c936caaf010856ea45480e4196ee5",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[1]",
+      "SOURCE_DP_ID": "DP_c1ed27da3de1a9ef3927fddd"
+    },
+    {
+      "DP_ID": "DP_aeddbcd6fa7e8ea32dd34051",
+      "FORM_ID": "D8451785bb17ba80e57a5#F1",
+      "SECTION_ID": "D8451785bb17ba80e57a5#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "B-Visit.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "测量日期",
+      "SOURCE_PROMPT": "测量日期：YYYY-MM-DD",
+      "LOCATION": "D8451785bb17ba80e57a5#/w:document/w:body/w:p[2]",
+      "FIELD": "测量日期",
+      "RESPONSE_TYPE": "DATE",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D8451785bb17ba80e57a5",
+      "SOURCE_SHA256": "98155b452a0f53a964d369f117238289eb0c936caaf010856ea45480e4196ee5",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[2]",
+      "SOURCE_DP_ID": "DP_aeddbcd6fa7e8ea32dd34051"
+    }
+  ],
+  "source_ids": {
+    "DP_0bbae031e0cc3d0d85c1347e": "DP_0bbae031e0cc3d0d85c1347e",
+    "DP_292b6a98477eb7e303a1d41f": "DP_292b6a98477eb7e303a1d41f",
+    "DP_aeddbcd6fa7e8ea32dd34051": "DP_aeddbcd6fa7e8ea32dd34051",
+    "DP_c1ed27da3de1a9ef3927fddd": "DP_c1ed27da3de1a9ef3927fddd"
+  },
+  "candidates": {
+    "体重": [
+      "DP_0bbae031e0cc3d0d85c1347e",
+      "DP_c1ed27da3de1a9ef3927fddd"
+    ]
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-6c18f4fce7cf857a644b3a922674ee48319f580563ca5844269306abecc5718b"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[2]/w:p",
+      "dp": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[3]/w:p",
+      "dp": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[2]/w:tc[4]/w:p",
+      "dp": "DP_0bbae031e0cc3d0d85c1347e"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[2]/w:p",
+      "dp": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[3]/w:p",
+      "dp": "DP_292b6a98477eb7e303a1d41f"
+    },
+    {
+      "code": "DUPLICATE",
+      "location": "D2f15d0623594ae28bdeb#/w:document/w:body/w:tbl/w:tr[3]/w:tc[4]/w:p",
+      "dp": "DP_292b6a98477eb7e303a1d41f"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [
+      1
+    ],
+    "events": [
+      {
+        "version": 1,
+        "action": "FREEZE",
+        "actor": "DM-王",
+        "reason": "已核对原件、QC 与全部数据点",
+        "created": "2026-12-31 03:55:43",
+        "sha256": "549126d787847b81260167787418f4946e03b4d55055aa5aef820758c3eb133c"
+      },
+      {
+        "version": 1,
+        "action": "UNLOCK",
+        "actor": "DM-王",
+        "reason": "需按原件修订身高字段名",
+        "created": "2026-12-31 03:55:47",
+        "sha256": null
+      }
+    ],
+    "snapshots": {
+      "1": {
+        "pending": 0,
+        "points": [
+          "体重",
+          "体重",
+          "测量日期",
+          "身高"
+        ],
+        "height_fields": [
+          "身高"
+        ],
+        "review_status": {
+          "体重": "REVIEWED",
+          "身高": "REVIEWED",
+          "测量日期": "REVIEWED"
+        }
+      }
+    }
+  },
+  "note": "修订后回到卡片视图：待确认：身高值（修订待审），须再次人工确认"
+}

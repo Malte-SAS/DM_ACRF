@@ -5,12 +5,12 @@ import sqlite3
 import streamlit as st
 from crf import freeze, standards
 from crf.auto_review import screen,queue
-from crf.models import Point
 from crf.storage import connect
-from crf.workflow import intake,decide
+from crf.workflow import intake
 from crf.review_excel import workbook
 from registry_app import process,split_panel,standards_panel,version_panel
 from study_review import review
+from ui.questions import pending_cards,render_card
 
 
 def exceptions(db,sid,files):
@@ -24,37 +24,23 @@ def exceptions(db,sid,files):
     for col,label in zip(st.columns(3),["需人工","规则通过","人工已审"]):
         col.metric(label,sum(x["状态"]==label for x in summary))
     st.caption("仅复核例外。规则通过记录在审核历史中，操作人为 SYSTEM:CRF_RULES_V1。")
-    if pending:
-        st.dataframe(pending,hide_index=True)
-    else:
+    if not pending:
         st.success("没有待审数据点。冻结前请查看批次 QC。")
     all_points = st.checkbox("查看全部记录、修订或解除归并",key=f"all-{sid}")
     if all_points:
         st.dataframe(summary,hide_index=True)
         review(db,sid)
     elif pending:
-        points = data["points"]
-        labels = {r["DP_ID"]:r["SOURCE_FILE"]+" · "+r["FORM"]+" · "+r["FIELD"]+" · "+r["DP_ID"]
-                  for r in data["rows"]}
-        lookup = {labels[x["DP_ID"]]:x["DP_ID"] for x in pending}
-        k = lookup[st.selectbox("待审例外",list(lookup))]
-        selected = [r for r in data["rows"] if r["DP_ID"]==k]
-        st.write("待审原因",why.get(k,[]))
-        st.dataframe(selected,column_order=["SOURCE_FILE","FORM","VISIT","SOURCE_FIELD","SOURCE_PROMPT",
-            "RESPONSE_TYPE","RESPONSE_OPTIONS","UNIT","SOURCE_XPATH"],hide_index=True)
-        targets = [key for key in points if key!=k and
-                   any(key in group and k in group for group in data["candidates"].values())]
-        choices = {"保留为独立数据点":k,**{labels[x]:x for x in targets}}
-        target = choices[st.selectbox("处理方式或归并目标",list(choices),key=f"merge-{sid}-{k}")]
-        if target!=k:
-            st.warning("归并后目标点将重新待审，请核对以下目标记录。")
-            st.dataframe([r for r in data["rows"] if r["DP_ID"]==target])
-        with st.form(f"manual-{sid}-{k}-{points[k]['REVISION']}-{target}-{points[target]['REVISION']}"):
-            actor = st.text_input("审核人")
-            reason = st.text_input("依据")
-            if st.form_submit_button("确认独立并复核" if target==k else "确认归并"):
-                decide(db,sid,Point(**points[k]),Point(**points[target]),actor,reason)
-                st.rerun()
+        cards = pending_cards(data,why)
+        labels = [card["label"] for card in cards]
+        ids = [card["dp_id"] for card in cards]
+        active_key = f"active-question-{sid}"
+        preferred = st.session_state.get(active_key)
+        index = ids.index(preferred) if preferred in ids else 0
+        chosen = st.selectbox("待审问题",labels,index=index,key=f"question-{sid}")
+        st.session_state[active_key] = ids[labels.index(chosen)]
+        show_tech = st.checkbox("显示技术标识（追溯用）",key=f"tech-{sid}")
+        render_card(db,sid,cards[labels.index(chosen)],show_tech)
     split_panel(db,sid,data)
     with st.expander("标准版本与来源登记"):
         standards_panel(db,sid,data["standards"])

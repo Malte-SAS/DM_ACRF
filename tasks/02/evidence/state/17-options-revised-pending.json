@@ -1,0 +1,229 @@
+{
+  "study": "UAT-R02-SYNTH",
+  "sid": 4,
+  "ui_metrics": {
+    "需人工": "1",
+    "规则通过": "0",
+    "人工已审": "1"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 1,
+    "规则通过": 0,
+    "人工已审": 1
+  },
+  "pending": 1,
+  "summary": [
+    {
+      "字段": "体重",
+      "状态": "人工已审",
+      "依据": "已核对原文与单位 kg",
+      "DP_ID": "DP_1c6d9665e885dadb4373b151"
+    },
+    {
+      "字段": "是否用药",
+      "状态": "需人工",
+      "依据": "修订、拆分或归并后须确认",
+      "DP_ID": "DP_34d5e6d1d0ca9950a0a705f4"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_34d5e6d1d0ca9950a0a705f4",
+      "kind": "other",
+      "kind_label": "待确认",
+      "field": "是否用药",
+      "label": "待确认｜是否用药｜合成-缺单位与缺选项.docx（1 次采集）",
+      "status": "修订待审",
+      "question": "「是否用药」修订待审，请对照原文与当前定义确认是否可作为独立数据点。",
+      "suggestion": "请对照原文核对字段、类型、单位与选项：无误则确认独立并复核；暂不能判断可暂缓（仍待审）；需修订字段定义请展开“查看全部记录、修订或解除归并”。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [],
+      "merge_blocked": false,
+      "merge_block_reason": "",
+      "sides": [
+        {
+          "dp_id": "DP_34d5e6d1d0ca9950a0a705f4",
+          "file_label": "合成-缺单位与缺选项.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "修订待审",
+          "originals": [
+            "是否用药 □是 □"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 3,
+  "history": [
+    {
+      "dp": "DP_1c6d9665e885dadb4373b151",
+      "revision": 2,
+      "actor": "DM-赵",
+      "reason": "对照原件确认单位为 kg",
+      "created": "2026-12-31 03:54:38",
+      "current": {
+        "FIELD": "体重",
+        "UNIT": "kg",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "PENDING",
+        "REVISION": 2
+      }
+    },
+    {
+      "dp": "DP_1c6d9665e885dadb4373b151",
+      "revision": 3,
+      "actor": "DM-赵",
+      "reason": "已核对原文与单位 kg",
+      "created": "2026-12-31 03:54:41",
+      "current": {
+        "FIELD": "体重",
+        "UNIT": "kg",
+        "RESPONSE_TYPE": "NUMBER",
+        "RESPONSE_OPTIONS": [],
+        "REVIEW_STATUS": "REVIEWED",
+        "REVISION": 3
+      }
+    },
+    {
+      "dp": "DP_34d5e6d1d0ca9950a0a705f4",
+      "revision": 2,
+      "actor": "DM-赵",
+      "reason": "对照原件补全选项",
+      "created": "2026-12-31 03:54:50",
+      "current": {
+        "FIELD": "是否用药",
+        "UNIT": "",
+        "RESPONSE_TYPE": "SINGLE",
+        "RESPONSE_OPTIONS": [
+          "是",
+          "否"
+        ],
+        "REVIEW_STATUS": "PENDING",
+        "REVISION": 2
+      }
+    }
+  ],
+  "points": [
+    {
+      "DP_ID": "DP_1c6d9665e885dadb4373b151",
+      "FIELD": "体重",
+      "UNIT": "kg",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 3
+    },
+    {
+      "DP_ID": "DP_34d5e6d1d0ca9950a0a705f4",
+      "FIELD": "是否用药",
+      "UNIT": "",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 2
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_1c6d9665e885dadb4373b151",
+      "FORM_ID": "Df47ae200941ec53a07f9#F1",
+      "SECTION_ID": "Df47ae200941ec53a07f9#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-缺单位与缺选项.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "体重",
+      "SOURCE_PROMPT": "体重 ___",
+      "LOCATION": "Df47ae200941ec53a07f9#/w:document/w:body/w:p[1]",
+      "FIELD": "体重",
+      "RESPONSE_TYPE": "NUMBER",
+      "RESPONSE_OPTIONS": [],
+      "UNIT": "kg",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "REVIEWED",
+      "REVISION": 3,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "Df47ae200941ec53a07f9",
+      "SOURCE_SHA256": "841042c8b8c529eb451aca70354cd3f5b0f9ae64b8453b538413367db36b8ad4",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[1]",
+      "SOURCE_DP_ID": "DP_1c6d9665e885dadb4373b151"
+    },
+    {
+      "DP_ID": "DP_34d5e6d1d0ca9950a0a705f4",
+      "FORM_ID": "Df47ae200941ec53a07f9#F1",
+      "SECTION_ID": "Df47ae200941ec53a07f9#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-缺单位与缺选项.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "是否用药",
+      "SOURCE_PROMPT": "是否用药 □是 □",
+      "LOCATION": "Df47ae200941ec53a07f9#/w:document/w:body/w:p[2]",
+      "FIELD": "是否用药",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 2,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "Df47ae200941ec53a07f9",
+      "SOURCE_SHA256": "841042c8b8c529eb451aca70354cd3f5b0f9ae64b8453b538413367db36b8ad4",
+      "SOURCE_XPATH": "/w:document/w:body/w:p[2]",
+      "SOURCE_DP_ID": "DP_34d5e6d1d0ca9950a0a705f4"
+    }
+  ],
+  "source_ids": {
+    "DP_1c6d9665e885dadb4373b151": "DP_1c6d9665e885dadb4373b151",
+    "DP_34d5e6d1d0ca9950a0a705f4": "DP_34d5e6d1d0ca9950a0a705f4"
+  },
+  "candidates": {},
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-071462dacd1f015fa5463a8be0a3c4bbe0b9c1e72b463af9daab0a4130bbec3d"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [],
+    "events": [],
+    "snapshots": {}
+  },
+  "note": "人工补全 是/否 并选 单选 后 1/0/1：是否用药 修订待审，未自动通过"
+}

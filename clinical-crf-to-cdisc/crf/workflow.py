@@ -75,19 +75,33 @@ def decide(db,sid,point,target,actor,reason):
         p = r.points[point.DP_ID]
         if p != point or r.points[target.DP_ID]!=target:
             raise ValueError("记录已变化，请刷新")
-        if target.REVIEW_STATUS.startswith("LINK:") or p.REVIEW_STATUS.startswith("LINK:"):
-            raise ValueError("请先解除已有归并")
-        if p.DP_ID!=target.DP_ID:
-            if any(x.REVIEW_STATUS=="LINK:"+p.DP_ID for x in r.points.values()):
-                raise ValueError("该数据点已有从属来源，不能再次归并")
-            if (p.RESPONSE_TYPE,p.RESPONSE_OPTIONS,p.UNIT)!=(target.RESPONSE_TYPE,target.RESPONSE_OPTIONS,target.UNIT):
-                raise ValueError("类型、选项或单位不同，请先核对")
-            status = "LINK:"+target.DP_ID
-        else:
-            status = "REVIEWED"
-        _record(db,sid,p,status,actor,reason)
-        if status.startswith("LINK:"):
-            _record(db,sid,target,"PENDING",actor,reason)
+        _decide_in_tx(db,sid,r,p,r.points[target.DP_ID],actor,reason)
+
+
+def _validate_distinct(r,p,target):
+    """独立确认/归并共用的前置校验（只读，不写库）。"""
+    if target.REVIEW_STATUS.startswith("LINK:") or p.REVIEW_STATUS.startswith("LINK:"):
+        raise ValueError("请先解除已有归并")
+    if p.DP_ID!=target.DP_ID:
+        if any(x.REVIEW_STATUS=="LINK:"+p.DP_ID for x in r.points.values()):
+            raise ValueError("该数据点已有从属来源，不能再次归并")
+        if (p.RESPONSE_TYPE,p.RESPONSE_OPTIONS,p.UNIT)!=(target.RESPONSE_TYPE,target.RESPONSE_OPTIONS,target.UNIT):
+            raise ValueError("类型、选项或单位不同，请先核对")
+
+
+def _decide_in_tx(db,sid,r,p,target,actor,reason):
+    """在调用方已开启的事务内执行一次判定，不自行提交或回滚。
+
+    返回 ``(updated_p, updated_target)``；调用方负责维护 ``r.points`` 与事务边界。
+    """
+    _validate_distinct(r,p,target)
+    status = "REVIEWED" if p.DP_ID==target.DP_ID else "LINK:"+target.DP_ID
+    updated = _record(db,sid,p,status,actor,reason)
+    if status.startswith("LINK:"):
+        updated_target = _record(db,sid,target,"PENDING",actor,reason)
+    else:
+        updated_target = updated
+    return updated, updated_target
 
 
 def _record(db,sid,p,status,actor,reason):
@@ -96,6 +110,7 @@ def _record(db,sid,p,status,actor,reason):
                (updated.model_dump_json(exclude={"mappings"}),updated.REVISION,sid,p.DP_ID))
     db.execute("INSERT INTO review_history VALUES(?,?,?,?,?,?,?,CURRENT_TIMESTAMP)",
                (sid,p.DP_ID,updated.REVISION,actor,reason,p.model_dump_json(),updated.model_dump_json()))
+    return updated
 
 
 def snapshot(db,sid):

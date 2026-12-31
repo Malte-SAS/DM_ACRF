@@ -1,0 +1,251 @@
+{
+  "study": "UAT-R02-CONFLICT-TYPE",
+  "sid": 6,
+  "ui_metrics": {
+    "需人工": "2",
+    "规则通过": "0",
+    "人工已审": "0"
+  },
+  "ui_view": "exceptions",
+  "queue_counts": {
+    "需人工": 2,
+    "规则通过": 0,
+    "人工已审": 0
+  },
+  "pending": 2,
+  "summary": [
+    {
+      "字段": "是否用药",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并、响应类型需确认",
+      "DP_ID": "DP_0e40d39fef1a104e09915d22"
+    },
+    {
+      "字段": "是否用药",
+      "状态": "需人工",
+      "依据": "同名候选需判断是否归并",
+      "DP_ID": "DP_b26a8e0d1d034e6bae589262"
+    }
+  ],
+  "cards": [
+    {
+      "dp_id": "DP_0e40d39fef1a104e09915d22",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "是否用药",
+      "label": "同名判断｜是否用药｜合成-冲突D-是否用药多选.docx（1 次采集）",
+      "status": "待审",
+      "question": "「是否用药」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选",
+      "sides": [
+        {
+          "dp_id": "DP_0e40d39fef1a104e09915d22",
+          "file_label": "合成-冲突D-是否用药多选.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "是否用药：□是 □否"
+          ]
+        },
+        {
+          "dp_id": "DP_b26a8e0d1d034e6bae589262",
+          "file_label": "合成-冲突C-是否用药单选.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "是否用药：○是 ○否"
+          ]
+        }
+      ]
+    },
+    {
+      "dp_id": "DP_b26a8e0d1d034e6bae589262",
+      "kind": "same_name",
+      "kind_label": "同名判断",
+      "field": "是否用药",
+      "label": "同名判断｜是否用药｜合成-冲突C-是否用药单选.docx（1 次采集）",
+      "status": "待审",
+      "question": "「是否用药」在 2 条记录中同名出现，它们是否同一采集概念？",
+      "suggestion": "两侧存在不一致，不能归并：类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选。请先修订定义或分别确认独立；暂不能判断可暂缓（仍待审）。",
+      "actions": [
+        "independent",
+        "defer"
+      ],
+      "action_labels": [
+        "逐条确认独立并复核",
+        "暂缓（保持待审）"
+      ],
+      "conflicts": [
+        "类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选"
+      ],
+      "merge_blocked": true,
+      "merge_block_reason": "类型不一致：合成-冲突D-是否用药多选.docx 为多选，合成-冲突C-是否用药单选.docx 为单选",
+      "sides": [
+        {
+          "dp_id": "DP_0e40d39fef1a104e09915d22",
+          "file_label": "合成-冲突D-是否用药多选.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "是否用药：□是 □否"
+          ]
+        },
+        {
+          "dp_id": "DP_b26a8e0d1d034e6bae589262",
+          "file_label": "合成-冲突C-是否用药单选.docx",
+          "unit_label": "未注明",
+          "visit_label": "未注明访视",
+          "occurrence_count": 1,
+          "status": "待审",
+          "originals": [
+            "是否用药：○是 ○否"
+          ]
+        }
+      ]
+    }
+  ],
+  "history_count": 0,
+  "history": [],
+  "points": [
+    {
+      "DP_ID": "DP_0e40d39fef1a104e09915d22",
+      "FIELD": "是否用药",
+      "UNIT": "",
+      "RESPONSE_TYPE": "MULTIPLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    },
+    {
+      "DP_ID": "DP_b26a8e0d1d034e6bae589262",
+      "FIELD": "是否用药",
+      "UNIT": "",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1
+    }
+  ],
+  "rows": [
+    {
+      "DP_ID": "DP_b26a8e0d1d034e6bae589262",
+      "FORM_ID": "D693073aa5e15a6a6886b#F1",
+      "SECTION_ID": "D693073aa5e15a6a6886b#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突C-是否用药单选.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "是否用药",
+      "SOURCE_PROMPT": "是否用药：○是 ○否",
+      "LOCATION": "D693073aa5e15a6a6886b#/w:document/w:body/w:p",
+      "FIELD": "是否用药",
+      "RESPONSE_TYPE": "SINGLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D693073aa5e15a6a6886b",
+      "SOURCE_SHA256": "6dab7d67ad63b19a2f4fa94ec1a67313bea89e0e2cd4d48fd463c7a7f5dc324f",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_b26a8e0d1d034e6bae589262"
+    },
+    {
+      "DP_ID": "DP_0e40d39fef1a104e09915d22",
+      "FORM_ID": "D3c77c7c859719abc5956#F1",
+      "SECTION_ID": "D3c77c7c859719abc5956#F1S1",
+      "FORM": "默认表单",
+      "SECTION": "默认章节",
+      "VISIT": "",
+      "SOURCE_FILE": "合成-冲突D-是否用药多选.docx",
+      "SOURCE_PAGE": 1,
+      "SOURCE_TABLE": "",
+      "SOURCE_FIELD": "是否用药",
+      "SOURCE_PROMPT": "是否用药：□是 □否",
+      "LOCATION": "D3c77c7c859719abc5956#/w:document/w:body/w:p",
+      "FIELD": "是否用药",
+      "RESPONSE_TYPE": "MULTIPLE",
+      "RESPONSE_OPTIONS": [
+        "是",
+        "否"
+      ],
+      "UNIT": "",
+      "SUBMISSION_STATUS": "UNASSESSED",
+      "REVIEW_STATUS": "PENDING",
+      "REVISION": 1,
+      "CDASH_DOMAIN": [],
+      "CDASH_VARIABLE": [],
+      "SDTM_DOMAIN": [],
+      "SDTM_VARIABLE": [],
+      "MAPPING_TYPE": [],
+      "MAPPING_RATIONALE": [],
+      "LAYOUT_TYPE": "PARAGRAPH",
+      "PARSE_CONFIDENCE": "MEDIUM",
+      "SOURCE_DOCUMENT": "D3c77c7c859719abc5956",
+      "SOURCE_SHA256": "3b84d503da78b7888e37c769a9ce422299eea6aa7db81bbc0db0f4bf36ac0796",
+      "SOURCE_XPATH": "/w:document/w:body/w:p",
+      "SOURCE_DP_ID": "DP_0e40d39fef1a104e09915d22"
+    }
+  ],
+  "source_ids": {
+    "DP_0e40d39fef1a104e09915d22": "DP_0e40d39fef1a104e09915d22",
+    "DP_b26a8e0d1d034e6bae589262": "DP_b26a8e0d1d034e6bae589262"
+  },
+  "candidates": {
+    "是否用药": [
+      "DP_0e40d39fef1a104e09915d22",
+      "DP_b26a8e0d1d034e6bae589262"
+    ]
+  },
+  "qc": [
+    {
+      "code": "ESTIMATED_PAGES",
+      "location": "batch-77eae2beb194d2bc286024ba93e5dd77a690c9f4415414632cb3420f51388be4"
+    }
+  ],
+  "freeze": {
+    "locked": false,
+    "versions": [],
+    "events": [],
+    "snapshots": {}
+  },
+  "note": "同名冲突（类型）说明原因并阻止归并；仍可独立确认或暂缓"
+}
