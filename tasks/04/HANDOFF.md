@@ -15,7 +15,7 @@
 |类型|提交 SHA|范围|
 |---|---|---|
 |产品|`ff1c98172713b5861e61b36fda7e08cda307e678`|`clinical-crf-to-cdisc/crf/import_word/`（6 文件，含 `SAMPLES.md`）、`clinical-crf-to-cdisc/tests/test_room04_import_word.py`|
-|文档与证据|待本文件提交后填写|`tasks/04/{README.md,ROOM04_DISPATCH.md,HANDOFF.md}`、`evidence/04/`（生成器、合成输入、逐次清单、差异明细、日志）|
+|文档与证据|`0f148f0`（证据与交接初版；HANDOFF 修订提交见 `git rev-parse HEAD`）|`tasks/04/{README.md,ROOM04_DISPATCH.md,HANDOFF.md}`、`evidence/04/`（生成器、合成输入、逐次清单、差异明细、日志）|
 
 未改动 `crf/parser.py`、`crf/models.py`、`crf/storage.py`、`crf/schema.sql` 及既有公共 API；未触碰 main、任务中心与其他 Room。
 
